@@ -2,16 +2,34 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import {
+  VASTU_16_ZONES,
+  VASTU_8_DIRECTIONS,
+  ZONE_ELEMENT_MAP,
   calculateAyadiShadvarga,
   calculateNumerology,
   evaluateZoneColor,
   reduceToSingleDigit,
   scoreHomeVastuChecklist,
+  type RoomType,
 } from "../src/lib/vastu-math.ts";
 import { buildLocalBusinessJsonLd, buildWhatsAppUrl } from "../src/config/site.ts";
 import { verifyRazorpayPaymentSignature } from "../src/lib/razorpay.ts";
-import { DEVTAS_45 } from "../src/data/devtas.ts";
-import { REMEDY_PRODUCTS } from "../src/data/catalog.ts";
+import {
+  DEVTAS_45,
+  getDevtaByCode,
+  getDevtasForGoal,
+  getDevtasForProduct,
+  type DevtaCell,
+  type DevtaGoal,
+} from "../src/data/devtas.ts";
+import {
+  CATEGORY_LABELS,
+  REMEDY_PRODUCTS,
+  getPairedProduct,
+  getProductById,
+  getProductBySlug,
+} from "../src/data/catalog.ts";
+import { COMPASS_DIRECTIONS } from "../src/data/compass.ts";
 
 test("Ayadi Shadvarga converts feet to Hastas (1 Hasta = 1.5 ft) and applies exact mod formulas", () => {
   // 15 ft x 12 ft -> 10 Hastas x 8 Hastas -> Area A = 80 sq. Hastas
@@ -113,6 +131,7 @@ test("DEVTAS_45 contains exact 1+12+32 Devtas with unique codes, valences, and v
   assert.equal(center[0].nameEn, "Brahma");
   assert.equal(center[0].valence, "core");
   assert.equal(center[0].angleIndex, null);
+  assert.equal(center[0].arcDeg, null);
 
   const expectedInnerNames = [
     "Bhudhar",
@@ -132,10 +151,18 @@ test("DEVTAS_45 contains exact 1+12+32 Devtas with unique codes, valences, and v
     inner.map((d) => d.nameEn),
     expectedInnerNames,
   );
+  const normDeg = (deg: number) => ((deg % 360) + 360) % 360;
   for (const [idx, d] of inner.entries()) {
     assert.equal(d.valence, "core");
     assert.equal(d.angleIndex, idx);
     assert.ok(d.arcDeg !== null);
+    assert.ok(d.arcDeg.endDeg > d.arcDeg.startDeg);
+    const prev: DevtaCell = inner[(idx + inner.length - 1) % inner.length];
+    assert.equal(
+      normDeg(d.arcDeg.startDeg),
+      normDeg(prev.arcDeg!.endDeg),
+      `Inner sector gap/overlap before ${d.code}`,
+    );
   }
   const innerSpanSum = inner.reduce((acc, d) => acc + (d.arcDeg!.endDeg - d.arcDeg!.startDeg), 0);
   assert.equal(innerSpanSum, 360);
@@ -183,7 +210,28 @@ test("DEVTAS_45 contains exact 1+12+32 Devtas with unique codes, valences, and v
   for (const [idx, d] of outer.entries()) {
     assert.equal(d.angleIndex, idx);
     assert.equal(d.valence, auspiciousCodes.has(d.code) ? "auspicious" : "caution");
+    assert.ok(d.arcDeg !== null);
+    assert.equal(d.arcDeg.endDeg - d.arcDeg.startDeg, 11.25);
+
+    const prevOuter: DevtaCell = outer[(idx + outer.length - 1) % outer.length];
+    assert.equal(
+      normDeg(d.arcDeg.startDeg),
+      normDeg(prevOuter.arcDeg!.endDeg),
+      `Outer wedge gap/overlap before ${d.code}`,
+    );
+
+    const midDeg = normDeg((d.arcDeg.startDeg + d.arcDeg.endDeg) / 2);
+    const dir8Idx = Math.floor(normDeg(midDeg + 22.5) / 45) % 8;
+    const zone16Idx = Math.floor(normDeg(midDeg + 11.25) / 22.5) % 16;
+    assert.equal(d.direction, VASTU_8_DIRECTIONS[dir8Idx], `Direction mismatch on ${d.code}`);
+    assert.equal(
+      d.element,
+      ZONE_ELEMENT_MAP[VASTU_16_ZONES[zone16Idx]],
+      `Element mismatch on ${d.code}`,
+    );
   }
+  const outerSpanSum = outer.reduce((acc, d) => acc + (d.arcDeg!.endDeg - d.arcDeg!.startDeg), 0);
+  assert.equal(outerSpanSum, 360);
   assert.deepEqual(outer[0].arcDeg, { startDeg: 315, endDeg: 326.25 });
   assert.deepEqual(outer[31].arcDeg, { startDeg: 303.75, endDeg: 315 });
 
@@ -248,7 +296,7 @@ test("DEVTAS_45 maps cleanly to an exact non-overlapping 9x9 = 81 Paramasayika g
 });
 
 test("REMEDY_PRODUCTS preserves core IDs and populates modular PDP metadata", () => {
-  const productIds = new Set(REMEDY_PRODUCTS.map((p) => p.id));
+  const productIds = new Set<string>(REMEDY_PRODUCTS.map((p) => p.id));
   const productSlugs = new Set(REMEDY_PRODUCTS.map((p) => p.slug));
   assert.equal(productIds.size, REMEDY_PRODUCTS.length);
   assert.equal(productSlugs.size, REMEDY_PRODUCTS.length);
@@ -256,13 +304,35 @@ test("REMEDY_PRODUCTS preserves core IDs and populates modular PDP metadata", ()
   for (const requiredId of [
     "kuber-ji-brass-8in",
     "brass-shree-yantra",
+    "kamdhenu-cow-1kg",
+    "brass-owl-idol",
     "brass-vastu-strip",
+    "copper-vastu-strip",
     "aluminium-vastu-strip",
+    "panchdhatu-vastu-rods",
+    "vastu-yantra-kit",
   ]) {
     assert.ok(productIds.has(requiredId), `Missing preserved product id: ${requiredId}`);
   }
 
   for (const p of REMEDY_PRODUCTS) {
+    assert.match(p.slug, /^[a-z0-9-]+$/, `Invalid slug format on ${p.id}: ${p.slug}`);
+    assert.equal(p.categoryLabelEn, CATEGORY_LABELS[p.category].en);
+    assert.equal(p.categoryLabelHi, CATEGORY_LABELS[p.category].hi);
+    assert.ok(p.nameEn.trim().length > 0);
+    assert.ok(p.nameHi.trim().length > 0);
+    assert.ok(p.puritySpec.trim().length > 0);
+    assert.ok(p.weightLabel.trim().length > 0);
+    assert.ok(p.zoneBadgeEn.trim().length > 0);
+    assert.ok(p.zoneBadgeHi.trim().length > 0);
+    assert.ok(p.descriptionEn.trim().length > 0);
+    assert.ok(p.descriptionHi.trim().length > 0);
+    assert.ok(p.outcomeSubtitleEn.trim().length > 0);
+    assert.ok(p.outcomeSubtitleHi.trim().length > 0);
+    assert.ok(p.planetGuidanceEn.trim().length > 0);
+    assert.ok(p.planetGuidanceHi.trim().length > 0);
+    assert.ok(p.scripturalNoteEn.trim().length > 0);
+    assert.ok(p.scripturalNoteHi.trim().length > 0);
     assert.ok(p.dimensions.trim().length > 0, `Missing dimensions on ${p.id}`);
     assert.ok(p.dispatchNoteEn.trim().length > 0);
     assert.ok(p.dispatchNoteHi.trim().length > 0);
@@ -274,6 +344,7 @@ test("REMEDY_PRODUCTS preserves core IDs and populates modular PDP metadata", ()
     assert.ok(productIds.has(p.pairWithProductId), `Invalid pairWithProductId on ${p.id}`);
     assert.ok(p.comparisonRows.length >= 4, `Expected >=4 comparisonRows on ${p.id}`);
     assert.ok(p.faqs.length >= 3, `Expected >=3 faqs on ${p.id}`);
+    assert.ok(Number.isFinite(p.mrpInr) && Number.isFinite(p.priceInr));
     assert.ok(p.mrpInr >= p.priceInr && p.priceInr > 0);
     assert.ok(p.symptomsEn.every((s) => s.trim().length > 0));
     assert.ok(p.symptomsHi.every((s) => s.trim().length > 0));
@@ -299,5 +370,65 @@ test("REMEDY_PRODUCTS preserves core IDs and populates modular PDP metadata", ()
           f.answerHi.trim().length > 0,
       ),
     );
+  }
+});
+
+test("Catalog and Devta lookup helpers resolve products, pairs, goals, and external recommendations", () => {
+  for (const p of REMEDY_PRODUCTS) {
+    assert.equal(getProductById(p.id)?.id, p.id);
+    assert.equal(getProductBySlug(p.slug)?.id, p.id);
+    const paired = getPairedProduct(p);
+    assert.ok(paired !== null, `Missing paired product for ${p.id}`);
+    assert.notEqual(paired.id, p.id);
+  }
+  assert.equal(getProductById("non-existent-id"), null);
+  assert.equal(getProductBySlug("non-existent-slug"), null);
+
+  assert.equal(getDevtaByCode("C1")?.nameEn, "Brahma");
+  assert.equal(getDevtaByCode("IN1")?.nameEn, "Bhudhar");
+  assert.equal(getDevtaByCode("N4")?.nameEn, "Bhallat");
+  assert.equal(getDevtaByCode("NOPE"), null);
+
+  const allGoals: DevtaGoal[] = [
+    "career",
+    "wealth",
+    "harmony",
+    "health",
+    "peace",
+    "business",
+    "industrial",
+    "protection",
+  ];
+  for (const goal of allGoals) {
+    const matches = getDevtasForGoal(goal);
+    assert.ok(matches.length > 0, `Expected Devtas matching goal ${goal}`);
+    assert.ok(matches.every((d) => d.goals.includes(goal)));
+  }
+
+  for (const p of REMEDY_PRODUCTS) {
+    const devtas = getDevtasForProduct(p.id);
+    assert.ok(devtas.length > 0, `Expected at least one Devta linked to ${p.id}`);
+    assert.ok(devtas.every((d) => d.linkedProductId === p.id));
+  }
+  assert.deepEqual(getDevtasForProduct("non-existent-id"), []);
+
+  for (const dir of COMPASS_DIRECTIONS) {
+    assert.ok(
+      getProductBySlug(dir.productSlug) !== null,
+      `COMPASS_DIRECTIONS.${dir.direction}.productSlug (${dir.productSlug}) not found`,
+    );
+  }
+
+  const rooms: RoomType[] = ["Bedroom", "Kitchen", "Toilet", "Mandir", "Office"];
+  for (const room of rooms) {
+    for (const zone of VASTU_16_ZONES) {
+      const evaluation = evaluateZoneColor(room, zone);
+      for (const prodId of evaluation.recommendedProductIds) {
+        assert.ok(
+          getProductById(prodId) !== null,
+          `evaluateZoneColor(${room}, ${zone}) returned unknown product ${prodId}`,
+        );
+      }
+    }
   }
 });

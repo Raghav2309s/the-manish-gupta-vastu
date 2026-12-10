@@ -1,4 +1,5 @@
 import type { PanchTatva } from "../lib/vastu-math.ts";
+import type { RemedyProductId } from "./catalog.ts";
 
 export type DevtaRing = "center" | "inner" | "outer";
 export type DevtaValence = "core" | "auspicious" | "caution";
@@ -20,6 +21,16 @@ export interface DevtaGridPos {
   colSpan: number;
 }
 
+/**
+ * Clockwise SVG compass span in degrees where 0° = North, 90° = East,
+ * 180° = South, and 270° = West.
+ *
+ * Wrap-around normalization (`IN1` Bhudhar): `IN1` spans North across 0° and
+ * is stored with `startDeg: -22.5, endDeg: 22.5` (equivalent to `337.5°..22.5°`
+ * mod 360) so `endDeg > startDeg` holds uniformly for SVG arc geometry and
+ * midpoint math. Angle hit-testers operating in `[0, 360)` should normalize
+ * angles across 360° (e.g., `angle >= 337.5 || angle < 22.5`).
+ */
 export interface DevtaArcDeg {
   startDeg: number;
   endDeg: number;
@@ -45,7 +56,7 @@ export interface DevtaCell {
   placementRuleHi: string;
   remedyEn: string;
   remedyHi: string;
-  linkedProductId: string;
+  linkedProductId: RemedyProductId;
 }
 
 const ELEMENT_LABELS: Record<PanchTatva, { en: string; hi: string }> = {
@@ -68,6 +79,22 @@ const AUSPICIOUS_OUTER_CODES = new Set([
   "W3",
   "W4",
 ]);
+
+const OUTER_WALL_ORDER = ["N", "E", "S", "W"] as const;
+
+/**
+ * Derives the clockwise 0..31 outer perimeter index directly from a Pada code
+ * (`N1..N8` -> 0..7, `E1..E8` -> 8..15, `S1..S8` -> 16..23, `W1..W8` -> 24..31),
+ * keeping radial and 9×9 grid geometry invariant regardless of seed ordering.
+ */
+function outerIndexFromCode(code: string): number {
+  const match = /^([NESW])([1-8])$/.exec(code);
+  if (!match) {
+    throw new Error(`Invalid outer Devta code: ${code}`);
+  }
+  const wallIndex = OUTER_WALL_ORDER.indexOf(match[1] as (typeof OUTER_WALL_ORDER)[number]);
+  return wallIndex * 8 + (Number(match[2]) - 1);
+}
 
 function outerGridPos(idx: number): DevtaGridPos {
   if (idx < 8) {
@@ -100,7 +127,7 @@ interface OuterDevtaSeed {
   placementRuleHi: string;
   remedyEn: string;
   remedyHi: string;
-  linkedProductId: string;
+  linkedProductId: RemedyProductId;
 }
 
 const OUTER_SEEDS: OuterDevtaSeed[] = [
@@ -586,7 +613,8 @@ const OUTER_SEEDS: OuterDevtaSeed[] = [
   },
 ];
 
-function makeOuterDevta(seed: OuterDevtaSeed, idx: number): DevtaCell {
+function makeOuterDevta(seed: OuterDevtaSeed): DevtaCell {
+  const idx = outerIndexFromCode(seed.code);
   const el = ELEMENT_LABELS[seed.element];
   return {
     ...seed,
@@ -615,7 +643,7 @@ interface InnerDevtaSeed {
   placementRuleHi: string;
   remedyEn: string;
   remedyHi: string;
-  linkedProductId: string;
+  linkedProductId: RemedyProductId;
 }
 
 const INNER_SEEDS: InnerDevtaSeed[] = [
@@ -869,5 +897,17 @@ const CENTER_BRAHMA: DevtaCell = {
 export const DEVTAS_45: DevtaCell[] = [
   CENTER_BRAHMA,
   ...INNER_SEEDS.map((seed, idx) => makeInnerDevta(seed, idx)),
-  ...OUTER_SEEDS.map((seed, idx) => makeOuterDevta(seed, idx)),
+  ...OUTER_SEEDS.map((seed) => makeOuterDevta(seed)),
 ];
+
+export function getDevtaByCode(code: string): DevtaCell | null {
+  return DEVTAS_45.find((d) => d.code === code) ?? null;
+}
+
+export function getDevtasForGoal(goal: DevtaGoal): DevtaCell[] {
+  return DEVTAS_45.filter((d) => d.goals.includes(goal));
+}
+
+export function getDevtasForProduct(productId: string): DevtaCell[] {
+  return DEVTAS_45.filter((d) => d.linkedProductId === productId);
+}

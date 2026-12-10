@@ -1,4 +1,24 @@
+import { siteConfig } from "../config/site.ts";
+
 export type ProductCategorySlug = "idols" | "yantras" | "strips-rods" | "remedies";
+
+export type RemedyProductId =
+  | "kuber-ji-brass-8in"
+  | "brass-shree-yantra"
+  | "kamdhenu-cow-1kg"
+  | "brass-owl-idol"
+  | "brass-vastu-strip"
+  | "copper-vastu-strip"
+  | "aluminium-vastu-strip"
+  | "panchdhatu-vastu-rods"
+  | "vastu-yantra-kit";
+
+export const CATEGORY_LABELS: Record<ProductCategorySlug, { en: string; hi: string }> = {
+  idols: { en: "Sacred Brass Idols", hi: "पीतल की मूर्तियां" },
+  yantras: { en: "Energized Yantras", hi: "सिद्ध यंत्र" },
+  "strips-rods": { en: "Strips & Energy Rods", hi: "पट्टियां और रॉड" },
+  remedies: { en: "Non-Demolition Remedies", hi: "बिना तोड़फोड़ उपाय" },
+};
 
 export interface ProductInstallStep {
   title: string;
@@ -22,7 +42,7 @@ export interface ProductFaq {
 }
 
 export interface RemedyProduct {
-  id: string;
+  id: RemedyProductId;
   slug: string;
   nameEn: string;
   nameHi: string;
@@ -52,10 +72,32 @@ export interface RemedyProduct {
   symptomsHi: string[];
   installStepsEn: ProductInstallStep[];
   installStepsHi: ProductInstallStep[];
-  pairWithProductId: string;
+  pairWithProductId: RemedyProductId;
   comparisonRows: ProductComparisonRow[];
   faqs: ProductFaq[];
 }
+
+type RemedyProductSeed = Omit<RemedyProduct, "categoryLabelEn" | "categoryLabelHi">;
+
+function defineProduct(seed: RemedyProductSeed): RemedyProduct {
+  const categoryLabels = CATEGORY_LABELS[seed.category];
+  return {
+    ...seed,
+    categoryLabelEn: categoryLabels.en,
+    categoryLabelHi: categoryLabels.hi,
+  };
+}
+
+const PRACTITIONER_EN = siteConfig.practitionerName;
+const PRACTITIONER_HI =
+  siteConfig.practitionerName === "Manish Gupta" ? "मनीष गुप्ता" : siteConfig.practitionerName;
+const CITY_EN = siteConfig.city;
+const CITY_HI = siteConfig.city === "Jodhpur" ? "जोधपुर" : siteConfig.city;
+const FREE_SHIP_THRESHOLD_LABEL = siteConfig.freeShippingThresholdInr.toLocaleString("en-IN");
+const RESIDENTIAL_REVIEW_PRICE_INR = 2100;
+const RESIDENTIAL_REVIEW_PRICE_LABEL = RESIDENTIAL_REVIEW_PRICE_INR.toLocaleString("en-IN");
+const YANTRA_KIT_PRICE_INR = 4250;
+const YANTRA_KIT_PRICE_LABEL = YANTRA_KIT_PRICE_INR.toLocaleString("en-IN");
 
 interface ComparisonSpecInput {
   targetZoneEn: string;
@@ -103,8 +145,8 @@ function buildComparisonRows(spec: ComparisonSpecInput): ProductComparisonRow[] 
     {
       criterionEn: "Practitioner Alignment",
       criterionHi: "परामर्श और दीर्घकालिक स्थिरता",
-      targetedEn: "Backed by Manish Gupta's non-demolition Jodhpur practice",
-      targetedHi: "मनीष गुप्ता (जोधपुर) की बिना तोड़फोड़ कार्यप्रणाली पर आधारित",
+      targetedEn: `Backed by ${PRACTITIONER_EN}'s non-demolition ${CITY_EN} practice`,
+      targetedHi: `${PRACTITIONER_HI} (${CITY_HI}) की बिना तोड़फोड़ कार्यप्रणाली पर आधारित`,
       genericEn: "Generic retail item with zero post-purchase guidance",
       genericHi: "खरीद के बाद किसी भी विशेषज्ञ मार्गदर्शन का अभाव",
     },
@@ -146,18 +188,16 @@ function buildInstallSteps(spec: InstallSpecInput): {
   };
 }
 
-const DISPATCH_NOTE_EN = "Dispatched in 24–48 hrs from Jodhpur · Zero-demolition guide enclosed";
-const DISPATCH_NOTE_HI = "जोधपुर से 24–48 घंटे में डिस्पैच · बिना तोड़फोड़ मार्गदर्शिका सहित";
+const DISPATCH_NOTE_EN = `Dispatched in 24–48 hrs from ${CITY_EN} · Zero-demolition guide enclosed`;
+const DISPATCH_NOTE_HI = `${CITY_HI} से 24–48 घंटे में डिस्पैच · बिना तोड़फोड़ मार्गदर्शिका सहित`;
 
-export const REMEDY_PRODUCTS: RemedyProduct[] = [
+const PRODUCT_SEEDS: RemedyProductSeed[] = [
   {
     id: "kuber-ji-brass-8in",
     slug: "kuber-ji-brass-8in",
     nameEn: "Kuber Ji 8″ Brass",
     nameHi: "कुबेर जी (8 इंच शुद्ध पीतल)",
     category: "idols",
-    categoryLabelEn: "Sacred Brass Idols",
-    categoryLabelHi: "पीतल की मूर्तियां",
     mrpInr: 4600,
     priceInr: 3700,
     puritySpec: "100% Virgin Brass",
@@ -245,8 +285,6 @@ export const REMEDY_PRODUCTS: RemedyProduct[] = [
     nameEn: "Brass Shree Yantra",
     nameHi: "पीतल श्री यंत्र (मेरू पृष्ठ)",
     category: "yantras",
-    categoryLabelEn: "Energized Yantras",
-    categoryLabelHi: "सिद्ध यंत्र",
     mrpInr: 3400,
     priceInr: 2750,
     puritySpec: "Solid Panchdhatu & Virgin Brass",
@@ -328,8 +366,6 @@ export const REMEDY_PRODUCTS: RemedyProduct[] = [
     nameEn: "Kamdhenu Cow 1 kg",
     nameHi: "कामधेनु गाय बछड़ा (1 किग्रा)",
     category: "idols",
-    categoryLabelEn: "Sacred Brass Idols",
-    categoryLabelHi: "पीतल की मूर्तियां",
     mrpInr: 2300,
     priceInr: 1850,
     puritySpec: "100% Virgin Brass",
@@ -411,8 +447,6 @@ export const REMEDY_PRODUCTS: RemedyProduct[] = [
     nameEn: "Brass Owl Idol",
     nameHi: "पीतल उल्लू (वायव्य रक्षक)",
     category: "idols",
-    categoryLabelEn: "Sacred Brass Idols",
-    categoryLabelHi: "पीतल की मूर्तियां",
     mrpInr: 1350,
     priceInr: 1050,
     puritySpec: "100% Virgin Brass",
@@ -494,8 +528,6 @@ export const REMEDY_PRODUCTS: RemedyProduct[] = [
     nameEn: "Brass Vastu Energy Strip",
     nameHi: "पीतल वास्तु ऊर्जा पट्टी",
     category: "strips-rods",
-    categoryLabelEn: "Strips & Energy Rods",
-    categoryLabelHi: "पट्टियां और रॉड",
     mrpInr: 1800,
     priceInr: 1450,
     puritySpec: "Pure Virgin Brass (4mm)",
@@ -577,8 +609,6 @@ export const REMEDY_PRODUCTS: RemedyProduct[] = [
     nameEn: "Copper Vastu Balancing Strip",
     nameHi: "तांबा वास्तु संतुलन पट्टी",
     category: "strips-rods",
-    categoryLabelEn: "Strips & Energy Rods",
-    categoryLabelHi: "पट्टियां और रॉड",
     mrpInr: 1650,
     priceInr: 1350,
     puritySpec: "99.9% Electrolytic Copper",
@@ -601,13 +631,13 @@ export const REMEDY_PRODUCTS: RemedyProduct[] = [
     scripturalNoteEn: "Channels Agni into steady creative execution rather than scattered friction.",
     scripturalNoteHi: "अग्नि तत्व को क्रोध या अवरोध के बजाय सृजनात्मक कार्य-शक्ति में रूपांतरित करता है।",
     symptomsEn: [
-      "Main entrance sits in a caution SE/East/South pada (Anil E8/S1 or Yama S5)",
+      "Main entrance sits in a caution SE/East/South pada (Aakash E8, Anil S1, or Yama S5)",
       "Frequent electrical trips, boiler downtime, or SE kitchen Water/Black clash",
       "Payment recoveries or working capital get stuck despite strong sales orders",
       "Homeowners experience afternoon restlessness or sudden irritability in SE rooms",
     ],
     symptomsHi: [
-      "मुख्य द्वार आग्नेय या पूर्व के असंतुलित पद (जैसे अनिल, आकाश या आकाश-द्वार) में है",
+      "मुख्य द्वार पूर्व/आग्नेय/दक्षिण के सावधान पद (आकाश E8, अनिल S1 या यम S5) में है",
       "फैक्ट्री पैनल, बॉयलर या आग्नेय रसोई में बार-बार तकनीकी या जल-तत्व टकराव",
       "अच्छे ऑर्डर मिलने के बाद भी कार्यशील पूंजी या भुगतान अटक जाते हैं",
       "दक्षिण-पूर्व कक्ष में रहने वालों में अनावश्यक चिड़चिड़ापन या ऊर्जा थकान",
@@ -660,8 +690,6 @@ export const REMEDY_PRODUCTS: RemedyProduct[] = [
     nameEn: "Aluminium Anti-Element Strip",
     nameHi: "एल्युमिनियम तत्व पट्टी",
     category: "strips-rods",
-    categoryLabelEn: "Strips & Energy Rods",
-    categoryLabelHi: "पट्टियां और रॉड",
     mrpInr: 1200,
     priceInr: 950,
     puritySpec: "Anodized Pure Aluminium",
@@ -743,8 +771,6 @@ export const REMEDY_PRODUCTS: RemedyProduct[] = [
     nameEn: "45-Devta Panchdhatu Energy Rods (Set of 4)",
     nameHi: "45-देवता पंचधातु ऊर्जा रॉड (4 का सेट)",
     category: "remedies",
-    categoryLabelEn: "Non-Demolition Remedies",
-    categoryLabelHi: "बिना तोड़फोड़ उपाय",
     mrpInr: 2950,
     priceInr: 2400,
     puritySpec: "Solid Panchdhatu Alloy",
@@ -815,8 +841,8 @@ export const REMEDY_PRODUCTS: RemedyProduct[] = [
       {
         questionEn: "Are they helpful for industrial sheds and warehouses?",
         questionHi: "क्या यह औद्योगिक शेड और गोदामों के लिए भी उपयोगी हैं?",
-        answerEn: "Yes. Manish Gupta frequently prescribes Panchdhatu rod grids in Jodhpur & Rajasthan factories to stabilize heavy SW machinery bays without halting work.",
-        answerHi: "जी हां। मनीष गुप्ता जोधपुर व राजस्थान की फैक्ट्रियों में उत्पादन रोके बिना नैऋत्य संतुलन हेतु इनका उपयोग करते हैं।",
+        answerEn: `Yes. ${PRACTITIONER_EN} frequently prescribes Panchdhatu rod grids in ${CITY_EN} & Rajasthan factories to stabilize heavy SW machinery bays without halting work.`,
+        answerHi: `जी हां। ${PRACTITIONER_HI} ${CITY_HI} व राजस्थान की फैक्ट्रियों में उत्पादन रोके बिना नैऋत्य संतुलन हेतु इनका उपयोग करते हैं।`,
       },
     ],
   },
@@ -826,10 +852,8 @@ export const REMEDY_PRODUCTS: RemedyProduct[] = [
     nameEn: "Complete Home Sanctuary Bundle (10% Off)",
     nameHi: "संपूर्ण गृह वास्तु बंडल (10% छूट)",
     category: "yantras",
-    categoryLabelEn: "Energized Yantras",
-    categoryLabelHi: "सिद्ध यंत्र",
     mrpInr: 5200,
-    priceInr: 4250,
+    priceInr: YANTRA_KIT_PRICE_INR,
     puritySpec: "Solid Panchdhatu & Virgin Brass",
     weightLabel: "1,900 g",
     dimensions: "Multi-piece box: 10 in × 8 in × 4.5 in (Kit)",
@@ -892,18 +916,39 @@ export const REMEDY_PRODUCTS: RemedyProduct[] = [
       {
         questionEn: "Does this order qualify automatically for free shipping?",
         questionHi: "क्या इस बंडल पर मुफ्त शिपिंग स्वतः लागू होती है?",
-        answerEn: "Yes. At ₹4,250 it exceeds the ₹4,000 free shipping threshold across India automatically.",
-        answerHi: "जी हां। ₹4,250 मूल्य के कारण पूरे भारत में ₹4,000+ की मुफ्त शिपिंग स्वतः लागू होती है।",
+        answerEn:
+          YANTRA_KIT_PRICE_INR >= siteConfig.freeShippingThresholdInr
+            ? `Yes. At ₹${YANTRA_KIT_PRICE_LABEL} it exceeds the ₹${FREE_SHIP_THRESHOLD_LABEL} free shipping threshold across India automatically.`
+            : `Orders of ₹${FREE_SHIP_THRESHOLD_LABEL} or more qualify for free shipping across India automatically.`,
+        answerHi:
+          YANTRA_KIT_PRICE_INR >= siteConfig.freeShippingThresholdInr
+            ? `जी हां। ₹${YANTRA_KIT_PRICE_LABEL} मूल्य के कारण पूरे भारत में ₹${FREE_SHIP_THRESHOLD_LABEL}+ की मुफ्त शिपिंग स्वतः लागू होती है।`
+            : `पूरे भारत में ₹${FREE_SHIP_THRESHOLD_LABEL}+ के ऑर्डर पर मुफ्त शिपिंग स्वतः लागू होती है।`,
       },
       {
         questionEn: "Can I book a quick floor-plan review after receiving the bundle?",
         questionHi: "क्या बंडल लेने के बाद मैं अपने घर के नक्शे की समीक्षा भी करा सकता हूं?",
-        answerEn: "Yes, you can add our Residential Vastu Plan Review (₹2,100) anytime if you want Manish Gupta to mark exact degrees on your CAD/sketch.",
-        answerHi: "जी हां, आप अपने नक्शे पर सटीक डिग्री चिह्नित कराने के लिए हमारा आवासीय वास्तु परामर्श (₹2,100) कभी भी बुक कर सकते हैं।",
+        answerEn: `Yes, you can add our Residential Vastu Plan Review (₹${RESIDENTIAL_REVIEW_PRICE_LABEL}) anytime if you want ${PRACTITIONER_EN} to mark exact degrees on your CAD/sketch.`,
+        answerHi: `जी हां, आप अपने नक्शे पर सटीक डिग्री चिह्नित कराने के लिए हमारा आवासीय वास्तु परामर्श (₹${RESIDENTIAL_REVIEW_PRICE_LABEL}) कभी भी बुक कर सकते हैं।`,
       },
     ],
   },
 ];
+
+export const REMEDY_PRODUCTS: RemedyProduct[] = PRODUCT_SEEDS.map(defineProduct);
+
+export function getProductById(id: string): RemedyProduct | null {
+  return REMEDY_PRODUCTS.find((p) => p.id === id) ?? null;
+}
+
+export function getProductBySlug(slug: string): RemedyProduct | null {
+  return REMEDY_PRODUCTS.find((p) => p.slug === slug) ?? null;
+}
+
+export function getPairedProduct(product: RemedyProduct): RemedyProduct | null {
+  if (product.pairWithProductId === product.id) return null;
+  return getProductById(product.pairWithProductId);
+}
 
 export interface ConsultationService {
   id: string;
@@ -927,7 +972,7 @@ export const CONSULTATION_SERVICES: ConsultationService[] = [
     titleHi: "आवासीय वास्तु नक्शा समीक्षा",
     subtitleEn: "Apartments, Villas, Independent Homes & Plots",
     subtitleHi: "फ्लैट, विला, स्वतंत्र घर और आवासीय प्लॉट",
-    priceInr: 2100,
+    priceInr: RESIDENTIAL_REVIEW_PRICE_INR,
     durationEn: "25-Min Diagnostic Review",
     turnaroundEn: "48-Hr Report Turnaround",
     deliverablesEn: [
@@ -975,12 +1020,12 @@ export const CONSULTATION_SERVICES: ConsultationService[] = [
     deliverablesEn: [
       "Full 45-Devta & Vastu Purusha Mandala mapping",
       "Ayadi Shadvarga plot/room harmony check + family Moolank",
-      "Online video or Jodhpur in-person session + follow-up Q&A",
+      `Online video or ${CITY_EN} in-person session + follow-up Q&A`,
     ],
     deliverablesHi: [
       "संपूर्ण 45-देवता और वास्तु पुरुष मंडल विश्लेषण",
       "आयादि षड्वर्ग और परिवार मूलांक समन्वय",
-      "ऑनलाइन या जोधपुर व्यक्तिगत सत्र + फॉलो-अप सहायता",
+      `ऑनलाइन या ${CITY_HI} व्यक्तिगत सत्र + फॉलो-अप सहायता`,
     ],
   },
   {
