@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-eczar), Georgia, serif;
+  --font-sans: var(--font-manrope), var(--font-devanagari), system-ui, -apple-system, sans-serif;
+
+  --color-sandstone: #FAF7F2;
+  --color-alabaster: #FFFFFF;
+  --color-border-warm: #E5DEC9;
+  --color-emerald: #13382C;
+  --color-emerald-soft: #1E4D3E;
+  --color-copper: #C26D2D;
+  --color-copper-hover: #A6551B;
+  --color-brass: #D4A84B;
+  --color-ink: #13382C;
+  --color-ink-muted: #3D5248;
+  --color-ink-subtle: #56685F;
+}
+
+:root {
+  color-scheme: light;
+  --bg-canvas: #FAF7F2;
+  --bg-surface: #FFFFFF;
+  --border-sand: #E5DEC9;
+  --brand-emerald: #13382C;
+  --accent-copper: #C26D2D;
+  --accent-brass: #D4A84B;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--brand-emerald);
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--brand-emerald);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  accent-color: var(--brand-emerald);
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: #13382C;
+  color: #FAF7F2;
+}
+
+:focus-visible {
+  outline: 2px solid #C26D2D;
+  outline-offset: 2px;
+}
+
+/* Subtle 45-Devta architectural grid for diagram/blueprint canvases */
+.devta-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(212, 168, 75, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 168, 75, 0.14) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,38 @@
+import type { MetadataRoute } from "next";
+import { siteConfig } from "@/config/site";
+import { VASTU_GUIDES } from "@/data/guides";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const staticRoutes = [
+    "",
+    "/consultation",
+    "/shop/all",
+    "/shop/idols",
+    "/shop/yantras",
+    "/shop/strips-rods",
+    "/shop/remedies",
+    "/academy",
+    "/tools",
+    "/guides",
+    "/contact",
+  ];
+
+  const now = new Date();
+  const entries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
+    url: `${siteConfig.siteUrl}${route}`,
+    lastModified: now,
+    changeFrequency: route === "" ? "weekly" : "monthly",
+    priority: route === "" ? 1 : 0.8,
+  }));
+
+  for (const guide of VASTU_GUIDES) {
+    entries.push({
+      url: `${siteConfig.siteUrl}/guides/${guide.slug}`,
+      lastModified: new Date(guide.updatedAt),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    });
+  }
+
+  return entries;
+}
