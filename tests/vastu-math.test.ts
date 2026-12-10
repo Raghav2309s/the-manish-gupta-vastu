@@ -30,6 +30,14 @@ import {
   getProductBySlug,
 } from "../src/data/catalog.ts";
 import { COMPASS_DIRECTIONS } from "../src/data/compass.ts";
+import { polarToCartesian, wedgePath } from "../src/lib/svg-geometry.ts";
+import {
+  DEVTA_DIRECTION_CHIPS,
+  DEVTA_GOAL_META,
+  DEVTA_VALENCE_META,
+  getDeduplicatedProductsForDevtas,
+  pickRepresentativeDevta,
+} from "../src/lib/devta-ui.ts";
 
 test("Ayadi Shadvarga converts feet to Hastas (1 Hasta = 1.5 ft) and applies exact mod formulas", () => {
   // 15 ft x 12 ft -> 10 Hastas x 8 Hastas -> Area A = 80 sq. Hastas
@@ -431,4 +439,77 @@ test("Catalog and Devta lookup helpers resolve products, pairs, goals, and exter
       }
     }
   }
+});
+
+test("SVG geometry helpers map compass angles cleanly and build valid wedge paths for all DEVTAS_45 arcs", () => {
+  const north = polarToCartesian(150, 150, 100, 0);
+  const east = polarToCartesian(150, 150, 100, 90);
+  const south = polarToCartesian(150, 150, 100, 180);
+  const west = polarToCartesian(150, 150, 100, 270);
+
+  assert.ok(Math.abs(north.x - 150) < 1e-6 && Math.abs(north.y - 50) < 1e-6);
+  assert.ok(Math.abs(east.x - 250) < 1e-6 && Math.abs(east.y - 150) < 1e-6);
+  assert.ok(Math.abs(south.x - 150) < 1e-6 && Math.abs(south.y - 250) < 1e-6);
+  assert.ok(Math.abs(west.x - 50) < 1e-6 && Math.abs(west.y - 150) < 1e-6);
+
+  const in1Path = wedgePath(280, 280, 70, 168, -22.5, 22.5);
+  assert.ok(in1Path.startsWith("M "));
+  assert.ok(in1Path.endsWith("Z"));
+  assert.ok(in1Path.includes("A 168 168 0 0 1"));
+  assert.ok(in1Path.includes("A 70 70 0 0 0"));
+  assert.equal(/NaN|Infinity/.test(in1Path), false);
+
+  for (const cell of DEVTAS_45) {
+    if (!cell.arcDeg) continue;
+    const d = wedgePath(280, 280, 70, 168, cell.arcDeg.startDeg, cell.arcDeg.endDeg);
+    assert.ok(d.startsWith("M ") && d.endsWith("Z"));
+    assert.equal(/NaN|Infinity/.test(d), false, `Invalid wedgePath for ${cell.code}`);
+  }
+});
+
+test("Devta UI helpers cover all directions, goals, valences, and deduplicate remedies", () => {
+  assert.equal(DEVTA_DIRECTION_CHIPS.length, 10);
+  assert.equal(DEVTA_DIRECTION_CHIPS[0].id, "ALL");
+  assert.deepEqual(
+    DEVTA_DIRECTION_CHIPS.slice(1).map((c) => c.id),
+    ["C", "N", "NE", "E", "SE", "S", "SW", "W", "NW"],
+  );
+
+  const expectedGoals: DevtaGoal[] = [
+    "career",
+    "wealth",
+    "harmony",
+    "health",
+    "peace",
+    "business",
+    "industrial",
+    "protection",
+  ];
+  assert.deepEqual(
+    DEVTA_GOAL_META.map((g) => g.id),
+    expectedGoals,
+  );
+  for (const goal of DEVTA_GOAL_META) {
+    assert.ok(goal.labelEn.trim().length > 0 && goal.labelHi.trim().length > 0);
+    assert.ok(goal.descEn.trim().length > 0 && goal.descHi.trim().length > 0);
+  }
+
+  for (const v of ["auspicious", "caution", "core"] as const) {
+    assert.ok(DEVTA_VALENCE_META[v].labelEn.trim().length > 0);
+    assert.ok(DEVTA_VALENCE_META[v].labelHi.trim().length > 0);
+  }
+
+  for (const dir of ["C", "N", "NE", "E", "SE", "S", "SW", "W", "NW"] as const) {
+    const rep = pickRepresentativeDevta(dir);
+    assert.ok(rep !== null, `Missing representative Devta for ${dir}`);
+    assert.equal(rep.direction, dir);
+  }
+  assert.equal(pickRepresentativeDevta("N")?.valence, "auspicious");
+  assert.equal(pickRepresentativeDevta("E")?.valence, "auspicious");
+
+  const wealthDevtas = getDevtasForGoal("wealth");
+  const deduped = getDeduplicatedProductsForDevtas(wealthDevtas);
+  assert.ok(deduped.length > 0 && deduped.length < wealthDevtas.length);
+  const uniqueIds = new Set(deduped.map((p) => p.id));
+  assert.equal(uniqueIds.size, deduped.length);
 });
