@@ -10,6 +10,8 @@ import {
 } from "../src/lib/vastu-math.ts";
 import { buildLocalBusinessJsonLd, buildWhatsAppUrl } from "../src/config/site.ts";
 import { verifyRazorpayPaymentSignature } from "../src/lib/razorpay.ts";
+import { DEVTAS_45 } from "../src/data/devtas.ts";
+import { REMEDY_PRODUCTS } from "../src/data/catalog.ts";
 
 test("Ayadi Shadvarga converts feet to Hastas (1 Hasta = 1.5 ft) and applies exact mod formulas", () => {
   // 15 ft x 12 ft -> 10 Hastas x 8 Hastas -> Area A = 80 sq. Hastas
@@ -95,4 +97,207 @@ test("Razorpay HMAC-SHA256 payment signature verification", () => {
   const sig = createHmac("sha256", secret).update("order_1|pay_2").digest("hex");
   assert.equal(verifyRazorpayPaymentSignature("order_1", "pay_2", sig, secret), true);
   assert.equal(verifyRazorpayPaymentSignature("order_1", "pay_2", "bad_sig", secret), false);
+});
+
+test("DEVTAS_45 contains exact 1+12+32 Devtas with unique codes, valences, and valid product links", () => {
+  assert.equal(DEVTAS_45.length, 45);
+
+  const center = DEVTAS_45.filter((d) => d.ring === "center");
+  const inner = DEVTAS_45.filter((d) => d.ring === "inner");
+  const outer = DEVTAS_45.filter((d) => d.ring === "outer");
+  assert.equal(center.length, 1);
+  assert.equal(inner.length, 12);
+  assert.equal(outer.length, 32);
+
+  assert.equal(center[0].code, "C1");
+  assert.equal(center[0].nameEn, "Brahma");
+  assert.equal(center[0].valence, "core");
+  assert.equal(center[0].angleIndex, null);
+
+  const expectedInnerNames = [
+    "Bhudhar",
+    "Aapaha",
+    "Apavatsa",
+    "Aryama",
+    "Savita",
+    "Savitra",
+    "Vivasvan",
+    "Indra",
+    "Jaya",
+    "Mitra",
+    "Rudra",
+    "Rajyakshama",
+  ];
+  assert.deepEqual(
+    inner.map((d) => d.nameEn),
+    expectedInnerNames,
+  );
+  for (const [idx, d] of inner.entries()) {
+    assert.equal(d.valence, "core");
+    assert.equal(d.angleIndex, idx);
+    assert.ok(d.arcDeg !== null);
+  }
+  const innerSpanSum = inner.reduce((acc, d) => acc + (d.arcDeg!.endDeg - d.arcDeg!.startDeg), 0);
+  assert.equal(innerSpanSum, 360);
+  assert.deepEqual(
+    inner.map((d) => `${d.nameEn}:${d.direction}`),
+    [
+      "Bhudhar:N",
+      "Aapaha:NE",
+      "Apavatsa:NE",
+      "Aryama:E",
+      "Savita:SE",
+      "Savitra:SE",
+      "Vivasvan:S",
+      "Indra:SW",
+      "Jaya:SW",
+      "Mitra:W",
+      "Rudra:NW",
+      "Rajyakshama:NW",
+    ],
+  );
+
+  const expectedOuterCodes = [
+    ...Array.from({ length: 8 }, (_, i) => `N${i + 1}`),
+    ...Array.from({ length: 8 }, (_, i) => `E${i + 1}`),
+    ...Array.from({ length: 8 }, (_, i) => `S${i + 1}`),
+    ...Array.from({ length: 8 }, (_, i) => `W${i + 1}`),
+  ];
+  assert.deepEqual(
+    outer.map((d) => d.code),
+    expectedOuterCodes,
+  );
+
+  const expectedOuterNames = [
+    "Roga", "Naga", "Mukhya", "Bhallat", "Soma", "Bhujag", "Aditi", "Diti",
+    "Sikhi", "Parjanya", "Jayant", "Mahendra", "Surya", "Satya", "Bhrisha", "Aakash",
+    "Anil", "Pusha", "Vitatha", "Grihakshat", "Yama", "Gandharva", "Bhringraj", "Mrigah",
+    "Pitra", "Dauwarik", "Sugreev", "Pushpdant", "Varun", "Asur", "Shosha", "Papyakshma",
+  ];
+  assert.deepEqual(
+    outer.map((d) => d.nameEn),
+    expectedOuterNames,
+  );
+
+  const auspiciousCodes = new Set(["N4", "N5", "N8", "E3", "E4", "S2", "S3", "S4", "W3", "W4"]);
+  for (const [idx, d] of outer.entries()) {
+    assert.equal(d.angleIndex, idx);
+    assert.equal(d.valence, auspiciousCodes.has(d.code) ? "auspicious" : "caution");
+  }
+  assert.deepEqual(outer[0].arcDeg, { startDeg: 315, endDeg: 326.25 });
+  assert.deepEqual(outer[31].arcDeg, { startDeg: 303.75, endDeg: 315 });
+
+  const uniqueCodes = new Set(DEVTAS_45.map((d) => d.code));
+  assert.equal(uniqueCodes.size, 45);
+
+  const productIds = new Set(REMEDY_PRODUCTS.map((p) => p.id));
+  for (const d of DEVTAS_45) {
+    assert.ok(productIds.has(d.linkedProductId), `Invalid linkedProductId on ${d.code}: ${d.linkedProductId}`);
+    assert.ok(d.goals.length > 0, `Missing goals on ${d.code}`);
+    assert.ok(d.nameHi.trim().length > 0);
+    assert.ok(d.elementEn.trim().length > 0);
+    assert.ok(d.elementHi.trim().length > 0);
+    assert.ok(d.guideSummaryEn.trim().length > 0);
+    assert.ok(d.guideSummaryHi.trim().length > 0);
+    assert.ok(d.placementRuleEn.trim().length > 0);
+    assert.ok(d.placementRuleHi.trim().length > 0);
+    assert.ok(d.remedyEn.trim().length > 0);
+    assert.ok(d.remedyHi.trim().length > 0);
+  }
+});
+
+test("DEVTAS_45 maps cleanly to an exact non-overlapping 9x9 = 81 Paramasayika grid", () => {
+  const occupied = Array.from({ length: 9 }, () => Array<string | null>(9).fill(null));
+  let totalCovered = 0;
+
+  for (const devta of DEVTAS_45) {
+    const { rowStart, colStart, rowSpan, colSpan } = devta.gridPos;
+    assert.ok(rowStart >= 1 && colStart >= 1, `Out of bounds start for ${devta.code}`);
+    assert.ok(rowSpan >= 1 && colSpan >= 1, `Invalid span for ${devta.code}`);
+    assert.ok(rowStart + rowSpan - 1 <= 9, `Row overflow for ${devta.code}`);
+    assert.ok(colStart + colSpan - 1 <= 9, `Col overflow for ${devta.code}`);
+
+    for (let r = rowStart; r < rowStart + rowSpan; r++) {
+      for (let c = colStart; c < colStart + colSpan; c++) {
+        assert.equal(
+          occupied[r - 1][c - 1],
+          null,
+          `Grid cell (${r},${c}) double-occupied by ${occupied[r - 1][c - 1]} and ${devta.code}`,
+        );
+        occupied[r - 1][c - 1] = devta.code;
+        totalCovered++;
+      }
+    }
+  }
+
+  assert.equal(totalCovered, 81);
+  assert.equal(occupied[3][3], "C1"); // row 4, col 4
+  assert.equal(occupied[5][5], "C1"); // row 6, col 6
+  assert.equal(occupied[0][0], "N1"); // row 1, col 1
+  assert.equal(occupied[0][8], "E1"); // row 1, col 9
+  assert.equal(occupied[8][8], "S1"); // row 9, col 9
+  assert.equal(occupied[8][0], "W1"); // row 9, col 1
+
+  const innerCardinalCodes = new Set(["IN1", "IN4", "IN7", "IN10"]);
+  for (const d of DEVTAS_45) {
+    const area = d.gridPos.rowSpan * d.gridPos.colSpan;
+    if (d.ring === "center") assert.equal(area, 9);
+    else if (d.ring === "inner") assert.equal(area, innerCardinalCodes.has(d.code) ? 6 : 2);
+    else assert.equal(area, 1);
+  }
+});
+
+test("REMEDY_PRODUCTS preserves core IDs and populates modular PDP metadata", () => {
+  const productIds = new Set(REMEDY_PRODUCTS.map((p) => p.id));
+  const productSlugs = new Set(REMEDY_PRODUCTS.map((p) => p.slug));
+  assert.equal(productIds.size, REMEDY_PRODUCTS.length);
+  assert.equal(productSlugs.size, REMEDY_PRODUCTS.length);
+
+  for (const requiredId of [
+    "kuber-ji-brass-8in",
+    "brass-shree-yantra",
+    "brass-vastu-strip",
+    "aluminium-vastu-strip",
+  ]) {
+    assert.ok(productIds.has(requiredId), `Missing preserved product id: ${requiredId}`);
+  }
+
+  for (const p of REMEDY_PRODUCTS) {
+    assert.ok(p.dimensions.trim().length > 0, `Missing dimensions on ${p.id}`);
+    assert.ok(p.dispatchNoteEn.trim().length > 0);
+    assert.ok(p.dispatchNoteHi.trim().length > 0);
+    assert.ok(p.symptomsEn.length >= 4, `Expected >=4 symptomsEn on ${p.id}`);
+    assert.equal(p.symptomsHi.length, p.symptomsEn.length);
+    assert.equal(p.installStepsEn.length, 5, `Expected 5 installStepsEn on ${p.id}`);
+    assert.equal(p.installStepsHi.length, 5, `Expected 5 installStepsHi on ${p.id}`);
+    assert.notEqual(p.pairWithProductId, p.id, `Self-pairing detected on ${p.id}`);
+    assert.ok(productIds.has(p.pairWithProductId), `Invalid pairWithProductId on ${p.id}`);
+    assert.ok(p.comparisonRows.length >= 4, `Expected >=4 comparisonRows on ${p.id}`);
+    assert.ok(p.faqs.length >= 3, `Expected >=3 faqs on ${p.id}`);
+    assert.ok(p.mrpInr >= p.priceInr && p.priceInr > 0);
+    assert.ok(p.symptomsEn.every((s) => s.trim().length > 0));
+    assert.ok(p.symptomsHi.every((s) => s.trim().length > 0));
+    assert.ok(p.installStepsEn.every((s) => s.title.trim().length > 0 && s.detail.trim().length > 0));
+    assert.ok(p.installStepsHi.every((s) => s.title.trim().length > 0 && s.detail.trim().length > 0));
+    assert.ok(
+      p.comparisonRows.every(
+        (r) =>
+          r.criterionEn.trim().length > 0 &&
+          r.criterionHi.trim().length > 0 &&
+          r.targetedEn.trim().length > 0 &&
+          r.targetedHi.trim().length > 0 &&
+          r.genericEn.trim().length > 0 &&
+          r.genericHi.trim().length > 0,
+      ),
+    );
+    assert.ok(
+      p.faqs.every(
+        (f) =>
+          f.questionEn.trim().length > 0 &&
+          f.questionHi.trim().length > 0 &&
+          f.answerEn.trim().length > 0 &&
+          f.answerHi.trim().length > 0,
+      ),
+    );
+  }
 });
