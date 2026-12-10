@@ -128,9 +128,9 @@ export const DEVTA_VALENCE_META: Record<DevtaValence, DevtaValenceStyle> = {
     labelHi: "सावधानी पद",
     svgFill: "#FDF2EC",
     svgStroke: "#C26D2D",
-    svgText: "#C26D2D",
-    badgeClass: "border-[#C26D2D]/40 bg-[#FDF2EC] text-[#C26D2D]",
-    gridIdleClass: "border-[#C26D2D]/35 bg-[#FDF2EC] text-[#C26D2D] hover:border-[#C26D2D]",
+    svgText: "#9A4D16",
+    badgeClass: "border-[#C26D2D]/45 bg-[#FDF2EC] text-[#9A4D16]",
+    gridIdleClass: "border-[#C26D2D]/40 bg-[#FDF2EC] text-[#9A4D16] hover:border-[#C26D2D]",
   },
   core: {
     labelEn: "Inner Mandala Core",

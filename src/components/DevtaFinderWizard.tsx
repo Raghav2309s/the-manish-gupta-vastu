@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -47,6 +47,15 @@ const GOAL_ICONS: Record<DevtaGoal, React.ComponentType<{ className?: string }>>
   protection: ShieldCheck,
 };
 
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+function getFocusableElements(container: HTMLElement): HTMLElement[] {
+  return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
+    (el) => el.getClientRects().length > 0 && el.getAttribute("aria-hidden") !== "true",
+  );
+}
+
 export function DevtaFinderWizard({
   mode = "inline",
   isOpen = true,
@@ -57,18 +66,66 @@ export function DevtaFinderWizard({
   const [selectedGoal, setSelectedGoal] = useState<DevtaGoal | null>(null);
   const [directionFilter, setDirectionFilter] = useState<DirectionFilter>("ALL");
 
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
   const isModalVisible = mode !== "modal" || isOpen;
 
   useEffect(() => {
     if (mode !== "modal" || !isOpen) return;
+
+    const previousActive =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+
+    const rafId = window.requestAnimationFrame(() => {
+      if (closeButtonRef.current) {
+        closeButtonRef.current.focus();
+      } else {
+        dialogRef.current?.focus();
+      }
+    });
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        onClose?.();
+        event.preventDefault();
+        onCloseRef.current?.();
+        return;
+      }
+
+      if (event.key === "Tab" && dialogRef.current) {
+        const focusables = getFocusableElements(dialogRef.current);
+        if (focusables.length === 0) {
+          event.preventDefault();
+          dialogRef.current.focus();
+          return;
+        }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement;
+
+        if (event.shiftKey) {
+          if (active === first || !dialogRef.current.contains(active)) {
+            event.preventDefault();
+            last.focus();
+          }
+        } else if (active === last || !dialogRef.current.contains(active)) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
+
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [mode, isOpen, onClose]);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener("keydown", handleKeyDown);
+      if (previousActive && previousActive.isConnected) {
+        previousActive.focus();
+      }
+    };
+  }, [mode, isOpen]);
 
   const goalMatches = useMemo<DevtaCell[]>(() => {
     if (!selectedGoal) return [];
@@ -160,6 +217,7 @@ export function DevtaFinderWizard({
           )}
           {mode === "modal" && (
             <button
+              ref={closeButtonRef}
               type="button"
               onClick={onClose}
               aria-label={locale === "hi" ? "विज़ार्ड बंद करें" : "Close Devta finder"}
@@ -190,7 +248,6 @@ export function DevtaFinderWizard({
                   type="button"
                   onClick={() => handleSelectGoal(goal.id)}
                   data-testid={`wizard-goal-${goal.id}`}
-                  aria-pressed={selectedGoal === goal.id}
                   className="flex min-h-11 w-full items-start gap-3 rounded-xl border border-[#E5DEC9] bg-[#FAF7F2] p-3 text-left transition-colors hover:border-[#C26D2D] hover:bg-[#FFFFFF] cursor-pointer"
                 >
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#D4A84B] bg-[#FFFFFF] text-[#13382C]">
@@ -237,7 +294,13 @@ export function DevtaFinderWizard({
                 ? "वैकल्पिक दिशा फ़िल्टर (निश्चित न हो तो सभी दिशाएँ रखें):"
                 : "Optional zone filter (keep All Directions if unsure):"}
             </p>
-            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter Devtas by direction">
+            <div
+              className="flex flex-wrap gap-1.5"
+              role="group"
+              aria-label={
+                locale === "hi" ? "दिशा के अनुसार देव फ़िल्टर करें" : "Filter Devtas by direction"
+              }
+            >
               {DEVTA_DIRECTION_CHIPS.map((chip) => {
                 const isActive = directionFilter === chip.id;
                 const chipLabel =
@@ -362,7 +425,7 @@ export function DevtaFinderWizard({
                             <span className="rounded-md border border-[#E5DEC9] bg-[#FFFFFF] px-2 py-0.5 text-[11px] font-bold text-[#13382C]">
                               {locale === "hi" ? product.zoneBadgeHi : product.zoneBadgeEn}
                             </span>
-                            <span className="tabular-nums font-display text-lg font-bold text-[#C26D2D]">
+                            <span className="tabular-nums font-display text-lg font-bold text-[#9A4D16]">
                               ₹{product.priceInr.toLocaleString("en-IN")}
                             </span>
                           </div>
@@ -419,11 +482,13 @@ export function DevtaFinderWizard({
         className="fixed inset-0 z-50 flex items-center justify-center bg-[#13382C]/55 p-3 sm:p-5"
       >
         <div
+          ref={dialogRef}
+          tabIndex={-1}
           role="dialog"
           aria-modal="true"
           aria-labelledby="devta-wizard-heading"
           data-testid="devta-wizard-modal"
-          className="max-h-[90dvh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[#D4A84B] bg-[#FFFFFF] p-4 shadow-xl sm:p-6"
+          className="max-h-[90dvh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[#D4A84B] bg-[#FFFFFF] p-4 shadow-xl focus:outline-none sm:p-6"
         >
           {wizardBody}
         </div>
