@@ -150,7 +150,7 @@ export function ConsultationClient({ initialPackage }: { initialPackage?: string
         </p>
 
         <form onSubmit={handleSubmit} noValidate className="mt-6 grid gap-5 sm:grid-cols-2">
-          <div>
+          <div className="min-w-0">
             <label htmlFor="consult-name" className="block text-sm font-semibold text-[#13382C]">
               Your Full Name *
             </label>
@@ -165,7 +165,7 @@ export function ConsultationClient({ initialPackage }: { initialPackage?: string
             />
           </div>
 
-          <div>
+          <div className="min-w-0">
             <label htmlFor="consult-city" className="block text-sm font-semibold text-[#13382C]">
               Property City & Area *
             </label>
@@ -180,7 +180,7 @@ export function ConsultationClient({ initialPackage }: { initialPackage?: string
             />
           </div>
 
-          <div>
+          <div className="min-w-0">
             <label htmlFor="consult-mode" className="block text-sm font-semibold text-[#13382C]">
               Preferred Consultation Mode
             </label>
@@ -188,20 +188,20 @@ export function ConsultationClient({ initialPackage }: { initialPackage?: string
               id="consult-mode"
               value={mode}
               onChange={(e) => setMode(e.target.value as "online" | "jodhpur")}
-              className="mt-1.5 min-h-11 w-full rounded-xl border border-[#E5DEC9] bg-[#FAF7F2] px-3.5 text-sm text-[#13382C]"
+              className="mt-1.5 min-h-11 w-full max-w-full rounded-xl border border-[#E5DEC9] bg-[#FAF7F2] px-3.5 text-sm text-[#13382C]"
             >
               <option value="online">Online Video Call (Hindi / English)</option>
               <option value="jodhpur">In-Person Studio / Site Visit ({siteConfig.city})</option>
             </select>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <label htmlFor="consult-plan" className="block text-sm font-semibold text-[#13382C]">
               Floor Plan / Site Sketch (PDF, PNG, JPG)
             </label>
             <label
               htmlFor="consult-plan"
-              className="mt-1.5 flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-dashed border-[#D4A84B] bg-[#FAF7F2] px-3.5 text-sm text-[#3D5248] hover:border-[#13382C]"
+              className="mt-1.5 flex min-h-11 min-w-0 cursor-pointer items-center gap-2 overflow-hidden rounded-xl border border-dashed border-[#D4A84B] bg-[#FAF7F2] px-3.5 text-sm text-[#3D5248] hover:border-[#13382C]"
             >
               <FileUp className="h-4 w-4 text-[#C26D2D]" aria-hidden="true" />
               <span className="truncate">

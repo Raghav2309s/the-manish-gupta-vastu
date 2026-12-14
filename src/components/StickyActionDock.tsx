@@ -50,7 +50,8 @@ export function StickyActionDock() {
             className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[#D4A84B]/50 bg-[#1E4D3E] px-2 text-center text-xs font-semibold text-[#FAF7F2] transition-colors hover:bg-[#265D4B] sm:text-sm cursor-pointer"
           >
             <MessageCircle className="h-4 w-4 shrink-0 text-[#D4A84B]" aria-hidden="true" />
-            <span className="truncate">{locale === "hi" ? "सीधा संदेश" : "WhatsApp"}</span>
+            <span className="sm:hidden">{locale === "hi" ? "संदेश" : "WhatsApp"}</span>
+            <span className="hidden sm:inline">{locale === "hi" ? "सीधा संदेश" : "WhatsApp"}</span>
           </button>
         )}
 
@@ -59,7 +60,8 @@ export function StickyActionDock() {
           className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-[#FAF7F2] px-2 text-center text-xs font-bold text-[#13382C] transition-colors hover:bg-[#FFFFFF] sm:text-sm"
         >
           <Compass className="h-4 w-4 shrink-0 text-[#C26D2D]" aria-hidden="true" />
-          <span className="truncate">{locale === "hi" ? "मुफ्त स्कोर" : "Free Score"}</span>
+          <span className="sm:hidden">{locale === "hi" ? "स्कोर" : "Score"}</span>
+          <span className="hidden sm:inline">{locale === "hi" ? "मुफ्त स्कोर" : "Free Score"}</span>
         </Link>
       </div>
     </div>

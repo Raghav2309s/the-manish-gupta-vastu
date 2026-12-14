@@ -106,7 +106,7 @@ export function Header() {
                 <Compass className="h-5 w-5" aria-hidden="true" />
               </span>
               <span className="flex min-w-0 flex-col leading-tight">
-                <span className="truncate font-display text-sm font-bold tracking-tight text-[#13382C] sm:text-lg">
+                <span className="font-display text-xs font-bold tracking-tight text-[#13382C] sm:truncate sm:text-lg">
                   {siteConfig.brandName}
                 </span>
                 <span className="hidden truncate text-xs font-medium text-[#56685F] sm:block">
@@ -155,7 +155,7 @@ export function Header() {
               onClick={() => setIsCartOpen(true)}
               aria-label={`Open remedy cart (${itemCount} items)`}
               data-testid="cart-open-button"
-              className="relative inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#13382C] bg-[#13382C] px-3.5 text-sm font-semibold text-[#FAF7F2] transition-colors hover:bg-[#1E4D3E] cursor-pointer"
+              className="relative inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[#13382C] bg-[#13382C] px-2.5 text-sm font-semibold text-[#FAF7F2] transition-colors hover:bg-[#1E4D3E] sm:gap-2 sm:px-3.5 cursor-pointer"
             >
               <ShoppingBag className="h-4 w-4 text-[#D4A84B]" aria-hidden="true" />
               <span className="hidden sm:inline">{locale === "hi" ? "कार्ट" : "Cart"}</span>
