@@ -37,6 +37,7 @@ export function Header() {
   const navLinks = [
     { href: "/consultation", labelEn: "Consultation", labelHi: "परामर्श" },
     { href: "/shop/all", labelEn: "Yantras & Shop", labelHi: "यंत्र एवं स्टोर" },
+    { href: "/tools#devta-mandala", labelEn: "45-Devta Chakra", labelHi: "45-देवता चक्र" },
     { href: "/tools", labelEn: "Free Tools", labelHi: "मुफ्त टूल" },
     { href: "/academy", labelEn: "Academy", labelHi: "अकादमी" },
     { href: "/guides", labelEn: "Guides & Quiz", labelHi: "गाइड व क्विज़" },
@@ -55,7 +56,7 @@ export function Header() {
     ).map((p) => ({
       label: locale === "hi" ? p.nameHi : p.nameEn,
       meta: `₹${p.priceInr.toLocaleString("en-IN")} · ${p.zoneBadgeEn}`,
-      href: `/shop/${p.category}#${p.id}`,
+      href: `/shop/product/${p.slug}`,
     }));
 
     const devtaHits = COMPASS_DIRECTIONS.filter(

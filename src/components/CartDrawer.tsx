@@ -90,15 +90,53 @@ export function CartDrawer() {
               </button>
             </div>
 
-            {/* Free Shipping Progress Bar (₹4,000 threshold) */}
+            {/* Multi-Tier Milestones: 10% Bundle (2+ items) + Free Shipping (₹4,000+) */}
             <div className="border-b border-[#E5DEC9] bg-[#FFFFFF] px-5 py-3.5">
-              <div className="mb-2 flex items-center justify-between text-xs font-semibold text-[#13382C]">
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span
+                  data-testid="cart-bundle-milestone"
+                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold ${
+                    itemCount >= 2
+                      ? "bg-[#ECF5F0] text-[#13382C]"
+                      : "border border-[#E5DEC9] bg-[#FAF7F2] text-[#3D5248]"
+                  }`}
+                >
+                  {itemCount >= 2 ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-[#13382C]" aria-hidden="true" />
+                      {locale === "hi" ? "10% बंडल छूट सक्रिय" : "Tier 1: 10% Bundle Active"}
+                    </>
+                  ) : locale === "hi" ? (
+                    "10% बंडल के लिए 2+ आइटम जोड़ें"
+                  ) : (
+                    "Tier 1: Add 2+ items for 10% Bundle"
+                  )}
+                </span>
+                <span
+                  data-testid="cart-shipping-milestone"
+                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold ${
+                    remainingForFreeShippingInr === 0
+                      ? "bg-[#ECF5F0] text-[#13382C]"
+                      : "border border-[#E5DEC9] bg-[#FAF7F2] text-[#9A4D16]"
+                  }`}
+                >
+                  {remainingForFreeShippingInr === 0
+                    ? locale === "hi"
+                      ? "मुफ्त शिपिंग सक्रिय"
+                      : "Tier 2: Free Shipping"
+                    : locale === "hi"
+                      ? `₹${siteConfig.freeShippingThresholdInr.toLocaleString("en-IN")}+ लक्ष्य`
+                      : `Tier 2: ₹${siteConfig.freeShippingThresholdInr.toLocaleString("en-IN")}+`}
+                </span>
+              </div>
+
+              <div className="mb-1.5 flex items-center justify-between text-xs font-semibold text-[#13382C]">
                 {remainingForFreeShippingInr === 0 ? (
                   <span className="flex items-center gap-1.5 text-[#13382C]">
                     <Sparkles className="h-4 w-4 text-[#C26D2D]" aria-hidden="true" />
                     {locale === "hi"
-                      ? "₹4,000+ पर मुफ्त शिपिंग अनलॉक हो गई!"
-                      : "Free Shipping (₹4,000+) unlocked!"}
+                      ? `₹${siteConfig.freeShippingThresholdInr.toLocaleString("en-IN")}+ पर मुफ्त शिपिंग अनलॉक हो गई!`
+                      : `Free Shipping (₹${siteConfig.freeShippingThresholdInr.toLocaleString("en-IN")}+) unlocked!`}
                   </span>
                 ) : (
                   <span>
@@ -156,7 +194,13 @@ export function CartDrawer() {
                             {locale === "hi" ? product.zoneBadgeHi : product.zoneBadgeEn}
                           </span>
                           <h3 className="mt-1.5 font-display text-base font-bold text-[#13382C]">
-                            {locale === "hi" ? product.nameHi : product.nameEn}
+                            <Link
+                              href={`/shop/product/${product.slug}`}
+                              onClick={() => setIsCartOpen(false)}
+                              className="hover:text-[#C26D2D]"
+                            >
+                              {locale === "hi" ? product.nameHi : product.nameEn}
+                            </Link>
                           </h3>
                           <p className="text-xs text-[#56685F]">
                             {product.puritySpec} · {product.weightLabel}

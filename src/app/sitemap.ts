@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 import { VASTU_GUIDES } from "@/data/guides";
+import { REMEDY_PRODUCTS } from "@/data/catalog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
@@ -24,6 +25,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: route === "" ? "weekly" : "monthly",
     priority: route === "" ? 1 : 0.8,
   }));
+
+  for (const product of REMEDY_PRODUCTS) {
+    entries.push({
+      url: `${siteConfig.siteUrl}/shop/product/${product.slug}`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    });
+  }
 
   for (const guide of VASTU_GUIDES) {
     entries.push({

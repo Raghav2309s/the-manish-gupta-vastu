@@ -12,13 +12,14 @@ export const metadata: Metadata = {
 export default async function ToolsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ direction?: string }>;
+  searchParams: Promise<{ direction?: string; devta?: string }>;
 }) {
   const sp = await searchParams;
   const candidate = (sp.direction ?? "NE").toUpperCase();
   const initialZone: VastuZone = (VASTU_16_ZONES as readonly string[]).includes(candidate)
     ? (candidate as VastuZone)
     : "NE";
+  const initialDevtaCode = sp.devta ? sp.devta.toUpperCase() : "N5";
 
   const appSchema = {
     "@context": "https://schema.org",
@@ -39,7 +40,7 @@ export default async function ToolsPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }}
       />
-      <ToolsPageClient initialZone={initialZone} />
+      <ToolsPageClient initialZone={initialZone} initialDevtaCode={initialDevtaCode} />
     </>
   );
 }

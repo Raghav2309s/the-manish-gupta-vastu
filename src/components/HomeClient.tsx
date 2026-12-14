@@ -325,13 +325,22 @@ export function HomeClient() {
               100% Virgin Brass & Solid Panchdhatu remedies with exact weights, zone placement badges, 10% multi-item bundle savings, and free shipping above ₹4,000.
             </p>
           </div>
-          <Link
-            href="/shop/all"
-            className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-[#C26D2D] hover:underline"
-          >
-            <span>Browse Full Remedy Store (9+ Items)</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link
+              href="/tools#devta-mandala"
+              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-[#13382C] hover:underline"
+            >
+              <span>{locale === "hi" ? "45-देवता मंडल देखें" : "Explore 45-Devta Mandala"}</span>
+              <ArrowRight className="h-4 w-4 text-[#C26D2D]" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/shop/all"
+              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-[#C26D2D] hover:underline"
+            >
+              <span>{locale === "hi" ? "सभी उपाय देखें (9+)" : "Browse Full Remedy Store (9+ Items)"}</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
 
         <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

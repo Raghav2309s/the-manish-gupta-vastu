@@ -4,9 +4,14 @@ import React, { useMemo, useState } from "react";
 import {
   AlertTriangle,
   BarChart3,
+  Building2,
   CheckCircle2,
   Compass,
+  Factory,
+  Home,
+  Map as MapIcon,
   Plus,
+  RotateCcw,
   Ruler,
   Sparkles,
 } from "lucide-react";
@@ -41,12 +46,98 @@ const DEFAULT_ANSWERS: HomeChecklistAnswers = {
 
 const ROOM_TYPES: RoomType[] = ["Bedroom", "Kitchen", "Toilet", "Mandir", "Office"];
 
+type ProjectSpaceType = "home" | "office" | "plot" | "factory";
+
+const PROJECT_TYPE_CHIPS: {
+  id: ProjectSpaceType;
+  labelEn: string;
+  labelHi: string;
+  presetAnswers: HomeChecklistAnswers;
+}[] = [
+  {
+    id: "home",
+    labelEn: "Home / Residence",
+    labelHi: "घर / आवास",
+    presetAnswers: DEFAULT_ANSWERS,
+  },
+  {
+    id: "office",
+    labelEn: "Shop / Office",
+    labelHi: "दुकान / ऑफिस",
+    presetAnswers: {
+      mainEntrance: "N",
+      kitchen: "SE",
+      masterBedroom: "SW",
+      mandir: "NE",
+      toilets: "NW",
+      undergroundTank: "NE",
+      overheadTank: "S",
+      staircase: "W",
+    },
+  },
+  {
+    id: "plot",
+    labelEn: "Plot / Land",
+    labelHi: "प्लॉट / भूमि",
+    presetAnswers: {
+      mainEntrance: "E",
+      kitchen: "SE",
+      masterBedroom: "S",
+      mandir: "NE",
+      toilets: "W",
+      undergroundTank: "NE",
+      overheadTank: "SW",
+      staircase: "S",
+    },
+  },
+  {
+    id: "factory",
+    labelEn: "Factory / Industrial",
+    labelHi: "फैक्ट्री / उद्योग",
+    presetAnswers: {
+      mainEntrance: "E",
+      kitchen: "SE",
+      masterBedroom: "SW",
+      mandir: "NE",
+      toilets: "NW",
+      undergroundTank: "N",
+      overheadTank: "SW",
+      staircase: "W",
+    },
+  },
+];
+
+const SEVERE_EXAMPLE_ANSWERS: HomeChecklistAnswers = {
+  mainEntrance: "SW",
+  kitchen: "NE",
+  masterBedroom: "NE",
+  mandir: "S",
+  toilets: "NE",
+  undergroundTank: "SW",
+  overheadTank: "NE",
+  staircase: "NE",
+};
+
+const COMPASS_8_CARDS: { dir: (typeof VASTU_8_DIRECTIONS)[number]; en: string; hi: string }[] = [
+  { dir: "N", en: "North", hi: "उत्तर" },
+  { dir: "NE", en: "North-East", hi: "ईशान" },
+  { dir: "E", en: "East", hi: "पूर्व" },
+  { dir: "SE", en: "South-East", hi: "आग्नेय" },
+  { dir: "S", en: "South", hi: "दक्षिण" },
+  { dir: "SW", en: "South-West", hi: "नैऋत्य" },
+  { dir: "W", en: "West", hi: "पश्चिम" },
+  { dir: "NW", en: "North-West", hi: "वायव्य" },
+];
+
 export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZone }) {
   const { locale, addToCart, openInquiry } = useApp();
 
   // 1. Zone Color & Element State
   const [room, setRoom] = useState<RoomType>("Toilet");
   const [zone, setZone] = useState<VastuZone>(initialZone);
+  const [zoneGridMode, setZoneGridMode] = useState<"8" | "16">(
+    (VASTU_8_DIRECTIONS as readonly string[]).includes(initialZone) ? "8" : "16",
+  );
   const zoneResult = useMemo(() => evaluateZoneColor(room, zone), [room, zone]);
 
   // 2. Ayadi Shadvarga State
@@ -60,6 +151,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
   }, [lengthInput, widthInput, unit]);
 
   // 3. 60-Second Home Vastu Scorer State
+  const [projectType, setProjectType] = useState<ProjectSpaceType>("home");
   const [answers, setAnswers] = useState<HomeChecklistAnswers>(DEFAULT_ANSWERS);
   const homeScoreResult = useMemo(() => scoreHomeVastuChecklist(answers), [answers]);
 
@@ -124,27 +216,84 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
             </div>
 
             <div>
-              <label htmlFor="vastu-16-zone-select" className="block text-sm font-semibold text-[#13382C]">
-                {locale === "hi" ? "16 वास्तु ज़ोन चुनें" : "16 Vastu Compass Zone"}
-              </label>
-              <div className="mt-2 grid grid-cols-4 gap-2 sm:grid-cols-8">
-                {VASTU_16_ZONES.map((z) => (
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="block text-sm font-semibold text-[#13382C]">
+                  {zoneGridMode === "8"
+                    ? locale === "hi"
+                      ? "8 मुख्य दिशा चुनें"
+                      : "8 Primary Directions"
+                    : locale === "hi"
+                      ? "16 वास्तु ज़ोन चुनें"
+                      : "16 Vastu Compass Zone"}
+                </span>
+                <div className="inline-flex rounded-lg border border-[#E5DEC9] bg-[#FAF7F2] p-0.5 text-xs font-bold">
                   <button
-                    key={z}
                     type="button"
-                    onClick={() => setZone(z)}
-                    data-testid={`zone-dir-${z}`}
-                    aria-pressed={zone === z}
-                    className={`min-h-11 rounded-lg border text-xs font-bold cursor-pointer ${
-                      zone === z
-                        ? "border-[#C26D2D] bg-[#C26D2D] text-[#FFFFFF]"
-                        : "border-[#E5DEC9] bg-[#FAF7F2] text-[#13382C] hover:border-[#13382C]"
+                    onClick={() => setZoneGridMode("8")}
+                    data-testid="zone-mode-8"
+                    aria-pressed={zoneGridMode === "8"}
+                    className={`min-h-8 rounded-md px-2.5 cursor-pointer ${
+                      zoneGridMode === "8" ? "bg-[#13382C] text-[#FAF7F2]" : "text-[#13382C]"
                     }`}
                   >
-                    {z}
+                    8-Dir
                   </button>
-                ))}
+                  <button
+                    type="button"
+                    onClick={() => setZoneGridMode("16")}
+                    data-testid="zone-mode-16"
+                    aria-pressed={zoneGridMode === "16"}
+                    className={`min-h-8 rounded-md px-2.5 cursor-pointer ${
+                      zoneGridMode === "16" ? "bg-[#13382C] text-[#FAF7F2]" : "text-[#13382C]"
+                    }`}
+                  >
+                    16-Zone
+                  </button>
+                </div>
               </div>
+
+              {zoneGridMode === "8" ? (
+                <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  {COMPASS_8_CARDS.map((card) => (
+                    <button
+                      key={card.dir}
+                      type="button"
+                      onClick={() => setZone(card.dir)}
+                      data-testid={`zone-dir-${card.dir}`}
+                      aria-pressed={zone === card.dir}
+                      className={`min-h-11 rounded-xl border px-2.5 py-2 text-left text-xs font-bold cursor-pointer ${
+                        zone === card.dir
+                          ? "border-[#C26D2D] bg-[#C26D2D] text-[#FFFFFF]"
+                          : "border-[#E5DEC9] bg-[#FAF7F2] text-[#13382C] hover:border-[#13382C]"
+                      }`}
+                    >
+                      <span className="block text-sm">{card.dir}</span>
+                      <span className="block text-[11px] font-medium opacity-90">
+                        {locale === "hi" ? card.hi : card.en}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <div className="mt-2 grid grid-cols-4 gap-2 sm:grid-cols-8">
+                  {VASTU_16_ZONES.map((z) => (
+                    <button
+                      key={z}
+                      type="button"
+                      onClick={() => setZone(z)}
+                      data-testid={`zone-dir-${z}`}
+                      aria-pressed={zone === z}
+                      className={`min-h-11 rounded-lg border text-xs font-bold cursor-pointer ${
+                        zone === z
+                          ? "border-[#C26D2D] bg-[#C26D2D] text-[#FFFFFF]"
+                          : "border-[#E5DEC9] bg-[#FAF7F2] text-[#13382C] hover:border-[#13382C]"
+                      }`}
+                    >
+                      {z}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
 
@@ -293,6 +442,33 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
               </div>
             </div>
 
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                data-testid="ayadi-load-example"
+                onClick={() => {
+                  setUnit("feet");
+                  setLengthInput("15");
+                  setWidthInput("12");
+                }}
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-[#D4A84B] bg-[#FFFFFF] px-3 text-xs font-bold text-[#13382C] hover:border-[#C26D2D] cursor-pointer"
+              >
+                <Sparkles className="h-3.5 w-3.5 text-[#C26D2D]" aria-hidden="true" />
+                <span>{locale === "hi" ? "उदाहरण (15×12 ft)" : "Load Example (15×12 ft)"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setUnit("hastas");
+                  setLengthInput("9");
+                  setWidthInput("7");
+                }}
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-[#E5DEC9] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#13382C] hover:border-[#13382C] cursor-pointer"
+              >
+                <span>{locale === "hi" ? "शुभ हस्त (9×7)" : "Auspicious (9×7 Hastas)"}</span>
+              </button>
+            </div>
+
             <div className="rounded-lg border border-[#E5DEC9] bg-[#FFFFFF] p-3 text-xs text-[#3D5248]">
               <p className="tabular-nums font-semibold text-[#13382C]">
                 {ayadiResult.lengthHastas} × {ayadiResult.widthHastas} Hastas
@@ -379,8 +555,68 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
         <p className="mt-1.5 max-w-2xl text-sm text-[#3D5248]">
           {locale === "hi"
             ? "8 प्रमुख स्थानों की दिशा चुनें (+12.5 आदर्श, +6 मध्यम, 0 गंभीर दोष) और तुरंत 5-तत्व चार्ट देखें।"
-            : "Score 8 core home locations (+12.5 ideal, +6 neutral, 0 severe defect) to generate your live 5-Element Bar Chart and non-demolition action list."}
+            : "Score 8 core locations (+12.5 ideal, +6 neutral, 0 severe defect) to generate your live 5-Element Bar Chart and non-demolition action list."}
         </p>
+
+        {/* Project Type Chips + Load Example Presets */}
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <div role="group" aria-label="Project space type" className="flex flex-wrap gap-2">
+            {PROJECT_TYPE_CHIPS.map((pt) => {
+              const Icon =
+                pt.id === "home"
+                  ? Home
+                  : pt.id === "office"
+                    ? Building2
+                    : pt.id === "plot"
+                      ? MapIcon
+                      : Factory;
+              const active = projectType === pt.id;
+              return (
+                <button
+                  key={pt.id}
+                  type="button"
+                  data-testid={`scorer-project-${pt.id}`}
+                  aria-pressed={active}
+                  onClick={() => {
+                    setProjectType(pt.id);
+                    setAnswers(pt.presetAnswers);
+                  }}
+                  className={`inline-flex min-h-11 items-center gap-1.5 rounded-xl border px-3.5 text-xs font-bold cursor-pointer ${
+                    active
+                      ? "border-[#13382C] bg-[#13382C] text-[#FAF7F2]"
+                      : "border-[#E5DEC9] bg-[#FAF7F2] text-[#13382C] hover:border-[#C26D2D]"
+                  }`}
+                >
+                  <Icon className={`h-3.5 w-3.5 ${active ? "text-[#D4A84B]" : "text-[#C26D2D]"}`} aria-hidden="true" />
+                  <span>{locale === "hi" ? pt.labelHi : pt.labelEn}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              data-testid="scorer-load-example"
+              onClick={() => setAnswers(SEVERE_EXAMPLE_ANSWERS)}
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[#D4A84B] bg-[#FAF7F2] px-3 text-xs font-bold text-[#13382C] hover:border-[#C26D2D] cursor-pointer"
+            >
+              <Sparkles className="h-3.5 w-3.5 text-[#C26D2D]" aria-hidden="true" />
+              <span>{locale === "hi" ? "दोष उदाहरण लोड करें" : "Load Example (Defects)"}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                const activeChip = PROJECT_TYPE_CHIPS.find((p) => p.id === projectType);
+                setAnswers(activeChip ? activeChip.presetAnswers : DEFAULT_ANSWERS);
+              }}
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[#E5DEC9] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#56685F] hover:text-[#13382C] cursor-pointer"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{locale === "hi" ? "रीसेट" : "Reset"}</span>
+            </button>
+          </div>
+        </div>
 
         <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
           <div className="grid gap-3 sm:grid-cols-2">

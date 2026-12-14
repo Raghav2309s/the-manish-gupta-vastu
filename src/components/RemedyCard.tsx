@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Plus, Scale, Shield } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Plus, Scale, Shield } from "lucide-react";
 import type { RemedyProduct } from "@/data/catalog";
 import { useApp } from "@/components/AppProvider";
 
@@ -46,7 +47,12 @@ export function RemedyCard({ product }: { product: RemedyProduct }) {
         </div>
 
         <h3 className="mt-4 font-display text-lg font-bold leading-snug text-[#13382C]">
-          {locale === "hi" ? product.nameHi : product.nameEn}
+          <Link
+            href={`/shop/product/${product.slug}`}
+            className="hover:text-[#C26D2D] transition-colors"
+          >
+            {locale === "hi" ? product.nameHi : product.nameEn}
+          </Link>
         </h3>
 
         <p className="mt-1.5 text-sm leading-relaxed text-[#3D5248]">
@@ -65,25 +71,36 @@ export function RemedyCard({ product }: { product: RemedyProduct }) {
         </div>
       </div>
 
-      <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#E5DEC9] pt-4">
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5 border-t border-[#E5DEC9] pt-4">
         <div>
           <span className="tabular-nums block text-xs text-[#56685F] line-through">
             MRP ₹{product.mrpInr.toLocaleString("en-IN")}
           </span>
-          <span className="tabular-nums font-display text-2xl font-bold text-[#C26D2D]">
+          <span className="tabular-nums font-display text-2xl font-bold text-[#9A4D16]">
             ₹{product.priceInr.toLocaleString("en-IN")}
           </span>
         </div>
 
-        <button
-          type="button"
-          onClick={() => addToCart(product.id, true)}
-          data-testid={`add-to-cart-${product.id}`}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[#13382C] px-4 text-sm font-semibold text-[#FAF7F2] transition-colors hover:bg-[#1E4D3E] cursor-pointer"
-        >
-          <Plus className="h-4 w-4 text-[#D4A84B]" aria-hidden="true" />
-          <span>{locale === "hi" ? "जोड़ें" : "Add to Cart"}</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href={`/shop/product/${product.slug}`}
+            data-testid={`view-product-${product.id}`}
+            className="inline-flex min-h-11 items-center gap-1 rounded-xl border border-[#E5DEC9] bg-[#FAF7F2] px-3 text-xs font-bold text-[#13382C] transition-colors hover:border-[#C26D2D]"
+          >
+            <span>{locale === "hi" ? "विवरण" : "View Details"}</span>
+            <ArrowRight className="h-3.5 w-3.5 text-[#C26D2D]" aria-hidden="true" />
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => addToCart(product.id, true)}
+            data-testid={`add-to-cart-${product.id}`}
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[#13382C] px-3.5 text-sm font-semibold text-[#FAF7F2] transition-colors hover:bg-[#1E4D3E] cursor-pointer"
+          >
+            <Plus className="h-4 w-4 text-[#D4A84B]" aria-hidden="true" />
+            <span>{locale === "hi" ? "जोड़ें" : "Add to Cart"}</span>
+          </button>
+        </div>
       </div>
     </article>
   );
