@@ -31,13 +31,16 @@ import {
   getPairedProduct,
   type RemedyProduct,
 } from "@/data/catalog";
+import { getPdpOrderChecklist } from "@/data/disclaimers-checklists";
 import { getDevtasForProduct } from "@/data/devtas";
 
 export function ProductDetailClient({ product }: { product: RemedyProduct }) {
   const { locale, addToCart, openInquiry } = useApp();
   const [quantity, setQuantity] = useState(1);
   const [checkedSymptoms, setCheckedSymptoms] = useState<number[]>([]);
+  const [checkedReadiness, setCheckedReadiness] = useState<string[]>([]);
   const [showStickyBar, setShowStickyBar] = useState(false);
+  const orderChecklist = getPdpOrderChecklist(product, locale);
 
   const pairedProduct = getPairedProduct(product);
   const linkedDevtas = getDevtasForProduct(product.id);
@@ -72,6 +75,12 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
     );
   };
 
+  const toggleReadinessItem = (id: string) => {
+    setCheckedReadiness((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+    );
+  };
+
   const handleAddQuantityToCart = () => {
     for (let i = 0; i < quantity; i++) {
       addToCart(product.id, i === quantity - 1);
@@ -92,6 +101,7 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
     { href: "#why", en: "Why This", hi: "क्यों चुनें" },
     { href: "#placement", en: "Placement & Gita", hi: "दिशा व शास्त्र" },
     { href: "#install", en: "Installation", hi: "स्थापना विधि" },
+    { href: "#checklist", en: "Order Checklist", hi: "ऑर्डर चेकलिस्ट" },
     { href: "#bundle", en: "Smart Bundle", hi: "स्मार्ट बंडल" },
     { href: "#outcomes", en: "Outcomes", hi: "परिणाम पैटर्न" },
     { href: "#compare", en: "Compare", hi: "तुलना" },
@@ -349,7 +359,7 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
       </section>
 
       {/* 2. Sticky Section Anchor Tabs */}
-      <div className="sticky top-[6.5rem] z-20 border-y border-[#E5DEC9] bg-[#FAF7F2]/95 backdrop-blur-sm">
+      <div className="sticky top-[8.5rem] z-20 border-y border-[#E5DEC9] bg-[#FAF7F2]/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto px-4 py-2 sm:px-6 lg:px-8">
           {anchorTabs.map((tab) => (
             <a
@@ -493,6 +503,64 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
               </li>
             ))}
           </ol>
+        </section>
+
+        {/* 5B. Pre-Order Placement & Policy Completeness Checklist (#checklist) */}
+        <section
+          id="checklist"
+          data-testid="pdp-completeness-checklist"
+          className="rounded-2xl border border-[#D4A84B] bg-[#FFFFFF] p-6 sm:p-8"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="font-display text-2xl font-bold text-[#13382C]">
+                {locale === "hi"
+                  ? "ऑर्डर व स्थापना पूर्णता चेकलिस्ट"
+                  : "Before You Order — Placement & Policy Checklist"}
+              </h2>
+              <p className="mt-1 text-sm text-[#3D5248]">
+                {locale === "hi"
+                  ? "सही दिशा, धातु माप और डिस्पैच/रिटर्न विवरण की पुष्टि करें ताकि उपाय बिना किसी संदेह के स्थापित हो।"
+                  : "Verify directional degree readiness, physical clearances, and included guidelines before ordering."}
+              </p>
+            </div>
+            <span className="rounded-full border border-[#D4A84B] bg-[#FAF7F2] px-3.5 py-1.5 text-xs font-bold text-[#13382C]">
+              {locale === "hi"
+                ? `${checkedReadiness.length} / ${orderChecklist.length} जांचा गया`
+                : `${checkedReadiness.length} of ${orderChecklist.length} verified`}
+            </span>
+          </div>
+
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            {orderChecklist.map((item) => {
+              const isChecked = checkedReadiness.includes(item.id);
+              return (
+                <label
+                  key={item.id}
+                  className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors ${
+                    isChecked
+                      ? "border-[#13382C] bg-[#ECF5F0]"
+                      : "border-[#E5DEC9] bg-[#FAF7F2] hover:border-[#C26D2D]"
+                  }`}
+                >
+                  <input
+                    type="checkbox"
+                    checked={isChecked}
+                    onChange={() => toggleReadinessItem(item.id)}
+                    className="mt-0.5 h-5 w-5 shrink-0 accent-[#13382C]"
+                  />
+                  <div>
+                    <span className="block font-display text-sm font-bold text-[#13382C]">
+                      {item.title}
+                    </span>
+                    <span className="mt-1 block text-xs leading-relaxed text-[#3D5248]">
+                      {item.detail}
+                    </span>
+                  </div>
+                </label>
+              );
+            })}
+          </div>
         </section>
 
         {/* 6. Smart Pair Bundle Box (#bundle) */}

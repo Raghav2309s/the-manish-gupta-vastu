@@ -3,7 +3,14 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Mail, MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
-import { buildWhatsAppUrl, getStudioLocationLabel, siteConfig } from "@/config/site";
+import {
+  buildMailtoHref,
+  buildPhoneHref,
+  buildWhatsAppUrl,
+  getPublicContactFallbacks,
+  getStudioLocationLabel,
+  siteConfig,
+} from "@/config/site";
 import { useApp } from "@/components/AppProvider";
 
 export function ContactClient() {
@@ -12,6 +19,15 @@ export function ContactClient() {
   const [topic, setTopic] = useState("Residential Vastu");
   const [message, setMessage] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const fallbacks = getPublicContactFallbacks(locale);
+  const waDeskHref = buildWhatsAppUrl(
+    `Namaste ${siteConfig.practitionerName} (${siteConfig.city}), I have an inquiry regarding Vastu / Numerology.`,
+  );
+  const phoneHref = buildPhoneHref();
+  const mailHref = buildMailtoHref(
+    siteConfig.contactEmail,
+    `Consultation Inquiry — ${siteConfig.brandName}`,
+  );
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -53,14 +69,14 @@ export function ContactClient() {
               <div className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#C26D2D]" aria-hidden="true" />
                 <div>
-                  <dt className="font-bold text-[#13382C]">Studio City & Address</dt>
+                  <dt className="font-bold text-[#13382C]">
+                    {locale === "hi" ? "स्टूडियो शहर एवं पता" : "Studio City & Address"}
+                  </dt>
                   <dd className="text-[#3D5248]">
                     {getStudioLocationLabel()}, India
                     {!siteConfig.studioStreet && (
                       <span className="mt-0.5 block text-xs text-[#56685F]">
-                        Exact street address pending configuration in{" "}
-                        <code className="font-mono">src/config/site.ts</code> (or{" "}
-                        <code className="font-mono">NEXT_PUBLIC_STUDIO_STREET</code>).
+                        {fallbacks.studioAddressNote}
                       </span>
                     )}
                   </dd>
@@ -70,9 +86,22 @@ export function ContactClient() {
               <div className="flex items-start gap-3">
                 <MessageCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#13382C]" aria-hidden="true" />
                 <div>
-                  <dt className="font-bold text-[#13382C]">WhatsApp Desk</dt>
+                  <dt className="font-bold text-[#13382C]">
+                    {locale === "hi" ? "WhatsApp परामर्श डेस्क" : "WhatsApp Desk"}
+                  </dt>
                   <dd className="text-[#3D5248]">
-                    {siteConfig.whatsappNumber || "Not yet configured in src/config/site.ts"}
+                    {waDeskHref ? (
+                      <a
+                        href={waDeskHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-[#13382C] underline decoration-[#D4A84B] underline-offset-4 hover:text-[#C26D2D]"
+                      >
+                        {siteConfig.whatsappNumber}
+                      </a>
+                    ) : (
+                      <span className="text-xs text-[#56685F]">{fallbacks.whatsappFallback}</span>
+                    )}
                   </dd>
                 </div>
               </div>
@@ -80,9 +109,20 @@ export function ContactClient() {
               <div className="flex items-start gap-3">
                 <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[#13382C]" aria-hidden="true" />
                 <div>
-                  <dt className="font-bold text-[#13382C]">Phone Consultation Line</dt>
+                  <dt className="font-bold text-[#13382C]">
+                    {locale === "hi" ? "फ़ोन परामर्श समय" : "Phone Consultation Line"}
+                  </dt>
                   <dd className="text-[#3D5248]">
-                    {siteConfig.phoneNumber || "Not yet configured in src/config/site.ts"}
+                    {phoneHref ? (
+                      <a
+                        href={phoneHref}
+                        className="font-semibold text-[#13382C] underline decoration-[#D4A84B] underline-offset-4 hover:text-[#C26D2D]"
+                      >
+                        {siteConfig.phoneNumber}
+                      </a>
+                    ) : (
+                      <span className="text-xs text-[#56685F]">{fallbacks.phoneFallback}</span>
+                    )}
                   </dd>
                 </div>
               </div>
@@ -90,9 +130,20 @@ export function ContactClient() {
               <div className="flex items-start gap-3">
                 <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#13382C]" aria-hidden="true" />
                 <div>
-                  <dt className="font-bold text-[#13382C]">Email</dt>
+                  <dt className="font-bold text-[#13382C]">
+                    {locale === "hi" ? "ईमेल सहायता" : "Email Desk"}
+                  </dt>
                   <dd className="text-[#3D5248]">
-                    {siteConfig.contactEmail || "Not yet configured in src/config/site.ts"}
+                    {mailHref ? (
+                      <a
+                        href={mailHref}
+                        className="font-semibold text-[#13382C] underline decoration-[#D4A84B] underline-offset-4 hover:text-[#C26D2D]"
+                      >
+                        {siteConfig.contactEmail}
+                      </a>
+                    ) : (
+                      <span className="text-xs text-[#56685F]">{fallbacks.emailFallback}</span>
+                    )}
                   </dd>
                 </div>
               </div>

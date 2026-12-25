@@ -6,6 +6,8 @@ import { REMEDY_PRODUCTS } from "@/data/catalog";
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "",
+    "/tools",
+    "/numerology",
     "/consultation",
     "/shop/all",
     "/shop/idols",
@@ -13,8 +15,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/shop/strips-rods",
     "/shop/remedies",
     "/academy",
-    "/tools",
     "/guides",
+    "/about",
     "/contact",
   ];
 

@@ -66,7 +66,7 @@ export default async function GuideDetailPage({
         className="inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-[#13382C] hover:text-[#C26D2D]"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-        <span>Back to Learning Hub</span>
+        <span>Back to Knowledge Centre</span>
       </Link>
 
       <header className="mt-5 border-b border-[#E5DEC9] pb-6">

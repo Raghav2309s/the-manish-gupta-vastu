@@ -9,6 +9,7 @@ import {
   Compass,
   Factory,
   Home,
+  Info,
   Map as MapIcon,
   Plus,
   RotateCcw,
@@ -31,6 +32,10 @@ import {
   type VastuZone,
 } from "@/lib/vastu-math";
 import { REMEDY_PRODUCTS } from "@/data/catalog";
+import {
+  CALCULATOR_DISCLAIMERS,
+  type CalculatorDisclaimerKey,
+} from "@/data/disclaimers-checklists";
 import { useApp } from "@/components/AppProvider";
 
 const DEFAULT_ANSWERS: HomeChecklistAnswers = {
@@ -128,6 +133,42 @@ const COMPASS_8_CARDS: { dir: (typeof VASTU_8_DIRECTIONS)[number]; en: string; h
   { dir: "W", en: "West", hi: "पश्चिम" },
   { dir: "NW", en: "North-West", hi: "वायव्य" },
 ];
+
+function CalculatorMethodologyNote({
+  disclaimerKey,
+  testId,
+  locale,
+}: {
+  disclaimerKey: CalculatorDisclaimerKey;
+  testId: string;
+  locale: "en" | "hi";
+}) {
+  const item = CALCULATOR_DISCLAIMERS[disclaimerKey];
+  return (
+    <div
+      data-testid={testId}
+      className="mt-5 rounded-xl border border-[#E5DEC9] bg-[#FAF7F2] p-4 text-xs leading-relaxed text-[#3D5248]"
+    >
+      <div className="flex items-start gap-2.5">
+        <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#9A4D16]" aria-hidden="true" />
+        <div className="space-y-1">
+          <p>
+            <strong className="text-[#13382C]">
+              {locale === "hi" ? "पद्धति:" : "Methodology:"}
+            </strong>{" "}
+            {locale === "hi" ? item.methodologyHi : item.methodologyEn}
+          </p>
+          <p>
+            <strong className="text-[#9A4D16]">
+              {locale === "hi" ? "सीमा:" : "Limitation:"}
+            </strong>{" "}
+            {locale === "hi" ? item.limitationHi : item.limitationEn}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZone }) {
   const { locale, addToCart, openInquiry } = useApp();
@@ -369,6 +410,12 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
             </div>
           </div>
         </div>
+
+        <CalculatorMethodologyNote
+          disclaimerKey="zone-color"
+          testId="disclaimer-zone-color"
+          locale={locale}
+        />
       </section>
 
       {/* 2. Ayadi Shadvarga Dimension Calculator */}
@@ -536,6 +583,12 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
             </div>
           </div>
         </div>
+
+        <CalculatorMethodologyNote
+          disclaimerKey="ayadi"
+          testId="disclaimer-ayadi"
+          locale={locale}
+        />
       </section>
 
       {/* 3. 60-Second Home Vastu Bar Chart Scorer */}
@@ -739,6 +792,12 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
             </div>
           </div>
         </div>
+
+        <CalculatorMethodologyNote
+          disclaimerKey="home-scorer"
+          testId="disclaimer-home-scorer"
+          locale={locale}
+        />
       </section>
 
       {/* 4. Moolank (Psychic Number) & Bhagyank Calculator */}
@@ -858,6 +917,12 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
             </div>
           </div>
         </div>
+
+        <CalculatorMethodologyNote
+          disclaimerKey="numerology"
+          testId="disclaimer-numerology"
+          locale={locale}
+        />
       </section>
 
       {/* 5 & 6: Panch Tatva Reference Map + Vedic Facing Overview */}

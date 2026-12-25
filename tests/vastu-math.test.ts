@@ -1,18 +1,28 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
 import {
+  NUMEROLOGY_PROFILES,
   VASTU_16_ZONES,
   VASTU_8_DIRECTIONS,
   ZONE_ELEMENT_MAP,
   calculateAyadiShadvarga,
   calculateNumerology,
+  evaluatePropertyNumberHarmony,
   evaluateZoneColor,
   reduceToSingleDigit,
   scoreHomeVastuChecklist,
   type RoomType,
 } from "../src/lib/vastu-math.ts";
-import { buildLocalBusinessJsonLd, buildWhatsAppUrl } from "../src/config/site.ts";
+import {
+  buildLocalBusinessJsonLd,
+  buildMailtoHref,
+  buildPhoneHref,
+  buildWhatsAppUrl,
+  getPublicContactFallbacks,
+} from "../src/config/site.ts";
 import { verifyRazorpayPaymentSignature } from "../src/lib/razorpay.ts";
 import {
   DEVTAS_45,
@@ -38,6 +48,16 @@ import {
   getDeduplicatedProductsForDevtas,
   pickRepresentativeDevta,
 } from "../src/lib/devta-ui.ts";
+import { PRACTICE_VERTICALS, PRIMARY_NAV_ITEMS } from "../src/data/navigation.ts";
+import { VASTU_GUIDES } from "../src/data/guides.ts";
+import { CONSULTATION_SERVICES } from "../src/data/catalog.ts";
+import {
+  BOOKING_PREP_CHECKLIST,
+  CALCULATOR_DISCLAIMERS,
+  evaluateBookingTierCompleteness,
+  evaluatePdpCompleteness,
+  getPdpOrderChecklist,
+} from "../src/data/disclaimers-checklists.ts";
 
 test("Ayadi Shadvarga converts feet to Hastas (1 Hasta = 1.5 ft) and applies exact mod formulas", () => {
   // 15 ft x 12 ft -> 10 Hastas x 8 Hastas -> Area A = 80 sq. Hastas
@@ -512,4 +532,226 @@ test("Devta UI helpers cover all directions, goals, valences, and deduplicate re
   assert.ok(deduped.length > 0 && deduped.length < wealthDevtas.length);
   const uniqueIds = new Set(deduped.map((p) => p.id));
   assert.equal(uniqueIds.size, deduped.length);
+});
+
+function collectTsxFiles(dirPath: string): string[] {
+  const results: string[] = [];
+  for (const entry of readdirSync(dirPath)) {
+    const full = join(dirPath, entry);
+    const stat = statSync(full);
+    if (stat.isDirectory()) {
+      results.push(...collectTsxFiles(full));
+    } else if (full.endsWith(".tsx")) {
+      results.push(full);
+    }
+  }
+  return results;
+}
+
+test("UI components and routes never expose internal config paths, env var names, or setup-pending developer strings", () => {
+  const uiFiles = [
+    ...collectTsxFiles(join(process.cwd(), "src", "components")),
+    ...collectTsxFiles(join(process.cwd(), "src", "app")),
+  ];
+  assert.ok(uiFiles.length >= 20);
+
+  const forbiddenPatterns = [
+    /src\/config\/site\.ts/i,
+    /NEXT_PUBLIC_/,
+    /RAZORPAY_/,
+    /Configure in\b/i,
+    /Not yet configured/i,
+    /pending configuration/i,
+    /Setup Pending/i,
+    /नंबर सेट करें/,
+  ];
+
+  for (const file of uiFiles) {
+    const source = readFileSync(file, "utf8");
+    for (const pattern of forbiddenPatterns) {
+      assert.equal(
+        pattern.test(source),
+        false,
+        `Exposed internal config/setup pattern ${pattern} found in ${file}`,
+      );
+    }
+  }
+});
+
+test("Public contact href builders and inquiry fallbacks handle unset contact env vars cleanly", () => {
+  assert.equal(buildPhoneHref(""), null);
+  assert.equal(buildPhoneHref("123"), null);
+  assert.equal(buildPhoneHref("+91 98290 12345"), "tel:+919829012345");
+
+  assert.equal(buildMailtoHref(""), null);
+  assert.equal(buildMailtoHref("not-an-email"), null);
+  assert.equal(
+    buildMailtoHref("studio@themanishgupta.in", "Vastu Consultation"),
+    "mailto:studio@themanishgupta.in?subject=Vastu%20Consultation",
+  );
+
+  for (const loc of ["en", "hi"] as const) {
+    const fb = getPublicContactFallbacks(loc);
+    assert.ok(fb.studioAddressNote.trim().length > 10);
+    assert.ok(fb.whatsappFallback.trim().length > 10);
+    assert.ok(fb.phoneFallback.trim().length > 10);
+    assert.ok(fb.emailFallback.trim().length > 10);
+    assert.ok(fb.inquiryModalGuidance.trim().length > 10);
+    const combined = Object.values(fb).join(" ");
+    assert.equal(/site\.ts|NEXT_PUBLIC_|Configure|Pending/i.test(combined), false);
+  }
+});
+
+test("Navigation hierarchy covers exact 5 verticals plus Knowledge Centre and About Manish Gupta", () => {
+  assert.equal(PRACTICE_VERTICALS.length, 5);
+  assert.deepEqual(
+    PRACTICE_VERTICALS.map((v) => v.labelEn),
+    ["Vastu & Astro-Vastu", "Numerology", "Consultations", "Shop", "Academy"],
+  );
+  assert.deepEqual(
+    PRACTICE_VERTICALS.map((v) => v.href),
+    ["/tools", "/numerology", "/consultation", "/shop/all", "/academy"],
+  );
+
+  assert.equal(PRIMARY_NAV_ITEMS.length, 7);
+  assert.deepEqual(
+    PRIMARY_NAV_ITEMS.map((item) => item.labelEn),
+    [
+      "Vastu & Astro-Vastu",
+      "Numerology",
+      "Consultations",
+      "Shop",
+      "Academy",
+      "Knowledge Centre",
+      "About Manish Gupta",
+    ],
+  );
+  assert.equal(PRIMARY_NAV_ITEMS[5].href, "/guides");
+  assert.equal(PRIMARY_NAV_ITEMS[6].href, "/about");
+
+  for (const item of PRIMARY_NAV_ITEMS) {
+    assert.ok(item.labelHi.trim().length > 0);
+  }
+});
+
+test("Dedicated Numerology helpers evaluate property/house number harmony and Knowledge Centre includes Numerology guide", () => {
+  assert.equal(Object.keys(NUMEROLOGY_PROFILES).length, 9);
+
+  // "B-42": B=2, 4, 2 -> compound 8 -> root 8 (Saturn)
+  const resB42 = evaluatePropertyNumberHarmony("B-42", 1, 5);
+  assert.ok(resB42 !== null);
+  assert.equal(resB42.compoundTotal, 8);
+  assert.equal(resB42.rootNumber, 8);
+  assert.equal(resB42.profile.planetEn, "Saturn (Shani)");
+  assert.equal(resB42.compatibility, "needs_tuning");
+
+  // "108": 1+0+8 = 9 (Mars), harmonious with Moolank 1 (Sun) / Bhagyank 3 (Jupiter)
+  const res108 = evaluatePropertyNumberHarmony("108", 1, 3);
+  assert.ok(res108 !== null);
+  assert.equal(res108.compoundTotal, 9);
+  assert.equal(res108.rootNumber, 9);
+  assert.equal(res108.compatibility, "harmonious");
+
+  assert.equal(evaluatePropertyNumberHarmony("   ", 1, 5), null);
+
+  assert.ok(
+    VASTU_GUIDES.some((g) => g.category === "Vedic Numerology"),
+    "Expected Knowledge Centre guides to include a Vedic Numerology guide",
+  );
+
+  // Dedicated route files exist
+  const numerologyPage = join(process.cwd(), "src", "app", "numerology", "page.tsx");
+  const aboutPage = join(process.cwd(), "src", "app", "about", "page.tsx");
+  assert.ok(statSync(numerologyPage).isFile());
+  assert.ok(statSync(aboutPage).isFile());
+});
+
+test("Calculator methodology & limitation disclaimers cover all 5 interactive tools in English and Hindi", () => {
+  const requiredKeys = [
+    "general",
+    "devta-mandala",
+    "zone-color",
+    "ayadi",
+    "home-scorer",
+    "numerology",
+  ] as const;
+
+  for (const key of requiredKeys) {
+    const entry = CALCULATOR_DISCLAIMERS[key];
+    assert.ok(entry, `Missing disclaimer entry for ${key}`);
+    assert.ok(entry.methodologyEn.trim().length > 25, `Short methodologyEn on ${key}`);
+    assert.ok(entry.methodologyHi.trim().length > 20, `Short methodologyHi on ${key}`);
+    assert.ok(entry.limitationEn.trim().length > 25, `Short limitationEn on ${key}`);
+    assert.ok(entry.limitationHi.trim().length > 20, `Short limitationHi on ${key}`);
+  }
+
+  const toolsSource = readFileSync(
+    join(process.cwd(), "src", "components", "ToolsPageClient.tsx"),
+    "utf8",
+  );
+  const calcSource = readFileSync(
+    join(process.cwd(), "src", "components", "CalculatorsSuite.tsx"),
+    "utf8",
+  );
+  assert.ok(toolsSource.includes("tools-general-disclaimer"));
+  assert.ok(toolsSource.includes("disclaimer-devta-mandala"));
+  assert.ok(calcSource.includes("disclaimer-zone-color"));
+  assert.ok(calcSource.includes("disclaimer-ayadi"));
+  assert.ok(calcSource.includes("disclaimer-home-scorer"));
+  assert.ok(calcSource.includes("disclaimer-numerology"));
+});
+
+test("PDP and Consultation Booking completeness checklists validate catalog items and render in UI", () => {
+  for (const product of REMEDY_PRODUCTS) {
+    const report = evaluatePdpCompleteness(product);
+    assert.equal(report.uiComplete, true, `Expected UI completeness on PDP ${product.id}`);
+    assert.equal(report.missingUiFields.length, 0);
+    assert.ok(report.launchGaps.length >= 2);
+
+    const checklistEn = getPdpOrderChecklist(product, "en");
+    const checklistHi = getPdpOrderChecklist(product, "hi");
+    assert.equal(checklistEn.length, 4);
+    assert.equal(checklistHi.length, 4);
+    assert.ok(checklistEn[0].detail.includes(product.zoneBadgeEn));
+  }
+
+  assert.equal(BOOKING_PREP_CHECKLIST.length, 4);
+  for (const svc of CONSULTATION_SERVICES) {
+    const report = evaluateBookingTierCompleteness(svc);
+    assert.equal(report.uiComplete, true, `Expected UI completeness on service ${svc.id}`);
+    assert.equal(report.missingUiFields.length, 0);
+    assert.ok(report.launchGaps.length >= 2);
+  }
+
+  const pdpSource = readFileSync(
+    join(process.cwd(), "src", "components", "ProductDetailClient.tsx"),
+    "utf8",
+  );
+  const consultSource = readFileSync(
+    join(process.cwd(), "src", "components", "ConsultationClient.tsx"),
+    "utf8",
+  );
+  assert.ok(pdpSource.includes("pdp-completeness-checklist"));
+  assert.ok(consultSource.includes("booking-completeness-checklist"));
+});
+
+test("docs/launch-readiness.md documents backend, API, payment, storage, admin, and stakeholder gaps", () => {
+  const docPath = join(process.cwd(), "docs", "launch-readiness.md");
+  assert.ok(statSync(docPath).isFile());
+  const content = readFileSync(docPath, "utf8");
+
+  for (const requiredTopic of [
+    "Backend & Database",
+    "API Route Gaps",
+    "Payment Gateway",
+    "File & Media Storage",
+    "Admin, Fulfilment",
+    "PDP & Booking Completeness",
+    "Uncle Inputs Required",
+  ]) {
+    assert.ok(
+      content.includes(requiredTopic),
+      `Expected docs/launch-readiness.md to cover "${requiredTopic}"`,
+    );
+  }
 });

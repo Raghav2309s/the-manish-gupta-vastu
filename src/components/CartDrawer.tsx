@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Check, Copy, Minus, Plus, ShoppingBag, Sparkles, Trash2, X } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
-import { buildWhatsAppUrl, siteConfig } from "@/config/site";
+import { buildWhatsAppUrl, getPublicContactFallbacks, siteConfig } from "@/config/site";
 
 export function CartDrawer() {
   const {
@@ -51,6 +51,7 @@ export function CartDrawer() {
     .join("\n");
 
   const whatsappCartUrl = buildWhatsAppUrl(cartSummaryText);
+  const contactFallbacks = getPublicContactFallbacks(locale);
 
   const handleCopyText = async (text: string) => {
     try {
@@ -290,10 +291,12 @@ export function CartDrawer() {
                       {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                       <span>
                         {copied
-                          ? "Order Summary Copied"
+                          ? locale === "hi"
+                            ? "ऑर्डर विवरण कॉपी हो गया"
+                            : "Order Summary Copied"
                           : locale === "hi"
-                            ? "ऑर्डर सारांश कॉपी करें (WhatsApp नंबर सेट करें)"
-                            : "Copy Order Summary (WhatsApp Setup Pending)"}
+                            ? "ऑर्डर सारांश कॉपी करें"
+                            : "Copy Order Brief"}
                       </span>
                     </button>
                   )}
@@ -336,9 +339,11 @@ export function CartDrawer() {
                   {inquiry.subject}
                 </h2>
                 <p className="mt-1 text-sm text-[#3D5248]">
-                  {siteConfig.whatsappNumber
-                    ? "Send this structured brief directly to Manish Gupta."
-                    : "WhatsApp number is not configured in src/config/site.ts yet. Copy your summary below or submit via the Consultation intake page."}
+                  {whatsappCartUrl || buildWhatsAppUrl(inquiry.summary)
+                    ? locale === "hi"
+                      ? `${siteConfig.practitionerName} को यह संरचित विवरण सीधे भेजें।`
+                      : `Send this structured brief directly to ${siteConfig.practitionerName}.`
+                    : contactFallbacks.inquiryModalGuidance}
                 </p>
               </div>
               <button
@@ -375,11 +380,18 @@ export function CartDrawer() {
                 <span>{copied ? "Copied" : "Copy Inquiry Brief"}</span>
               </button>
               <Link
+                href="/contact"
+                onClick={closeInquiry}
+                className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[#E5DEC9] px-4 text-sm font-semibold text-[#13382C] hover:border-[#C26D2D]"
+              >
+                {locale === "hi" ? "स्टूडियो संपर्क फॉर्म" : "Contact Studio"}
+              </Link>
+              <Link
                 href="/consultation"
                 onClick={closeInquiry}
-                className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[#E5DEC9] px-4 text-sm font-semibold text-[#13382C]"
+                className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[#E5DEC9] px-4 text-sm font-semibold text-[#13382C] hover:border-[#13382C]"
               >
-                Go to Booking Form
+                {locale === "hi" ? "परामर्श बुकिंग फॉर्म" : "Go to Booking Form"}
               </Link>
             </div>
           </div>

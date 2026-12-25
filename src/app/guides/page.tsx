@@ -4,20 +4,23 @@ import { ArrowRight, BookOpen, Clock } from "lucide-react";
 import { VASTU_GUIDES } from "@/data/guides";
 
 export const metadata: Metadata = {
-  title: "Vastu Learning Hub & Gamified Knowledge Quiz",
+  title: "Knowledge Centre — Vastu, 45-Devta & Vedic Numerology Guides",
   description:
-    "Explore practical Vastu Shastra, 45-Devta, Panch Tatva, Industrial Vastu, and Bhagavad Gita spatial guides with interactive +10 pt knowledge quizzes.",
+    "Explore practical Vastu Shastra, 45-Devta Mandala, Vedic Numerology, Panch Tatva, Industrial Vastu, and Bhagavad Gita study guides with +10 pt knowledge quizzes.",
 };
 
 export default function GuidesIndexPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
       <div className="max-w-3xl">
-        <h1 className="font-display text-3xl font-bold text-[#13382C] sm:text-4xl">
-          Vastu Learning Hub & Knowledge Quizzes
+        <span className="inline-block rounded-full border border-[#D4A84B] bg-[#FFFFFF] px-3 py-1 text-xs font-bold text-[#13382C]">
+          Knowledge Centre · ज्ञान केंद्र
+        </span>
+        <h1 className="mt-3 font-display text-3xl font-bold text-[#13382C] sm:text-4xl">
+          Knowledge Centre & Interactive Vastu Quizzes
         </h1>
         <p className="mt-3 text-base text-[#3D5248]">
-          Deep-dive study notes across 45-Devta zoning, Panch Tatva color rules, Industrial & Factory layouts, Ayadi geometry, and Bhagavad Gita alignment.
+          Deep-dive study notes across 45-Devta zoning, Vedic Numerology, Panch Tatva color rules, Industrial & Factory layouts, Ayadi geometry, and Bhagavad Gita alignment.
         </p>
       </div>
 

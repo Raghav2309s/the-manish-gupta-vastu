@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Building2, CheckCircle2, Factory, FileUp, Home, Sparkles } from "lucide-react";
 import { CONSULTATION_SERVICES } from "@/data/catalog";
+import { BOOKING_PREP_CHECKLIST } from "@/data/disclaimers-checklists";
 import { GuidedSelector } from "@/components/GuidedSelector";
 import { useApp } from "@/components/AppProvider";
 import { buildWhatsAppUrl, siteConfig } from "@/config/site";
@@ -19,8 +20,18 @@ export function ConsultationClient({ initialPackage }: { initialPackage?: string
   const [mode, setMode] = useState<"online" | "jodhpur">("online");
   const [floorPlanFile, setFloorPlanFile] = useState<string>("");
   const [notes, setNotes] = useState("");
+  const [checkedPrepIds, setCheckedPrepIds] = useState<string[]>([
+    "scaled-floor-plan",
+    "scope-and-turnaround",
+  ]);
   const [submittedMsg, setSubmittedMsg] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
+
+  const togglePrepItem = (id: string) => {
+    setCheckedPrepIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+    );
+  };
 
   const selectedService =
     CONSULTATION_SERVICES.find((s) => s.id === selectedId) ?? CONSULTATION_SERVICES[0];
@@ -32,13 +43,20 @@ export function ConsultationClient({ initialPackage }: { initialPackage?: string
       return;
     }
     setFormError(null);
+    const readyLabels = BOOKING_PREP_CHECKLIST.filter((item) =>
+      checkedPrepIds.includes(item.id),
+    ).map((item) => item.titleEn.replace(/^\d+\.\s*/, ""));
+
     const brief = [
       `Consultation Request — ${siteConfig.brandName}`,
       `Package: ${selectedService.titleEn} (₹${selectedService.priceInr.toLocaleString("en-IN")})`,
       `Client: ${name.trim()}`,
       `Property City: ${city.trim()}`,
       `Session Mode: ${mode === "online" ? "Online Video (Hindi/English)" : `In-Person (${siteConfig.city})`}`,
-      floorPlanFile ? `Floor Plan Selected: ${floorPlanFile}` : "Floor Plan: To be shared",
+      floorPlanFile ? `Floor Plan Selected: ${floorPlanFile} (share file during session confirmation)` : "Floor Plan: To be shared",
+      readyLabels.length > 0
+        ? `Checklist Ready (${readyLabels.length}/${BOOKING_PREP_CHECKLIST.length}): ${readyLabels.join("; ")}`
+        : "",
       notes.trim() ? `Notes: ${notes.trim()}` : "",
     ]
       .filter(Boolean)
@@ -136,6 +154,63 @@ export function ConsultationClient({ initialPackage }: { initialPackage?: string
         </h2>
         <GuidedSelector />
       </div>
+
+      {/* Pre-Booking Preparation & Deliverable Completeness Checklist */}
+      <section
+        data-testid="booking-completeness-checklist"
+        className="mt-12 rounded-2xl border border-[#D4A84B] bg-[#FFFFFF] p-6 sm:p-8"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="font-display text-2xl font-bold text-[#13382C]">
+              {locale === "hi"
+                ? "परामर्श बुकिंग पूर्व तैयारी चेकलिस्ट"
+                : "Pre-Booking Preparation & Deliverable Checklist"}
+            </h2>
+            <p className="mt-1 text-sm text-[#3D5248]">
+              {locale === "hi"
+                ? "सत्र से पहले इन 4 बिंदुओं को जांच लें ताकि 48 घंटे में सटीक बिना तोड़फोड़ रिपोर्ट तैयार हो सके।"
+                : "Tick the inputs you have ready—your selection is included in the booking brief so Manish Gupta can review your layout without back-and-forth delays."}
+            </p>
+          </div>
+          <span className="rounded-full border border-[#D4A84B] bg-[#FAF7F2] px-3.5 py-1.5 text-xs font-bold text-[#13382C]">
+            {locale === "hi"
+              ? `${checkedPrepIds.length} / ${BOOKING_PREP_CHECKLIST.length} तैयार`
+              : `${checkedPrepIds.length} of ${BOOKING_PREP_CHECKLIST.length} ready`}
+          </span>
+        </div>
+
+        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+          {BOOKING_PREP_CHECKLIST.map((item) => {
+            const isChecked = checkedPrepIds.includes(item.id);
+            return (
+              <label
+                key={item.id}
+                className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors ${
+                  isChecked
+                    ? "border-[#13382C] bg-[#ECF5F0]"
+                    : "border-[#E5DEC9] bg-[#FAF7F2] hover:border-[#C26D2D]"
+                }`}
+              >
+                <input
+                  type="checkbox"
+                  checked={isChecked}
+                  onChange={() => togglePrepItem(item.id)}
+                  className="mt-0.5 h-5 w-5 shrink-0 accent-[#13382C]"
+                />
+                <div>
+                  <span className="block font-display text-sm font-bold text-[#13382C]">
+                    {locale === "hi" ? item.titleHi : item.titleEn}
+                  </span>
+                  <span className="mt-1 block text-xs leading-relaxed text-[#3D5248]">
+                    {locale === "hi" ? item.detailHi : item.detailEn}
+                  </span>
+                </div>
+              </label>
+            );
+          })}
+        </div>
+      </section>
 
       {/* Floor Plan Upload & Booking Intake */}
       <div className="mt-12 rounded-2xl border border-[#E5DEC9] bg-[#FFFFFF] p-6 sm:p-8">

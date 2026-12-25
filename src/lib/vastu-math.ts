@@ -539,7 +539,7 @@ export interface NumerologyProfile {
   recommendedProductIds: string[];
 }
 
-const NUMEROLOGY_PROFILES: Record<number, NumerologyProfile> = {
+export const NUMEROLOGY_PROFILES: Record<number, NumerologyProfile> = {
   1: {
     number: 1,
     planetEn: "Sun (Surya)",
@@ -652,5 +652,131 @@ export function calculateNumerology(day: number, month: number, year: number): N
     bhagyank,
     moolankProfile: NUMEROLOGY_PROFILES[moolank],
     bhagyankProfile: NUMEROLOGY_PROFILES[bhagyank],
+  };
+}
+
+const CHALDEAN_LETTER_VALUES: Record<string, number> = {
+  A: 1, I: 1, J: 1, Q: 1, Y: 1,
+  B: 2, K: 2, R: 2,
+  C: 3, G: 3, L: 3, S: 3,
+  D: 4, M: 4, T: 4,
+  E: 5, H: 5, N: 5, X: 5,
+  U: 6, V: 6, W: 6,
+  O: 7, Z: 7,
+  F: 8, P: 8,
+};
+
+const FRIENDLY_NUMBERS: Record<number, number[]> = {
+  1: [1, 2, 3, 5, 9],
+  2: [1, 2, 3, 5],
+  3: [1, 2, 3, 9],
+  4: [4, 5, 6, 7, 8],
+  5: [1, 4, 5, 6],
+  6: [4, 5, 6, 8],
+  7: [2, 4, 6, 7],
+  8: [4, 5, 6, 8],
+  9: [1, 2, 3, 9],
+};
+
+const FRICTION_NUMBERS: Record<number, number[]> = {
+  1: [8],
+  2: [4, 8, 9],
+  3: [5, 6],
+  4: [1, 2, 9],
+  5: [2],
+  6: [1, 2, 3],
+  7: [1, 8, 9],
+  8: [1, 2, 9],
+  9: [2, 4, 5, 8],
+};
+
+export interface PropertyNumberHarmony {
+  cleanInput: string;
+  compoundTotal: number;
+  rootNumber: number;
+  profile: NumerologyProfile;
+  compatibility: "harmonious" | "balanced" | "needs_tuning";
+  summaryEn: string;
+  summaryHi: string;
+  tuningTipEn: string;
+  tuningTipHi: string;
+}
+
+/**
+ * Evaluates a house, flat, plot, or office unit identifier (e.g. "B-42" or "108")
+ * against the occupant's Moolank & Bhagyank using classical alphanumeric root reduction.
+ */
+export function evaluatePropertyNumberHarmony(
+  rawUnitLabel: string,
+  moolank: number,
+  bhagyank: number,
+): PropertyNumberHarmony | null {
+  const cleanInput = rawUnitLabel.trim().toUpperCase();
+  const tokens = cleanInput.replace(/[^A-Z0-9]/g, "");
+  if (!tokens) return null;
+
+  let compoundTotal = 0;
+  for (const ch of tokens) {
+    if (ch >= "0" && ch <= "9") {
+      compoundTotal += Number(ch);
+    } else if (CHALDEAN_LETTER_VALUES[ch]) {
+      compoundTotal += CHALDEAN_LETTER_VALUES[ch];
+    }
+  }
+  if (compoundTotal <= 0) return null;
+
+  const rootNumber = reduceToSingleDigit(compoundTotal);
+  const profile = NUMEROLOGY_PROFILES[rootNumber];
+  const normMoolank = reduceToSingleDigit(moolank);
+  const normBhagyank = reduceToSingleDigit(bhagyank);
+
+  const friendlyToMoolank = FRIENDLY_NUMBERS[normMoolank]?.includes(rootNumber) ?? false;
+  const friendlyToBhagyank = FRIENDLY_NUMBERS[normBhagyank]?.includes(rootNumber) ?? false;
+  const frictionWithMoolank = FRICTION_NUMBERS[normMoolank]?.includes(rootNumber) ?? false;
+  const frictionWithBhagyank = FRICTION_NUMBERS[normBhagyank]?.includes(rootNumber) ?? false;
+
+  let compatibility: PropertyNumberHarmony["compatibility"] = "balanced";
+  if ((friendlyToMoolank && !frictionWithBhagyank) || (friendlyToBhagyank && !frictionWithMoolank)) {
+    compatibility = "harmonious";
+  } else if (frictionWithMoolank || frictionWithBhagyank) {
+    compatibility = "needs_tuning";
+  }
+
+  const moolankProfile = NUMEROLOGY_PROFILES[normMoolank];
+
+  const summaryEn =
+    compatibility === "harmonious"
+      ? `Unit ${cleanInput} reduces to ${rootNumber} (${profile.planetEn}), resonating constructively with your Moolank ${normMoolank} / Bhagyank ${normBhagyank}.`
+      : compatibility === "needs_tuning"
+        ? `Unit ${cleanInput} reduces to ${rootNumber} (${profile.planetEn}), creating mild planetary contrast with Moolank ${normMoolank} (${moolankProfile.planetEn}).`
+        : `Unit ${cleanInput} reduces to ${rootNumber} (${profile.planetEn}), offering neutral steady compatibility with Moolank ${normMoolank} / Bhagyank ${normBhagyank}.`;
+
+  const summaryHi =
+    compatibility === "harmonious"
+      ? `इकाई ${cleanInput} का मूलांक ${rootNumber} (${profile.planetHi}) आपके मूलांक ${normMoolank} / भाग्यांक ${normBhagyank} के साथ शुभ सामंजस्य रखता है।`
+      : compatibility === "needs_tuning"
+        ? `इकाई ${cleanInput} का अंक ${rootNumber} (${profile.planetHi}) मूलांक ${normMoolank} (${moolankProfile.planetHi}) से हल्का ग्रह विरोधाभास रखता है।`
+        : `इकाई ${cleanInput} का अंक ${rootNumber} (${profile.planetHi}) मूलांक ${normMoolank} / भाग्यांक ${normBhagyank} के साथ संतुलित/तटस्थ है।`;
+
+  const tuningTipEn =
+    compatibility === "needs_tuning"
+      ? `No address change is needed: keep the entrance clutter-free, accent with ${moolankProfile.luckyColors[0]}, and align ${moolankProfile.favorableDirections[0]} zone.`
+      : `Maintain a clean entrance nameplate and reinforce ${profile.favorableDirections.join(" / ")} light and clarity.`;
+
+  const tuningTipHi =
+    compatibility === "needs_tuning"
+      ? `पता बदलने की आवश्यकता नहीं: मुख्य द्वार स्वच्छ रखें, ${moolankProfile.luckyColors[0]} रंग का सूक्ष्म प्रयोग करें और ${moolankProfile.favorableDirections[0]} ज़ोन संतुलित रखें।`
+      : `मुख्य द्वार की नेमप्लेट स्वच्छ रखें और ${profile.favorableDirections.join(" / ")} दिशा में प्राकृतिक प्रकाश बनाए रखें।`;
+
+  return {
+    cleanInput,
+    compoundTotal,
+    rootNumber,
+    profile,
+    compatibility,
+    summaryEn,
+    summaryHi,
+    tuningTipEn,
+    tuningTipHi,
   };
 }

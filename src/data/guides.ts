@@ -200,6 +200,58 @@ export const VASTU_GUIDES: VastuGuide[] = [
       },
     ],
   },
+  {
+    slug: "vedic-numerology-moolank-house-harmony",
+    category: "Vedic Numerology",
+    titleEn: "Vedic Numerology: How Moolank, Bhagyank & House Numbers Interact",
+    titleHi: "वैदिक अंक ज्योतिष: मूलांक, भाग्यांक और मकान नंबर का समन्वय",
+    summaryEn:
+      "Understand how birth-day root (Moolank), full-date destiny root (Bhagyank), and flat or office unit numbers harmonize with directional Vastu zones.",
+    summaryHi:
+      "जानिए कैसे जन्म-दिवस मूलांक, पूर्ण जन्मतिथि भाग्यांक और फ्लैट/ऑफिस नंबर वास्तु दिशाओं के साथ संतुलित किए जाते हैं।",
+    readTimeMin: 6,
+    updatedAt: "2026-12-15",
+    sections: [
+      {
+        headingEn: "Moolank (Driver) vs. Bhagyank (Conductor)",
+        bodyEn:
+          "In Vedic Ank Jyotish, Moolank is derived from the birth day alone (1–31 reduced to 1–9) and reflects personal temperament and daily decision rhythm. Bhagyank sums every digit of DD + MM + YYYY down to 1–9, indicating long-term life trajectory and supportive spatial environments.",
+      },
+      {
+        headingEn: "Balancing Property Numbers Without Fear or Superstition",
+        bodyEn:
+          "When a flat or factory plot number carries a planetary vibration that contrasts with the primary earner's Moolank (for instance, an 8 Saturn unit for a 1 Sun native), ethical Astro-Vastu never prescribes panic or distress sales. Instead, threshold cleanliness, balanced nameplate typography, and activating the occupant's favorable compass sector restore calm equilibrium.",
+      },
+    ],
+    quiz: [
+      {
+        id: "q-numerology-moolank",
+        questionEn: "How is a person's Moolank (Psychic/Root Number) calculated in Vedic Numerology?",
+        questionHi: "वैदिक अंक ज्योतिष में किसी व्यक्ति का मूलांक कैसे निकाला जाता है?",
+        options: [
+          "Reducing only the birth day (DD) digits to 1–9",
+          "Multiplying birth month by birth year",
+          "Counting vowels in the city name",
+          "Measuring plot width in metres",
+        ],
+        correctIndex: 0,
+        explanationEn: "Moolank reduces the digits of the birth day (DD) alone to a single digit from 1 to 9 (e.g., 28 -> 2 + 8 = 10 -> 1).",
+      },
+      {
+        id: "q-numerology-ethics",
+        questionEn: "What is the non-demolition approach when a flat number contrasts with an occupant's Moolank?",
+        questionHi: "जब फ्लैट नंबर निवासी के मूलांक से भिन्न ग्रह का हो तो व्यावहारिक उपाय क्या है?",
+        options: [
+          "Immediately abandon or demolish the house",
+          "Harmonize entrance palette, nameplate clarity, and the occupant's favorable Vastu zone",
+          "Paint every ceiling pitch black",
+          "Block all East windows permanently",
+        ],
+        correctIndex: 1,
+        explanationEn: "Balanced nameplate finishes, threshold cleanliness, and supporting the native's favorable compass zone harmonize planetary contrast peacefully.",
+      },
+    ],
+  },
 ];
 
 export interface FestivalEvent {
