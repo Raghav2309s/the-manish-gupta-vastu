@@ -755,3 +755,75 @@ test("docs/launch-readiness.md documents backend, API, payment, storage, admin, 
     );
   }
 });
+
+test("HomeClient is a calm 5-band editorial overview and delegates heavy widgets to dedicated routes", () => {
+  const homeSource = readFileSync(
+    join(process.cwd(), "src", "components", "HomeClient.tsx"),
+    "utf8",
+  );
+
+  // Exact 5 bands in top-to-bottom order + 1-line ethical promise strip
+  const expectedMarkers = [
+    "home-band-hero",
+    "home-ethical-strip",
+    "home-band-verticals",
+    "home-band-mandala",
+    "home-band-reviews",
+    "home-band-cta",
+  ];
+  let lastIdx = -1;
+  for (const marker of expectedMarkers) {
+    const idx = homeSource.indexOf(marker);
+    assert.ok(idx > lastIdx, `Expected ${marker} in order inside HomeClient.tsx`);
+    lastIdx = idx;
+  }
+
+  // Must link Mandala preview to /tools#devta-mandala and closing CTA to /consultation
+  assert.ok(homeSource.includes("/tools#devta-mandala"));
+  assert.ok(homeSource.includes('href="/consultation"'));
+
+  // Must NOT dump heavy interactive calculators, full product grids, or long checklists on homepage
+  for (const heavySymbol of [
+    "CompassHero",
+    "CalculatorsSuite",
+    "MandalaChakra45",
+    "DevtaFinderWizard",
+    "RemedyCard",
+    "GuidedSelector",
+    "ACADEMY_TIERS",
+    "REMEDY_PRODUCTS",
+    "BOOKING_PREP_CHECKLIST",
+  ]) {
+    assert.equal(
+      homeSource.includes(heavySymbol),
+      false,
+      `Heavy widget/data "${heavySymbol}" must live on its dedicated route, not HomeClient.tsx`,
+    );
+  }
+
+  // Dedicated routes still house the moved interactive experiences
+  const toolsSource = readFileSync(
+    join(process.cwd(), "src", "components", "ToolsPageClient.tsx"),
+    "utf8",
+  );
+  const numerologySource = readFileSync(
+    join(process.cwd(), "src", "components", "NumerologyClient.tsx"),
+    "utf8",
+  );
+  const shopSource = readFileSync(
+    join(process.cwd(), "src", "components", "ShopCategoryClient.tsx"),
+    "utf8",
+  );
+  const consultSource = readFileSync(
+    join(process.cwd(), "src", "components", "ConsultationClient.tsx"),
+    "utf8",
+  );
+
+  assert.ok(toolsSource.includes("MandalaChakra45") && toolsSource.includes("CalculatorsSuite"));
+  assert.ok(numerologySource.includes("numerology-workbench"));
+  assert.ok(shopSource.includes("RemedyCard") && shopSource.includes("REMEDY_PRODUCTS"));
+  assert.ok(
+    consultSource.includes("GuidedSelector") &&
+      consultSource.includes("booking-completeness-checklist"),
+  );
+});

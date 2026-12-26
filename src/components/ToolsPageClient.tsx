@@ -4,6 +4,7 @@ import React from "react";
 import { Info } from "lucide-react";
 import { CalculatorsSuite } from "@/components/CalculatorsSuite";
 import { MandalaChakra45 } from "@/components/MandalaChakra45";
+import { PanchangStrip } from "@/components/PanchangStrip";
 import { useApp } from "@/components/AppProvider";
 import { CALCULATOR_DISCLAIMERS } from "@/data/disclaimers-checklists";
 import type { VastuZone } from "@/lib/vastu-math";
@@ -140,6 +141,10 @@ export function ToolsPageClient({
 
       <div className="mt-10">
         <CalculatorsSuite initialZone={initialZone} />
+      </div>
+
+      <div className="mt-10">
+        <PanchangStrip />
       </div>
     </div>
   );
