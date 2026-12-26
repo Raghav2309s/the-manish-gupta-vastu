@@ -1,3 +1,19 @@
+export function resolveSiteUrl(
+  env: {
+    [key: string]: string | undefined;
+    NEXT_PUBLIC_SITE_URL?: string;
+    VERCEL_PROJECT_PRODUCTION_URL?: string;
+  },
+): string {
+  const explicitUrl = env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (explicitUrl) return explicitUrl.replace(/\/+$/, "");
+
+  const vercelUrl = env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (vercelUrl) return `https://${vercelUrl.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`;
+
+  return "http://localhost:3000";
+}
+
 export interface SiteConfig {
   brandName: string;
   taglineEn: string;
@@ -24,7 +40,7 @@ export const siteConfig: SiteConfig = {
   city: "Jodhpur",
   region: "Rajasthan",
   country: "IN",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000",
+  siteUrl: resolveSiteUrl(process.env),
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() || "+91 96101 43666",
   phoneNumber: process.env.NEXT_PUBLIC_PHONE_NUMBER?.trim() || "+91 96101 43666",
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "contact@themanishgupta.in",

@@ -2,12 +2,15 @@
 
 import React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { CalendarCheck, Compass, MessageCircle } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { buildWhatsAppUrl, siteConfig } from "@/config/site";
 
 export function StickyActionDock() {
   const { locale, openInquiry, isPdpStickyActive } = useApp();
+  const pathname = usePathname();
+  const onToolsPage = pathname?.startsWith("/tools");
   const waUrl = buildWhatsAppUrl(
     `Namaste ${siteConfig.practitionerName}, I would like to book a Vastu consultation (${siteConfig.city}).`,
   );
@@ -21,7 +24,7 @@ export function StickyActionDock() {
     <div
       aria-label="Quick action dock"
       data-testid="sticky-action-dock"
-      className="fixed bottom-3 left-1/2 z-30 w-[calc(100%-1.5rem)] max-w-xl -translate-x-1/2 rounded-2xl border border-[#C8A25A]/55 bg-[#23150F]/95 p-1.5 shadow-lg backdrop-blur-sm md:bottom-5 md:left-auto md:right-5 md:w-auto md:min-w-[380px] md:translate-x-0"
+      className="fixed bottom-2 left-1/2 z-30 w-[calc(100%-1.5rem)] max-w-[380px] -translate-x-1/2 rounded-xl border border-[#C8A25A]/55 bg-[#23150F]/95 p-1 shadow-sm backdrop-blur-sm md:bottom-4 md:left-auto md:right-5 md:w-auto md:min-w-[360px] md:translate-x-0"
     >
       <div className="grid grid-cols-3 gap-1.5">
         <Link
@@ -60,14 +63,24 @@ export function StickyActionDock() {
           </button>
         )}
 
-        <Link
-          href="/tools#home-scorer"
-          className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-[#FAF8F5] px-2 text-center text-xs font-bold text-[#23150F] transition-colors hover:bg-[#FFFFFF] sm:text-sm"
-        >
-          <Compass className="h-4 w-4 shrink-0 text-[#6E1D1B]" aria-hidden="true" />
-          <span className="sm:hidden">{locale === "hi" ? "स्कोर" : "Score"}</span>
-          <span className="hidden sm:inline">{locale === "hi" ? "मुफ्त स्कोर" : "Free Score"}</span>
-        </Link>
+        {onToolsPage ? (
+          <Link
+            href="/shop/all"
+            className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-[#FAF8F5] px-2 text-center text-xs font-bold text-[#23150F] transition-colors hover:bg-[#FFFFFF] sm:text-sm"
+          >
+            <Compass className="h-4 w-4 shrink-0 text-[#6E1D1B]" aria-hidden="true" />
+            <span>{locale === "hi" ? "उपाय स्टोर" : "Remedy Shop"}</span>
+          </Link>
+        ) : (
+          <Link
+            href="/tools#home-scorer"
+            className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-[#FAF8F5] px-2 text-center text-xs font-bold text-[#23150F] transition-colors hover:bg-[#FFFFFF] sm:text-sm"
+          >
+            <Compass className="h-4 w-4 shrink-0 text-[#6E1D1B]" aria-hidden="true" />
+            <span className="sm:hidden">{locale === "hi" ? "स्कोर" : "Score"}</span>
+            <span className="hidden sm:inline">{locale === "hi" ? "मुफ्त स्कोर" : "Free Score"}</span>
+          </Link>
+        )}
       </div>
     </div>
   );

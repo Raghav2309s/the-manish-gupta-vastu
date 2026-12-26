@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { ShopCategoryClient } from "@/components/ShopCategoryClient";
 import { REMEDY_PRODUCTS } from "@/data/catalog";
 import { siteConfig } from "@/config/site";
+
+const VALID_SHOP_CATEGORIES = ["all", "idols", "yantras", "strips-rods", "remedies"] as const;
 
 export async function generateStaticParams() {
   return [
@@ -19,6 +22,9 @@ export async function generateMetadata({
   params: Promise<{ category: string }>;
 }): Promise<Metadata> {
   const { category } = await params;
+  if (!VALID_SHOP_CATEGORIES.includes(category as (typeof VALID_SHOP_CATEGORIES)[number])) {
+    notFound();
+  }
   const label = category === "all" ? "All Vastu Remedies" : `${category.replace("-", " ")} Remedies`;
   return {
     title: `${label} — Authentic Brass Idols, Yantras & Strips`,
@@ -33,11 +39,19 @@ export default async function ShopCategoryPage({
   params: Promise<{ category: string }>;
 }) {
   const { category } = await params;
+  if (!VALID_SHOP_CATEGORIES.includes(category as (typeof VALID_SHOP_CATEGORIES)[number])) {
+    notFound();
+  }
+
+  const activeProducts =
+    category === "all"
+      ? REMEDY_PRODUCTS
+      : REMEDY_PRODUCTS.filter((product) => product.category === category);
 
   const productListJsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    itemListElement: REMEDY_PRODUCTS.map((p, index) => ({
+    itemListElement: activeProducts.map((p, index) => ({
       "@type": "ListItem",
       position: index + 1,
       item: {
@@ -49,7 +63,6 @@ export default async function ShopCategoryPage({
           "@type": "Offer",
           price: p.priceInr,
           priceCurrency: "INR",
-          availability: "https://schema.org/InStock",
           url: `${siteConfig.siteUrl}/shop/${p.category}#${p.id}`,
         },
       },

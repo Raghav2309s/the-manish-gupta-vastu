@@ -50,7 +50,6 @@ export default async function ProductDetailPage({
       "@type": "Offer",
       price: product.priceInr,
       priceCurrency: "INR",
-      availability: "https://schema.org/InStock",
       url: `${siteConfig.siteUrl}/shop/product/${product.slug}`,
     },
   };

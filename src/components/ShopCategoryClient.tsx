@@ -25,8 +25,7 @@ export function ShopCategoryClient({ activeCategory }: { activeCategory: string 
   const isHindi = locale === "hi";
 
   const filtered =
-    activeCategory === "all" ||
-    !["idols", "yantras", "strips-rods", "remedies"].includes(activeCategory)
+    activeCategory === "all"
       ? REMEDY_PRODUCTS
       : REMEDY_PRODUCTS.filter((p) => p.category === activeCategory);
 

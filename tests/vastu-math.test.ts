@@ -47,6 +47,9 @@ import {
 } from "../src/data/catalog.ts";
 import { COMPASS_DIRECTIONS } from "../src/data/compass.ts";
 import { polarToCartesian, wedgePath } from "../src/lib/svg-geometry.ts";
+import { validateStoredCart } from "../src/lib/cart-storage.ts";
+import { findUpcomingFestival } from "../src/lib/panchang.ts";
+import { resolveSiteUrl } from "../src/config/site.ts";
 import {
   DEVTA_DIRECTION_CHIPS,
   DEVTA_GOAL_META,
@@ -1117,4 +1120,61 @@ test("[P1-06] PDP linked Devta chips deep-link the exact Devta cell on /tools", 
     pdp.includes("&devta=${cell.code}#devta-mandala"),
     "PDP Devta chip href must carry &devta=${cell.code}",
   );
+});
+
+test("Cart localStorage validation keeps only known valid integer quantities", () => {
+  const known = new Set(["kuber-ji-brass-8in", "brass-shree-yantra"]);
+  assert.deepEqual(
+    validateStoredCart(
+      {
+        "kuber-ji-brass-8in": 3,
+        "brass-shree-yantra": 250,
+        unknown: 2,
+        zero: 0,
+        negative: -2,
+        decimal: 1.5,
+        infinite: Number.POSITIVE_INFINITY,
+        text: "4",
+      },
+      known,
+    ),
+    {
+      "kuber-ji-brass-8in": 3,
+      "brass-shree-yantra": 99,
+    },
+  );
+  assert.deepEqual(validateStoredCart(null, known), {});
+  assert.deepEqual(validateStoredCart([], known), {});
+});
+
+test("Panchang returns no festival after the final hardcoded date", () => {
+  const festivals = [
+    { dateIso: "2027-01-14" },
+    { dateIso: "2027-05-09" },
+  ];
+  assert.equal(findUpcomingFestival(festivals, new Date("2027-05-10T00:00:00+05:30")), null);
+
+  const today = findUpcomingFestival(
+    festivals,
+    new Date("2027-01-14T10:00:00+05:30"),
+  );
+  assert.deepEqual(today, { festival: festivals[0], diffDays: 0 });
+});
+
+test("Production site URL resolution follows explicit, Vercel, and local fallback order", () => {
+  assert.equal(
+    resolveSiteUrl({
+      NEXT_PUBLIC_SITE_URL: "https://example.com///",
+      VERCEL_PROJECT_PRODUCTION_URL: "ignored.vercel.app",
+    }),
+    "https://example.com",
+  );
+  assert.equal(
+    resolveSiteUrl({
+      NEXT_PUBLIC_SITE_URL: "",
+      VERCEL_PROJECT_PRODUCTION_URL: "vastu.vercel.app/",
+    }),
+    "https://vastu.vercel.app",
+  );
+  assert.equal(resolveSiteUrl({}), "http://localhost:3000");
 });

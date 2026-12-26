@@ -78,6 +78,8 @@ export function DevtaFinderWizard({
 
     const previousActive =
       document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
 
     const rafId = window.requestAnimationFrame(() => {
       if (closeButtonRef.current) {
@@ -121,6 +123,7 @@ export function DevtaFinderWizard({
     return () => {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousOverflow;
       if (previousActive && previousActive.isConnected) {
         previousActive.focus();
       }

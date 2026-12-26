@@ -1,10 +1,76 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Check, Copy, Minus, Plus, ShoppingBag, Sparkles, Trash2, X } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { buildWhatsAppUrl, getPublicContactFallbacks, siteConfig } from "@/config/site";
+
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+function useDialogAccessibility(
+  open: boolean,
+  dialogRef: React.RefObject<HTMLElement | null>,
+  onClose: () => void,
+) {
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  useEffect(() => {
+    if (!open) return;
+
+    const previousActive =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onCloseRef.current();
+        return;
+      }
+      if (event.key !== "Tab" || !dialogRef.current) return;
+
+      const focusables = Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+      ).filter((element) => element.getClientRects().length > 0);
+
+      if (focusables.length === 0) {
+        event.preventDefault();
+        dialogRef.current.focus();
+        return;
+      }
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey) {
+        if (active === first || !dialogRef.current.contains(active)) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (active === last || !dialogRef.current.contains(active)) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    const frame = window.requestAnimationFrame(() => {
+      const first = dialogRef.current?.querySelector<HTMLElement>(FOCUSABLE_SELECTOR);
+      (first ?? dialogRef.current)?.focus();
+    });
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+      if (previousActive?.isConnected) previousActive.focus();
+    };
+  }, [open, dialogRef]);
+}
 
 export function CartDrawer() {
   const {
@@ -26,6 +92,11 @@ export function CartDrawer() {
   } = useApp();
 
   const [copied, setCopied] = useState(false);
+  const cartDialogRef = useRef<HTMLDivElement | null>(null);
+  const inquiryDialogRef = useRef<HTMLDivElement | null>(null);
+
+  useDialogAccessibility(isCartOpen, cartDialogRef, () => setIsCartOpen(false));
+  useDialogAccessibility(inquiry.open, inquiryDialogRef, closeInquiry);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -68,6 +139,8 @@ export function CartDrawer() {
       {isCartOpen && (
         <div className="fixed inset-0 z-50 flex justify-end bg-[#23150F]/50">
           <div
+            ref={cartDialogRef}
+            tabIndex={-1}
             role="dialog"
             aria-modal="true"
             aria-label="Remedy shopping cart"
@@ -211,7 +284,7 @@ export function CartDrawer() {
                           type="button"
                           onClick={() => removeFromCart(product.id)}
                           aria-label={`Remove ${product.nameEn}`}
-                          className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg border border-[#E6DFD3] text-[#6E5B50] hover:border-[#6E1D1B] hover:text-[#6E1D1B] cursor-pointer"
+                          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-[#E6DFD3] text-[#6E5B50] hover:border-[#6E1D1B] hover:text-[#6E1D1B] cursor-pointer"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -223,7 +296,7 @@ export function CartDrawer() {
                             type="button"
                             onClick={() => updateQuantity(product.id, -1)}
                             aria-label={`Decrease quantity of ${product.nameEn}`}
-                            className="inline-flex min-h-9 min-w-9 items-center justify-center text-[#23150F] hover:bg-[#FAF8F5] cursor-pointer"
+                            className="inline-flex min-h-11 min-w-11 items-center justify-center text-[#23150F] hover:bg-[#FAF8F5] cursor-pointer"
                           >
                             <Minus className="h-3.5 w-3.5" />
                           </button>
@@ -234,7 +307,7 @@ export function CartDrawer() {
                             type="button"
                             onClick={() => updateQuantity(product.id, 1)}
                             aria-label={`Increase quantity of ${product.nameEn}`}
-                            className="inline-flex min-h-9 min-w-9 items-center justify-center text-[#23150F] hover:bg-[#FAF8F5] cursor-pointer"
+                            className="inline-flex min-h-11 min-w-11 items-center justify-center text-[#23150F] hover:bg-[#FAF8F5] cursor-pointer"
                           >
                             <Plus className="h-3.5 w-3.5" />
                           </button>
@@ -328,6 +401,8 @@ export function CartDrawer() {
       {inquiry.open && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#23150F]/55 p-4">
           <div
+            ref={inquiryDialogRef}
+            tabIndex={-1}
             role="dialog"
             aria-modal="true"
             aria-label={inquiry.subject}

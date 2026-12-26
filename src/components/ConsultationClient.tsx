@@ -395,8 +395,8 @@ export function ConsultationClient({ initialPackage }: { initialPackage?: string
                 <span className="truncate">
                   {floorPlanFile ||
                     (isHindi
-                      ? "नक्शा फ़ाइल चिह्नित करें (वैकल्पिक)"
-                      : "Tag floor-plan filename (optional now)")}
+                      ? "नक्शा फ़ाइल चिह्नित करें (अभी अपलोड नहीं)"
+                      : "Tag floor-plan filename (not uploaded yet)")}
                 </span>
                 <input
                   id="consult-plan"
@@ -410,8 +410,8 @@ export function ConsultationClient({ initialPackage }: { initialPackage?: string
                 <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#6E1D1B]" aria-hidden="true" />
                 <span>
                   {isHindi
-                    ? "नोट: क्लाउड फ़ाइल अपलोड अभी सक्रिय नहीं है — यहां केवल फ़ाइल का नाम बुकिंग सारांश में जुड़ता है; कृपया सत्र पुष्टि के समय PDF/फोटो सीधे साझा करें।"
-                    : "Note: Cloud binary upload awaits storage activation—selecting a file records its filename in your brief so you can share the PDF/sketch directly during confirmation."}
+                    ? "नोट: फ़ाइलें अभी अपलोड नहीं होतीं — केवल फ़ाइल का नाम सारांश में जुड़ता है। PDF/फोटो बुकिंग के बाद WhatsApp या ईमेल द्वारा संलग्न करें।"
+                    : "Note: Files are not uploaded yet—only the filename is added to this brief. Attach the PDF/photo on WhatsApp or email after booking."}
                 </span>
               </p>
             </div>

@@ -4,6 +4,7 @@ import React, { createContext, useContext, useEffect, useMemo, useState } from "
 import { REMEDY_PRODUCTS, type RemedyProduct } from "@/data/catalog";
 import type { Locale } from "@/lib/i18n";
 import { siteConfig } from "@/config/site";
+import { MAX_CART_QUANTITY, validateStoredCart } from "@/lib/cart-storage";
 
 export interface CartItem {
   product: RemedyProduct;
@@ -65,10 +66,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       }
       const savedCart = localStorage.getItem(CART_STORAGE_KEY);
       if (savedCart) {
-        const parsed = JSON.parse(savedCart) as Record<string, number>;
-        if (parsed && typeof parsed === "object") {
-          setCartMap(parsed);
-        }
+        const parsed = JSON.parse(savedCart) as unknown;
+        const knownIds = new Set(REMEDY_PRODUCTS.map((product) => product.id));
+        setCartMap(validateStoredCart(parsed, knownIds));
       }
     } catch {
       // Ignore storage access errors in restricted browsing modes
@@ -101,7 +101,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     if (!exists) return;
     setCartMap((prev) => ({
       ...prev,
-      [productId]: (prev[productId] ?? 0) + 1,
+      [productId]: Math.min((prev[productId] ?? 0) + 1, MAX_CART_QUANTITY),
     }));
     if (openDrawer) setIsCartOpen(true);
   };
@@ -114,7 +114,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         delete copy[productId];
         return copy;
       }
-      return { ...prev, [productId]: nextQty };
+      return { ...prev, [productId]: Math.min(nextQty, MAX_CART_QUANTITY) };
     });
   };
 
