@@ -4,63 +4,90 @@
   --font-display: var(--font-eczar), Georgia, serif;
   --font-sans: var(--font-manrope), var(--font-devanagari), system-ui, -apple-system, sans-serif;
 
-  --color-sandstone: #FAF7F2;
+  --color-espresso: #23150F;
+  --color-espresso-soft: #311E16;
+  --color-maroon: #6E1D1B;
+  --color-maroon-hover: #7A1F1D;
+  --color-gold: #C8A25A;
+  --color-gold-hover: #D6B36E;
+  --color-sandstone: #FAF8F5;
   --color-alabaster: #FFFFFF;
-  --color-border-warm: #E5DEC9;
-  --color-emerald: #13382C;
-  --color-emerald-soft: #1E4D3E;
-  --color-copper: #C26D2D;
-  --color-copper-hover: #A6551B;
-  --color-brass: #D4A84B;
-  --color-ink: #13382C;
-  --color-ink-muted: #3D5248;
-  --color-ink-subtle: #56685F;
+  --color-border-warm: #E6DFD3;
+  --color-emerald: #23150F;
+  --color-emerald-soft: #311E16;
+  --color-copper: #6E1D1B;
+  --color-copper-hover: #7A1F1D;
+  --color-brass: #C8A25A;
+  --color-ink: #23150F;
+  --color-ink-muted: #55443B;
+  --color-ink-subtle: #6E5B50;
 }
 
 :root {
   color-scheme: light;
-  --bg-canvas: #FAF7F2;
+  --bg-canvas: #FAF8F5;
   --bg-surface: #FFFFFF;
-  --bg-surface-muted: #F4EFE6;
-  --border-sand: #E5DEC9;
-  --border-hairline: #E5DEC9;
-  --brand-emerald: #13382C;
-  --accent-copper: #C26D2D;
-  --accent-brass: #D4A84B;
-  --shadow-editorial: 0 1px 2px rgba(19, 56, 44, 0.045);
+  --bg-surface-muted: #F3EEE6;
+  --bg-espresso: #23150F;
+  --border-sand: #E6DFD3;
+  --border-hairline: #E6DFD3;
+  --brand-espresso: #23150F;
+  --brand-emerald: #23150F;
+  --accent-maroon: #6E1D1B;
+  --accent-maroon-hover: #7A1F1D;
+  --accent-copper: #6E1D1B;
+  --accent-gold: #C8A25A;
+  --accent-brass: #C8A25A;
+  --shadow-editorial: 0 1px 2px rgba(35, 21, 15, 0.05);
   --site-header-h: 8.75rem;
 }
 
 html {
   scroll-behavior: smooth;
   background-color: var(--bg-canvas);
-  color: var(--brand-emerald);
+  color: var(--brand-espresso);
 }
 
 body {
   background-color: var(--bg-canvas);
-  color: var(--brand-emerald);
+  color: var(--brand-espresso);
   font-family: var(--font-sans);
-  line-height: 1.6;
-  accent-color: var(--brand-emerald);
+  line-height: 1.62;
+  accent-color: var(--accent-maroon);
   overflow-x: hidden;
 }
 
 ::selection {
-  background-color: #13382C;
-  color: #FAF7F2;
+  background-color: #6E1D1B;
+  color: #FAF8F5;
 }
 
 :focus-visible {
-  outline: 2px solid #C26D2D;
+  outline: 2px solid #C8A25A;
   outline-offset: 2px;
+}
+
+/* Continuous 75s architectural compass watermark rotation */
+@keyframes compass-watermark-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.compass-watermark-rotate {
+  animation: compass-watermark-spin 75s linear infinite;
+  transform-origin: center;
+  will-change: transform;
 }
 
 /* Subtle 45-Devta architectural grid for diagram/blueprint canvases */
 .devta-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(212, 168, 75, 0.14) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(212, 168, 75, 0.14) 1px, transparent 1px);
+    linear-gradient(to right, rgba(200, 162, 90, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(200, 162, 90, 0.14) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
@@ -78,6 +105,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .compass-watermark-rotate {
+    animation: none !important;
   }
   *,
   *::before,

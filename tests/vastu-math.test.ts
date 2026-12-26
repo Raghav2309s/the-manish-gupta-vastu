@@ -26,6 +26,8 @@ import {
   buildPhoneHref,
   buildWhatsAppUrl,
   getPublicContactFallbacks,
+  getStudioLocationLabel,
+  siteConfig,
 } from "../src/config/site.ts";
 import { verifyRazorpayPaymentSignature } from "../src/lib/razorpay.ts";
 import {
@@ -137,15 +139,34 @@ test("Moolank & Bhagyank reduce birth dates to 1-9 and map ruling planets", () =
   assert.equal(num.bhagyankProfile.planetEn, "Mercury (Budha)");
 });
 
-test("Site config omits unconfigured phone, email, and streetAddress from JSON-LD", () => {
-  const schema = buildLocalBusinessJsonLd();
-  const address = schema.address as Record<string, string>;
-  assert.equal(schema.name, "THE MANISH GUPTA (Vastu · Numerology)");
-  assert.equal(address.addressLocality, "Jodhpur");
-  assert.equal("telephone" in schema, false);
-  assert.equal("email" in schema, false);
-  assert.equal("streetAddress" in address, false);
-  assert.equal(buildWhatsAppUrl("Hello"), null);
+test("Site config provides Jodhpur defaults and omits unconfigured contact fields when empty", () => {
+  assert.equal(siteConfig.studioStreet, "201, Mudit Mansion, Pal Road, Jodhpur");
+  assert.equal(siteConfig.studioHoursEn, "Mon–Sat, 10am–6pm");
+  assert.equal(siteConfig.phoneNumber, "+91 96101 43666");
+  assert.equal(siteConfig.contactEmail, "contact@themanishgupta.in");
+  assert.equal(getStudioLocationLabel(), "201, Mudit Mansion, Pal Road, Jodhpur");
+
+  const defaultSchema = buildLocalBusinessJsonLd();
+  const defaultAddress = defaultSchema.address as Record<string, string>;
+  assert.equal(defaultSchema.name, "THE MANISH GUPTA (Vastu · Numerology)");
+  assert.equal(defaultAddress.addressLocality, "Jodhpur");
+  assert.equal(defaultAddress.streetAddress, "201, Mudit Mansion, Pal Road, Jodhpur");
+  assert.equal(defaultSchema.telephone, "+91 96101 43666");
+  assert.equal(defaultSchema.email, "contact@themanishgupta.in");
+  assert.equal(buildWhatsAppUrl("Hello"), "https://wa.me/919610143666?text=Hello");
+
+  const unconfiguredSchema = buildLocalBusinessJsonLd({
+    ...siteConfig,
+    phoneNumber: "",
+    whatsappNumber: "",
+    contactEmail: "",
+    studioStreet: "",
+  });
+  const unconfiguredAddress = unconfiguredSchema.address as Record<string, string>;
+  assert.equal("telephone" in unconfiguredSchema, false);
+  assert.equal("email" in unconfiguredSchema, false);
+  assert.equal("streetAddress" in unconfiguredAddress, false);
+  assert.equal(buildWhatsAppUrl("Hello", ""), null);
 });
 
 test("Razorpay HMAC-SHA256 payment signature verification", () => {
@@ -766,20 +787,26 @@ test("docs/launch-readiness.md documents backend, API, payment, storage, admin, 
   }
 });
 
-test("HomeClient is a calm 5-band editorial overview and delegates heavy widgets to dedicated routes", () => {
+test("HomeClient follows the luxury consultancy band flow and delegates heavy widgets to dedicated routes", () => {
   const homeSource = readFileSync(
     join(process.cwd(), "src", "components", "HomeClient.tsx"),
     "utf8",
   );
+  const footerSource = readFileSync(
+    join(process.cwd(), "src", "components", "Footer.tsx"),
+    "utf8",
+  );
 
-  // Exact 5 bands in top-to-bottom order + 1-line ethical promise strip
+  // Exact 8 bands in HomeClient + Band 9 pre-footer maroon booking CTA in Footer
   const expectedMarkers = [
     "home-band-hero",
-    "home-ethical-strip",
-    "home-band-verticals",
-    "home-band-mandala",
+    "home-band-paths",
+    "home-band-about",
+    "home-band-numerology",
+    "home-band-tools",
+    "home-band-remedies-learning",
+    "home-band-process",
     "home-band-reviews",
-    "home-band-cta",
   ];
   let lastIdx = -1;
   for (const marker of expectedMarkers) {
@@ -788,7 +815,11 @@ test("HomeClient is a calm 5-band editorial overview and delegates heavy widgets
     lastIdx = idx;
   }
 
-  // Must link Mandala preview to /tools#devta-mandala and closing CTA to /consultation
+  assert.ok(homeSource.includes("CompassWatermark"), "Expected rotating CompassWatermark in Home hero");
+  assert.ok(footerSource.includes("prefooter-booking-cta"), "Expected deep maroon booking CTA band above Footer");
+  assert.ok(footerSource.includes("CompassWatermark"), "Expected rotating CompassWatermark in Footer");
+
+  // Must link Free Tools preview to /tools#devta-mandala and Hero CTA to /consultation
   assert.ok(homeSource.includes("/tools#devta-mandala"));
   assert.ok(homeSource.includes('href="/consultation"'));
 

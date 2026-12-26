@@ -17,19 +17,21 @@ export function GuideQuiz({ quiz }: { quiz: QuizQuestion[] }) {
   return (
     <section
       data-testid="guide-quiz"
-      className="mt-10 rounded-2xl border border-[#D4A84B] bg-[#FFFFFF] p-6 sm:p-8"
+      className="mt-10 rounded-2xl border border-[#C8A25A]/55 bg-[#FFFFFF] p-6 sm:p-8"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="font-display text-2xl font-bold text-[#13382C]">
+          <h2 className="font-display text-2xl font-bold text-[#23150F]">
             {locale === "hi" ? "वास्तु ज्ञान क्विज़ (+10 अंक)" : "Interactive Knowledge Check (+10 pts)"}
           </h2>
-          <p className="mt-1 text-sm text-[#3D5248]">
-            Test your grasp of this topic—each accurate choice awards +10 mastery points.
+          <p className="mt-1 text-sm text-[#55443B]">
+            {locale === "hi"
+              ? "इस अध्याय की समझ परखें — प्रत्येक सही उत्तर पर +10 अंक।"
+              : "Test your grasp of this topic—each accurate choice awards +10 mastery points."}
           </p>
         </div>
 
-        <div className="inline-flex items-center gap-2 rounded-xl bg-[#13382C] px-4 py-2 text-sm font-bold text-[#D4A84B]">
+        <div className="inline-flex items-center gap-2 rounded-xl bg-[#23150F] px-4 py-2 text-sm font-bold text-[#C8A25A]">
           <Award className="h-4 w-4" aria-hidden="true" />
           <span className="tabular-nums" data-testid="quiz-score">
             Score: {totalPoints} / {quiz.length * 10} pts
@@ -44,8 +46,8 @@ export function GuideQuiz({ quiz }: { quiz: QuizQuestion[] }) {
           const correct = picked === q.correctIndex;
 
           return (
-            <div key={q.id} className="rounded-xl border border-[#E5DEC9] bg-[#FAF7F2] p-5">
-              <p className="font-display text-base font-bold text-[#13382C]">
+            <div key={q.id} className="rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-5">
+              <p className="font-display text-base font-bold text-[#23150F]">
                 Q{idx + 1}. {locale === "hi" ? q.questionHi : q.questionEn}
               </p>
               <div className="mt-3 grid gap-2 sm:grid-cols-2">
@@ -59,14 +61,14 @@ export function GuideQuiz({ quiz }: { quiz: QuizQuestion[] }) {
                       onClick={() => setSelected((prev) => ({ ...prev, [q.id]: optIdx }))}
                       className={`flex min-h-11 items-center justify-between gap-2 rounded-xl border px-3.5 py-2 text-left text-sm font-medium transition-colors cursor-pointer ${
                         isRight
-                          ? "border-[#13382C] bg-[#13382C] text-[#FAF7F2]"
+                          ? "border-[#23150F] bg-[#23150F] text-[#FAF8F5]"
                           : isPicked
-                            ? "border-[#C26D2D] bg-[#C26D2D] text-[#FFFFFF]"
-                            : "border-[#E5DEC9] bg-[#FFFFFF] text-[#13382C] hover:border-[#13382C]"
+                            ? "border-[#6E1D1B] bg-[#6E1D1B] text-[#FAF8F5]"
+                            : "border-[#E6DFD3] bg-[#FFFFFF] text-[#23150F] hover:border-[#6E1D1B]"
                       }`}
                     >
                       <span>{opt}</span>
-                      {isRight && <CheckCircle2 className="h-4 w-4 shrink-0 text-[#D4A84B]" />}
+                      {isRight && <CheckCircle2 className="h-4 w-4 shrink-0 text-[#C8A25A]" />}
                       {isPicked && !isRight && <XCircle className="h-4 w-4 shrink-0" />}
                     </button>
                   );
@@ -76,7 +78,7 @@ export function GuideQuiz({ quiz }: { quiz: QuizQuestion[] }) {
               {answered && (
                 <p
                   className={`mt-3 text-xs font-semibold ${
-                    correct ? "text-[#13382C]" : "text-[#C26D2D]"
+                    correct ? "text-[#23150F]" : "text-[#6E1D1B]"
                   }`}
                 >
                   {correct ? "+10 pts! " : "Note: "}

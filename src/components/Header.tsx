@@ -4,25 +4,78 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  CheckCircle2,
-  Compass,
-  Globe,
+  ChevronDown,
+  Clock,
+  Mail,
   MapPin,
   Menu,
-  RotateCcw,
-  ShieldCheck,
+  Phone,
   ShoppingBag,
-  Truck,
   X,
 } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
-import { siteConfig } from "@/config/site";
-import { PRACTICE_VERTICALS, PRIMARY_NAV_ITEMS } from "@/data/navigation";
+import {
+  buildMailtoHref,
+  buildPhoneHref,
+  getStudioLocationLabel,
+  siteConfig,
+} from "@/config/site";
+
+interface DropdownSubItem {
+  href: string;
+  labelEn: string;
+  labelHi: string;
+  descEn: string;
+  descHi: string;
+}
+
+const VASTU_DROPDOWN_ITEMS: DropdownSubItem[] = [
+  {
+    href: "/consultation#residential-review",
+    labelEn: "Residential",
+    labelHi: "आवासीय वास्तु",
+    descEn: "Homes, flats & plots without demolition",
+    descHi: "घर, फ्लैट व प्लॉट — बिना तोड़फोड़ संतुलन",
+  },
+  {
+    href: "/consultation#commercial-audit",
+    labelEn: "Commercial",
+    labelHi: "व्यावसायिक वास्तु",
+    descEn: "Offices, retail stores & clinics",
+    descHi: "ऑफिस, शोरूम व व्यावसायिक परिसर",
+  },
+  {
+    href: "/consultation#industrial-factory-vastu",
+    labelEn: "Industrial",
+    labelHi: "औद्योगिक व फैक्ट्री",
+    descEn: "Factories, sheds & machinery layouts",
+    descHi: "फैक्ट्री, मशीनरी व डिस्पैच लेआउट",
+  },
+];
+
+const NUMEROLOGY_DROPDOWN_ITEMS: DropdownSubItem[] = [
+  {
+    href: "/numerology#personal-numerology",
+    labelEn: "Personal",
+    labelHi: "व्यक्तिगत अंक ज्योतिष",
+    descEn: "Moolank, Bhagyank, name & house sync",
+    descHi: "मूलांक, भाग्यांक, नाम व मकान सामंजस्य",
+  },
+  {
+    href: "/numerology#business-numerology",
+    labelEn: "Business",
+    labelHi: "व्यावसायिक अंक ज्योतिष",
+    descEn: "Brand naming, partner & unit numbers",
+    descHi: "ब्रांड नाम, पार्टनर व ऑफिस अंक मिलान",
+  },
+];
 
 export function Header() {
   const { locale, toggleLocale, itemCount, setIsCartOpen } = useApp();
   const pathname = usePathname();
+  const isHindi = locale === "hi";
   const [menuOpen, setMenuOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<"vastu" | "numerology" | null>(null);
   const headerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -50,7 +103,21 @@ export function Header() {
     return () => observer.disconnect();
   }, []);
 
-  const pillarNavItems = PRIMARY_NAV_ITEMS.filter((item) => item.kind === "pillar");
+  useEffect(() => {
+    setOpenDropdown(null);
+    setMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpenDropdown(null);
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   const isNavItemActive = (href: string) => {
     if (pathname === href) return true;
@@ -58,53 +125,276 @@ export function Header() {
     return baseSegment !== "" && baseSegment !== "/" && Boolean(pathname?.startsWith(baseSegment));
   };
 
+  const phoneHref = buildPhoneHref();
+  const mailHref = buildMailtoHref();
+  const studioLocation = getStudioLocationLabel();
+
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-40 border-b border-[#E5DEC9] bg-[#FAF7F2]/95 backdrop-blur-sm"
+      className="sticky top-0 z-40 border-b border-[#E6DFD3] bg-[#FFFFFF]/98 backdrop-blur-sm"
     >
-      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
-        {/* Row 1: Brand + Bilingual & Cart Controls */}
-        <div className="flex min-h-16 items-center justify-between gap-1.5 py-2.5 sm:gap-4">
-          <div className="flex min-w-0 items-center gap-1.5 sm:gap-3">
+      {/* Slim Dark Espresso Top Utility Bar */}
+      <div className="border-b border-[#C8A25A]/20 bg-[#23150F] text-[#E5DBC9]">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 py-1.5 text-[11px] font-medium sm:px-6 sm:text-xs lg:px-8">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="inline-flex min-w-0 items-center gap-1.5">
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-[#C8A25A]" aria-hidden="true" />
+              <span className="hidden truncate md:inline">{studioLocation}</span>
+              <span className="truncate md:hidden">
+                {isHindi ? "पाल रोड, जोधपुर" : "Pal Road, Jodhpur"}
+              </span>
+            </span>
+            <span aria-hidden="true" className="hidden h-3 w-px bg-[#C8A25A]/30 sm:inline-block" />
+            <span className="hidden items-center gap-1.5 sm:inline-flex">
+              <Clock className="h-3.5 w-3.5 shrink-0 text-[#C8A25A]" aria-hidden="true" />
+              <span>{isHindi ? siteConfig.studioHoursHi : siteConfig.studioHoursEn}</span>
+            </span>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-3">
+            {phoneHref && (
+              <a
+                href={phoneHref}
+                className="tabular-nums inline-flex items-center gap-1 text-[#FAF8F5] transition-colors hover:text-[#C8A25A]"
+              >
+                <Phone className="h-3 w-3 shrink-0 text-[#C8A25A]" aria-hidden="true" />
+                <span>{siteConfig.phoneNumber}</span>
+              </a>
+            )}
+            {mailHref && (
+              <>
+                <span aria-hidden="true" className="hidden h-3 w-px bg-[#C8A25A]/30 lg:inline-block" />
+                <a
+                  href={mailHref}
+                  className="hidden items-center gap-1 text-[#E5DBC9] transition-colors hover:text-[#C8A25A] lg:inline-flex"
+                >
+                  <Mail className="h-3 w-3 shrink-0 text-[#C8A25A]" aria-hidden="true" />
+                  <span>{siteConfig.contactEmail}</span>
+                </a>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Main White Single-Row Navbar */}
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-6 xl:px-8">
+        <div className="flex min-h-16 items-center justify-between gap-1.5 py-2 sm:gap-3">
+          {/* Left: Mobile Menu Trigger + Brand Wordmark */}
+          <div className="flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2.5">
             <button
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-expanded={menuOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-              className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-xl border border-[#E5DEC9] bg-[#FFFFFF] text-[#13382C] transition-colors hover:border-[#13382C] lg:hidden cursor-pointer"
+              className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] text-[#23150F] transition-colors hover:border-[#6E1D1B] lg:hidden cursor-pointer"
             >
               {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
 
-            <Link href="/" className="flex min-w-0 items-center gap-2.5 group">
-              <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#D4A84B] bg-[#13382C] text-[#D4A84B] sm:flex sm:h-10 sm:w-10">
-                <Compass className="h-5 w-5" aria-hidden="true" />
+            <Link href="/" className="flex min-w-0 flex-col leading-tight">
+              <span className="whitespace-nowrap font-display text-[min(13px,3.5vw)] font-bold tracking-tight text-[#23150F] min-[375px]:text-sm sm:text-base xl:text-lg">
+                {siteConfig.brandName}
               </span>
-              <span className="flex min-w-0 flex-col leading-tight">
-                <span className="whitespace-nowrap font-display text-[min(13px,3.5vw)] font-bold tracking-tight text-[#13382C] min-[375px]:text-sm sm:text-lg">
-                  {siteConfig.brandName}
-                </span>
-                <span className="hidden truncate text-xs font-medium text-[#56685F] sm:block">
-                  {locale === "hi" ? siteConfig.taglineHi : siteConfig.taglineEn} · {siteConfig.city}
-                </span>
+              <span className="hidden text-[11px] font-medium text-[#6E5B50] sm:block lg:hidden xl:block">
+                {isHindi ? siteConfig.taglineHi : siteConfig.taglineEn} · {siteConfig.city}
               </span>
             </Link>
           </div>
 
+          {/* Center: Single-Row Desktop Navigation (never hidden behind a hamburger on desktop) */}
+          <nav
+            aria-label="Primary Navigation"
+            data-testid="primary-nav"
+            className="hidden items-center gap-0.5 lg:flex xl:gap-1"
+          >
+            <Link
+              href="/about"
+              className={`whitespace-nowrap rounded-lg px-2 py-2 text-xs font-semibold transition-colors xl:px-2.5 xl:text-[13px] ${
+                isNavItemActive("/about")
+                  ? "bg-[#6E1D1B] text-[#FAF8F5]"
+                  : "text-[#23150F] hover:bg-[#FAF8F5] hover:text-[#6E1D1B]"
+              }`}
+            >
+              {isHindi ? "परिचय" : "About"}
+            </Link>
+
+            {/* Vastu Dropdown */}
+            <div
+              className="relative"
+              onMouseEnter={() => setOpenDropdown("vastu")}
+              onMouseLeave={() => setOpenDropdown((cur) => (cur === "vastu" ? null : cur))}
+            >
+              <button
+                type="button"
+                aria-expanded={openDropdown === "vastu"}
+                aria-haspopup="menu"
+                onClick={() => setOpenDropdown((cur) => (cur === "vastu" ? null : "vastu"))}
+                className={`inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 text-xs font-semibold transition-colors xl:px-2.5 xl:text-[13px] cursor-pointer ${
+                  isNavItemActive("/consultation")
+                    ? "bg-[#6E1D1B] text-[#FAF8F5]"
+                    : "text-[#23150F] hover:bg-[#FAF8F5] hover:text-[#6E1D1B]"
+                }`}
+              >
+                <span>{isHindi ? "वास्तु" : "Vastu"}</span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform ${openDropdown === "vastu" ? "rotate-180" : ""}`}
+                  aria-hidden="true"
+                />
+              </button>
+
+              {openDropdown === "vastu" && (
+                <div
+                  role="menu"
+                  aria-label="Vastu consultations"
+                  className="absolute left-0 top-full z-50 w-64 pt-1.5"
+                >
+                  <div className="rounded-xl border border-[#E6DFD3] bg-[#FFFFFF] p-1.5 shadow-lg">
+                    {VASTU_DROPDOWN_ITEMS.map((sub) => (
+                      <Link
+                        key={sub.href}
+                        href={sub.href}
+                        role="menuitem"
+                        onClick={() => setOpenDropdown(null)}
+                        className="block rounded-lg px-3 py-2 transition-colors hover:bg-[#FAF8F5]"
+                      >
+                        <span className="block text-xs font-bold text-[#23150F]">
+                          {isHindi ? sub.labelHi : sub.labelEn}
+                        </span>
+                        <span className="mt-0.5 block text-[11px] text-[#6E5B50]">
+                          {isHindi ? sub.descHi : sub.descEn}
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Numerology Dropdown */}
+            <div
+              className="relative"
+              onMouseEnter={() => setOpenDropdown("numerology")}
+              onMouseLeave={() => setOpenDropdown((cur) => (cur === "numerology" ? null : cur))}
+            >
+              <button
+                type="button"
+                aria-expanded={openDropdown === "numerology"}
+                aria-haspopup="menu"
+                onClick={() =>
+                  setOpenDropdown((cur) => (cur === "numerology" ? null : "numerology"))
+                }
+                className={`inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 text-xs font-semibold transition-colors xl:px-2.5 xl:text-[13px] cursor-pointer ${
+                  isNavItemActive("/numerology")
+                    ? "bg-[#6E1D1B] text-[#FAF8F5]"
+                    : "text-[#23150F] hover:bg-[#FAF8F5] hover:text-[#6E1D1B]"
+                }`}
+              >
+                <span>{isHindi ? "अंक ज्योतिष" : "Numerology"}</span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform ${openDropdown === "numerology" ? "rotate-180" : ""}`}
+                  aria-hidden="true"
+                />
+              </button>
+
+              {openDropdown === "numerology" && (
+                <div
+                  role="menu"
+                  aria-label="Numerology consultations"
+                  className="absolute left-0 top-full z-50 w-64 pt-1.5"
+                >
+                  <div className="rounded-xl border border-[#E6DFD3] bg-[#FFFFFF] p-1.5 shadow-lg">
+                    {NUMEROLOGY_DROPDOWN_ITEMS.map((sub) => (
+                      <Link
+                        key={sub.href}
+                        href={sub.href}
+                        role="menuitem"
+                        onClick={() => setOpenDropdown(null)}
+                        className="block rounded-lg px-3 py-2 transition-colors hover:bg-[#FAF8F5]"
+                      >
+                        <span className="block text-xs font-bold text-[#23150F]">
+                          {isHindi ? sub.labelHi : sub.labelEn}
+                        </span>
+                        <span className="mt-0.5 block text-[11px] text-[#6E5B50]">
+                          {isHindi ? sub.descHi : sub.descEn}
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <Link
+              href="/tools"
+              className={`whitespace-nowrap rounded-lg px-2 py-2 text-xs font-semibold transition-colors xl:px-2.5 xl:text-[13px] ${
+                isNavItemActive("/tools")
+                  ? "bg-[#6E1D1B] text-[#FAF8F5]"
+                  : "text-[#23150F] hover:bg-[#FAF8F5] hover:text-[#6E1D1B]"
+              }`}
+            >
+              {isHindi ? "निःशुल्क टूल्स" : "Free Tools"}
+            </Link>
+
+            <Link
+              href="/shop/all"
+              className={`whitespace-nowrap rounded-lg px-2 py-2 text-xs font-semibold transition-colors xl:px-2.5 xl:text-[13px] ${
+                isNavItemActive("/shop/all")
+                  ? "bg-[#6E1D1B] text-[#FAF8F5]"
+                  : "text-[#23150F] hover:bg-[#FAF8F5] hover:text-[#6E1D1B]"
+              }`}
+            >
+              {isHindi ? "स्टोर" : "Shop"}
+            </Link>
+
+            <Link
+              href="/academy"
+              className={`whitespace-nowrap rounded-lg px-2 py-2 text-xs font-semibold transition-colors xl:px-2.5 xl:text-[13px] ${
+                isNavItemActive("/academy")
+                  ? "bg-[#6E1D1B] text-[#FAF8F5]"
+                  : "text-[#23150F] hover:bg-[#FAF8F5] hover:text-[#6E1D1B]"
+              }`}
+            >
+              {isHindi ? "अकादमी" : "Academy"}
+            </Link>
+
+            <Link
+              href="/guides"
+              className={`whitespace-nowrap rounded-lg px-2 py-2 text-xs font-semibold transition-colors xl:px-2.5 xl:text-[13px] ${
+                isNavItemActive("/guides")
+                  ? "bg-[#6E1D1B] text-[#FAF8F5]"
+                  : "text-[#23150F] hover:bg-[#FAF8F5] hover:text-[#6E1D1B]"
+              }`}
+            >
+              {isHindi ? "ब्लॉग" : "Blog"}
+            </Link>
+
+            <Link
+              href="/contact"
+              className={`whitespace-nowrap rounded-lg px-2 py-2 text-xs font-semibold transition-colors xl:px-2.5 xl:text-[13px] ${
+                isNavItemActive("/contact")
+                  ? "bg-[#6E1D1B] text-[#FAF8F5]"
+                  : "text-[#23150F] hover:bg-[#FAF8F5] hover:text-[#6E1D1B]"
+              }`}
+            >
+              {isHindi ? "संपर्क" : "Contact"}
+            </Link>
+          </nav>
+
+          {/* Right: EN|हिंदी Toggle, Cart Icon Badge, Maroon Book Consultation CTA */}
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={toggleLocale}
               aria-label={locale === "en" ? "Switch language to Hindi" : "Switch language to English"}
               data-testid="locale-toggle"
-              className="inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#E5DEC9] bg-[#FFFFFF] px-2 text-xs font-semibold text-[#13382C] transition-colors hover:border-[#C26D2D] sm:px-3 sm:text-sm cursor-pointer"
+              className="inline-flex min-h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] px-2 text-xs font-semibold text-[#23150F] transition-colors hover:border-[#6E1D1B] sm:px-2.5 cursor-pointer"
             >
-              <Globe className="hidden h-4 w-4 text-[#C26D2D] min-[380px]:inline-block" aria-hidden="true" />
-              <span className="sm:hidden">{locale === "en" ? "EN / हिं" : "हिं / EN"}</span>
+              <span className="sm:hidden">{locale === "en" ? "EN | हिं" : "हिं | EN"}</span>
               <span className="hidden sm:inline">
-                {locale === "en" ? "English / हिंदी" : "हिंदी / English"}
+                {locale === "en" ? "EN | हिंदी" : "हिंदी | EN"}
               </span>
             </button>
 
@@ -113,160 +403,111 @@ export function Header() {
               onClick={() => setIsCartOpen(true)}
               aria-label={`Open remedy cart (${itemCount} items)`}
               data-testid="cart-open-button"
-              className="relative inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl border border-[#13382C] bg-[#13382C] px-2.5 text-sm font-semibold text-[#FAF7F2] transition-colors hover:bg-[#1E4D3E] sm:gap-2 sm:px-3.5 cursor-pointer"
+              className="relative inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] px-2.5 text-sm font-semibold text-[#23150F] transition-colors hover:border-[#6E1D1B] cursor-pointer"
             >
-              <ShoppingBag className="h-4 w-4 text-[#D4A84B]" aria-hidden="true" />
-              <span className="hidden sm:inline">{locale === "hi" ? "कार्ट" : "Cart"}</span>
+              <ShoppingBag className="h-4 w-4 text-[#6E1D1B]" aria-hidden="true" />
               <span
                 data-testid="cart-count-badge"
-                className="tabular-nums absolute -right-1.5 -top-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#C26D2D] px-1.5 text-[11px] font-bold text-[#FFFFFF] ring-2 ring-[#FAF7F2] sm:static sm:text-xs sm:ring-0"
+                className="tabular-nums absolute -right-1.5 -top-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#6E1D1B] px-1.5 text-[11px] font-bold text-[#FAF8F5] ring-2 ring-[#FFFFFF]"
               >
                 {itemCount}
               </span>
             </button>
+
+            <Link
+              href="/consultation"
+              className="hidden min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-xl bg-[#6E1D1B] px-3.5 text-xs font-bold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D] md:inline-flex xl:px-4 xl:text-[13px]"
+            >
+              {isHindi ? "परामर्श बुक करें" : "Book Consultation"}
+            </Link>
           </div>
-        </div>
-
-        {/* Row 2 (Desktop): 5 Practice Verticals + Knowledge Centre + About Manish Gupta */}
-        <div className="hidden items-center justify-between gap-3 border-t border-[#E5DEC9]/80 py-1.5 lg:flex">
-          <nav
-            aria-label="Primary Navigation"
-            data-testid="primary-nav"
-            className="flex flex-wrap items-center gap-1"
-          >
-            {PRACTICE_VERTICALS.map((item) => {
-              const active = isNavItemActive(item.href);
-              return (
-                <Link
-                  key={item.id}
-                  href={item.href}
-                  className={`rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors ${
-                    active
-                      ? "bg-[#13382C] text-[#FAF7F2]"
-                      : "text-[#13382C] hover:bg-[#FFFFFF] hover:text-[#C26D2D]"
-                  }`}
-                >
-                  {locale === "hi" ? item.labelHi : item.labelEn}
-                </Link>
-              );
-            })}
-
-            <span aria-hidden="true" className="mx-1.5 h-4 w-px bg-[#D4A84B]/60" />
-
-            {pillarNavItems.map((item) => {
-              const active = isNavItemActive(item.href);
-              return (
-                <Link
-                  key={item.id}
-                  href={item.href}
-                  className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
-                    active
-                      ? "bg-[#13382C] text-[#FAF7F2]"
-                      : "text-[#3D5248] hover:bg-[#FFFFFF] hover:text-[#13382C]"
-                  }`}
-                >
-                  {locale === "hi" ? item.labelHi : item.labelEn}
-                </Link>
-              );
-            })}
-          </nav>
-
-          <Link
-            href="/contact"
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors ${
-              pathname === "/contact"
-                ? "border-[#13382C] bg-[#13382C] text-[#FAF7F2]"
-                : "border-[#E5DEC9] bg-[#FFFFFF] text-[#13382C] hover:border-[#C26D2D]"
-            }`}
-          >
-            <MapPin className="h-3.5 w-3.5 text-[#C26D2D]" aria-hidden="true" />
-            <span>{locale === "hi" ? "स्टूडियो संपर्क" : "Jodhpur Studio"}</span>
-          </Link>
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile Navigation Drawer (<1024px) */}
       {menuOpen && (
         <div
           id="mobile-nav-drawer"
-          className="border-t border-[#E5DEC9] bg-[#FFFFFF] px-4 py-4 lg:hidden"
+          className="border-t border-[#E6DFD3] bg-[#FFFFFF] px-4 py-4 lg:hidden"
         >
           <nav aria-label="Mobile Navigation" className="space-y-4">
-            <div>
-              <p className="px-3 text-[11px] font-bold uppercase tracking-wider text-[#9A4D16]">
-                {locale === "hi" ? "5 मुख्य अभ्यास स्तंभ" : "Five Practice Verticals"}
-              </p>
-              <div className="mt-1.5 flex flex-col gap-1">
-                {PRACTICE_VERTICALS.map((item) => (
-                  <Link
-                    key={item.id}
-                    href={item.href}
-                    onClick={() => setMenuOpen(false)}
-                    className={`flex min-h-11 items-center rounded-xl px-3 text-base font-semibold ${
-                      isNavItemActive(item.href)
-                        ? "bg-[#13382C] text-[#FAF7F2]"
-                        : "text-[#13382C] hover:bg-[#FAF7F2]"
-                    }`}
-                  >
-                    {locale === "hi" ? item.labelHi : item.labelEn}
-                  </Link>
-                ))}
-              </div>
-            </div>
+            <Link
+              href="/consultation"
+              onClick={() => setMenuOpen(false)}
+              className="flex min-h-11 w-full items-center justify-center rounded-xl bg-[#6E1D1B] px-4 text-sm font-bold text-[#FAF8F5] hover:bg-[#7A1F1D]"
+            >
+              {isHindi ? "परामर्श बुक करें" : "Book Consultation"}
+            </Link>
 
-            <div className="border-t border-[#E5DEC9] pt-3">
-              <p className="px-3 text-[11px] font-bold uppercase tracking-wider text-[#56685F]">
-                {locale === "hi" ? "ज्ञान केंद्र एवं परिचय" : "Knowledge & Studio"}
-              </p>
-              <div className="mt-1.5 flex flex-col gap-1">
-                {pillarNavItems.map((item) => (
-                  <Link
-                    key={item.id}
-                    href={item.href}
-                    onClick={() => setMenuOpen(false)}
-                    className={`flex min-h-11 items-center rounded-xl px-3 text-base font-medium ${
-                      isNavItemActive(item.href)
-                        ? "bg-[#13382C] text-[#FAF7F2]"
-                        : "text-[#13382C] hover:bg-[#FAF7F2]"
-                    }`}
-                  >
-                    {locale === "hi" ? item.labelHi : item.labelEn}
-                  </Link>
-                ))}
-                <Link
-                  href="/contact"
-                  onClick={() => setMenuOpen(false)}
-                  className="flex min-h-11 items-center rounded-xl px-3 text-base font-medium text-[#13382C] hover:bg-[#FAF7F2]"
-                >
-                  {locale === "hi" ? "स्टूडियो व संपर्क" : "Contact & Studio Location"}
-                </Link>
+            <div className="grid gap-1">
+              <Link
+                href="/about"
+                onClick={() => setMenuOpen(false)}
+                className="flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-[#23150F] hover:bg-[#FAF8F5]"
+              >
+                {isHindi ? "मनीष गुप्ता परिचय" : "About Manish Gupta"}
+              </Link>
+
+              <div className="rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-2.5">
+                <p className="px-1 text-[11px] font-bold text-[#6E1D1B]">
+                  {isHindi ? "वास्तु परामर्श" : "Vastu Consultations"}
+                </p>
+                <div className="mt-1 grid gap-1">
+                  {VASTU_DROPDOWN_ITEMS.map((sub) => (
+                    <Link
+                      key={sub.href}
+                      href={sub.href}
+                      onClick={() => setMenuOpen(false)}
+                      className="flex min-h-11 items-center justify-between rounded-lg px-2.5 text-sm font-medium text-[#23150F] hover:bg-[#FFFFFF]"
+                    >
+                      <span>{isHindi ? sub.labelHi : sub.labelEn}</span>
+                    </Link>
+                  ))}
+                </div>
               </div>
+
+              <div className="rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-2.5">
+                <p className="px-1 text-[11px] font-bold text-[#6E1D1B]">
+                  {isHindi ? "अंक ज्योतिष" : "Numerology Consultations"}
+                </p>
+                <div className="mt-1 grid gap-1">
+                  {NUMEROLOGY_DROPDOWN_ITEMS.map((sub) => (
+                    <Link
+                      key={sub.href}
+                      href={sub.href}
+                      onClick={() => setMenuOpen(false)}
+                      className="flex min-h-11 items-center justify-between rounded-lg px-2.5 text-sm font-medium text-[#23150F] hover:bg-[#FFFFFF]"
+                    >
+                      <span>{isHindi ? sub.labelHi : sub.labelEn}</span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              {[
+                { href: "/tools", en: "Free Tools & 45-Devta Mandala", hi: "निःशुल्क टूल्स व 45-देवता चक्र" },
+                { href: "/shop/all", en: "Sacred Remedies Shop", hi: "वास्तु उपाय स्टोर" },
+                { href: "/academy", en: "Vastu & Numerology Academy", hi: "वास्तु एवं अंक अकादमी" },
+                { href: "/guides", en: "Blog & Knowledge Centre", hi: "ब्लॉग व ज्ञान केंद्र" },
+                { href: "/contact", en: "Contact & Jodhpur Studio", hi: "संपर्क व जोधपुर स्टूडियो" },
+              ].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  className={`flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold ${
+                    isNavItemActive(item.href)
+                      ? "bg-[#6E1D1B] text-[#FAF8F5]"
+                      : "text-[#23150F] hover:bg-[#FAF8F5]"
+                  }`}
+                >
+                  {isHindi ? item.hi : item.en}
+                </Link>
+              ))}
             </div>
           </nav>
         </div>
       )}
-
-      {/* 4-Item Emerald Trust Strip */}
-      <div className="bg-[#13382C] text-[#FAF7F2]">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-4 gap-y-1.5 px-4 py-2 text-xs font-medium sm:grid-cols-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-1.5">
-            <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#D4A84B]" aria-hidden="true" />
-            <span>{locale === "hi" ? "100% प्रमाणित उत्पाद" : "100% Authentic Items"}</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <Truck className="h-3.5 w-3.5 shrink-0 text-[#D4A84B]" aria-hidden="true" />
-            <span>{locale === "hi" ? "₹4,000+ पर मुफ्त शिपिंग" : "Free Shipping ₹4,000+"}</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <RotateCcw className="h-3.5 w-3.5 shrink-0 text-[#D4A84B]" aria-hidden="true" />
-            <span>{locale === "hi" ? "30-दिन रिटर्न सुविधा" : "30-Day Returns"}</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#D4A84B]" aria-hidden="true" />
-            <span>{locale === "hi" ? "1,000+ संतुष्ट परिवार" : "1,000+ Families Guided"}</span>
-          </div>
-        </div>
-      </div>
     </header>
   );
 }

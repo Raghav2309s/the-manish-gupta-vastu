@@ -1,21 +1,19 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
   Building2,
   CheckCircle2,
-  Compass,
-  Hash,
   Info,
   MessageCircle,
   Plus,
-  ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
+import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { useClientReferenceDate } from "@/lib/use-client-date";
 import {
   NUMEROLOGY_PROFILES,
@@ -27,13 +25,17 @@ import {
   type Vastu8Direction,
 } from "@/lib/vastu-math";
 import { CONSULTATION_SERVICES, REMEDY_PRODUCTS } from "@/data/catalog";
+import { CALCULATOR_DISCLAIMERS } from "@/data/disclaimers-checklists";
 import { buildWhatsAppUrl, siteConfig } from "@/config/site";
 
 export function NumerologyClient() {
   const { locale, addToCart, openInquiry } = useApp();
+  const isHindi = locale === "hi";
   const [dob, setDob] = useState("1985-08-28");
   const [unitInput, setUnitInput] = useState("B-42");
   const [selectedFacing, setSelectedFacing] = useState<Vastu8Direction>("E");
+  const [resultConfirmed, setResultConfirmed] = useState(false);
+  const resultPanelRef = useRef<HTMLDivElement | null>(null);
   const referenceDate = useClientReferenceDate();
 
   const parsedDob = useMemo(() => {
@@ -85,6 +87,7 @@ export function NumerologyClient() {
   );
 
   const productById = (id: string) => REMEDY_PRODUCTS.find((p) => p.id === id);
+  const disclaimer = CALCULATOR_DISCLAIMERS.numerology;
 
   const inquiryBrief = [
     `Vedic Numerology Inquiry — ${siteConfig.brandName} (${siteConfig.city})`,
@@ -99,324 +102,478 @@ export function NumerologyClient() {
 
   const waUrl = buildWhatsAppUrl(inquiryBrief);
 
+  const handleShowResult = () => {
+    setResultConfirmed(true);
+    resultPanelRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
+
   return (
-    <div className="divide-y divide-[#E5DEC9]">
-      {/* Hero */}
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center">
-          <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4A84B] bg-[#FFFFFF] px-3 py-1 text-xs font-bold text-[#13382C]">
-              <Hash className="h-3.5 w-3.5 text-[#C26D2D]" aria-hidden="true" />
-              {locale === "hi"
-                ? "स्तंभ 02 · वैदिक अंक ज्योतिष एवं एस्ट्रो-वास्तु"
-                : "Vertical 02 · Vedic Numerology & Spatial Sync"}
-            </span>
+    <div>
+      {/* Dark Espresso Hero with Rotating Compass Watermark */}
+      <PageHeroBanner
+        isHindi={isHindi}
+        eyebrow={
+          isHindi
+            ? "व्यक्तिगत एवं व्यावसायिक अंक ज्योतिष · जोधपुर व ऑनलाइन"
+            : "Personal & Business Numerology · Jodhpur & Online"
+        }
+        title={
+          isHindi
+            ? "मूलांक, भाग्यांक और मकान / व्यवसाय अंक सामंजस्य"
+            : "Align Birth Numbers With Your Home, Business & Name"
+        }
+        subtitle={
+          isHindi
+            ? `${siteConfig.practitionerName} (${siteConfig.city}) द्वारा वैदिक अंक शास्त्र (1 सूर्य से 9 मंगल) और 16-ज़ोन वास्तु का व्यावहारिक समन्वय — बिना किसी भय या अंधविश्वास के।`
+            : `Led by ${siteConfig.practitionerName} (${siteConfig.city}). Classical Vedic Ank Jyotish bridges your personal Moolank and Bhagyank with house numbers, brand naming, and 32-Pada entrance rules.`
+        }
+        actions={
+          <>
+            <a
+              href="#numerology-workbench"
+              className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#C8A25A] px-6 text-sm font-bold text-[#23150F] transition-colors hover:bg-[#D6B36E]"
+            >
+              <span>
+                {isHindi
+                  ? "निःशुल्क मूलांक व मकान नंबर जांचें"
+                  : "Try Numerology Calculator"}
+              </span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
 
-            <h1 className="mt-4 font-display text-3xl font-bold leading-tight text-[#13382C] sm:text-5xl">
-              {locale === "hi"
-                ? "मूलांक, भाग्यांक और मकान / व्यवसाय अंक सामंजस्य"
-                : "Align Birth Numbers With Your Home, Office & Name"}
-            </h1>
+            <Link
+              href="/consultation?package=numerology-alignment"
+              className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-[#C8A25A]/60 px-5 text-sm font-semibold text-[#FAF8F5] transition-colors hover:bg-[#FAF8F5]/10"
+            >
+              <span>
+                {isHindi
+                  ? `परामर्श सत्र बुक करें (₹${numerologyService.priceInr.toLocaleString("en-IN")})`
+                  : `Book Numerology Session (₹${numerologyService.priceInr.toLocaleString("en-IN")})`}
+              </span>
+            </Link>
+          </>
+        }
+      />
 
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#3D5248]">
-              {locale === "hi"
-                ? `${siteConfig.practitionerName} (${siteConfig.city}) द्वारा वैदिक अंक शास्त्र (1 सूर्य से 9 मंगल) और 16-ज़ोन वास्तु का व्यावहारिक समन्वय — बिना किसी भय या अंधविश्वास के।`
-                : `Led by ${siteConfig.practitionerName} (${siteConfig.city}). Classical Vedic Ank Jyotish bridges your personal Moolank and Bhagyank with house numbers, entrance Padas, and brand naming—without fear-selling.`}
-            </p>
-
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a
-                href="#numerology-workbench"
-                className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#C26D2D] px-5 text-sm font-bold text-[#FFFFFF] hover:bg-[#A6551B]"
-              >
-                <span>
-                  {locale === "hi"
-                    ? "निःशुल्क मूलांक व मकान नंबर जांचें"
-                    : "Calculate Moolank & House Sync"}
+      {/* Personal vs. Business Numerology Consultations (2-Card Split) */}
+      <section className="border-b border-[#E6DFD3] bg-[#FAF8F5]">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+          <div className="grid gap-6 md:grid-cols-2">
+            {/* Personal Numerology */}
+            <article
+              id="personal-numerology"
+              className="editorial-surface flex flex-col justify-between rounded-2xl p-6 sm:p-8"
+            >
+              <div>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C8A25A]/60 bg-[#FAF8F5] px-3 py-1 text-xs font-bold text-[#6E1D1B]">
+                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                  {isHindi ? "व्यक्तिगत मार्गदर्शन" : "Personal"}
                 </span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+                <h2 className="mt-3.5 font-display text-2xl font-bold text-[#23150F]">
+                  {isHindi ? "व्यक्तिगत अंक ज्योतिष परामर्श" : "Personal Numerology Consultation"}
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-[#55443B]">
+                  {isHindi
+                    ? "जन्मतिथि के मूलांक व भाग्यांक विश्लेषण, नाम वर्तनी संतुलन, व्यक्तिगत वर्ष चक्र और वर्तमान घर/फ्लैट नंबर के साथ अनुकूलता की विस्तृत समीक्षा।"
+                    : "Comprehensive birth-chart Moolank & Bhagyank evaluation, name spelling harmony, personal year timing, and residential flat/plot number alignment."}
+                </p>
+                <ul className="mt-4 space-y-2 text-xs text-[#23150F] sm:text-sm">
+                  {[
+                    {
+                      en: "Navagraha ruling planet & supportive color/direction map",
+                      hi: "स्वामी ग्रह, अनुकूल दिशा एवं सहायक रंग मानचित्र",
+                    },
+                    {
+                      en: "Non-demolition house number & nameplate tuning",
+                      hi: "पता बदले बिना मकान नंबर एवं मुख्य द्वार नेमप्लेट संतुलन",
+                    },
+                  ].map((item) => (
+                    <li key={item.en} className="flex items-start gap-2">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#6E1D1B]" aria-hidden="true" />
+                      <span>{isHindi ? item.hi : item.en}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
-              <Link
-                href="/consultation?package=numerology-alignment"
-                className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#13382C] px-5 text-sm font-semibold text-[#FAF7F2] hover:bg-[#1E4D3E]"
-              >
-                <span>
-                  {locale === "hi"
-                    ? `व्यक्तिगत सत्र बुक करें (₹${numerologyService.priceInr.toLocaleString("en-IN")})`
-                    : `Book Numerology Session (₹${numerologyService.priceInr.toLocaleString("en-IN")})`}
+              <div className="mt-6 border-t border-[#E6DFD3] pt-4">
+                <Link
+                  href="/consultation?package=numerology-alignment"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#6E1D1B] px-5 text-sm font-bold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D]"
+                >
+                  <span>{isHindi ? "व्यक्तिगत सत्र बुक करें" : "Book Personal Session"}</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </article>
+
+            {/* Business Numerology */}
+            <article
+              id="business-numerology"
+              className="editorial-surface flex flex-col justify-between rounded-2xl p-6 sm:p-8"
+            >
+              <div>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C8A25A]/60 bg-[#FAF8F5] px-3 py-1 text-xs font-bold text-[#6E1D1B]">
+                  <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  {isHindi ? "व्यावसायिक मार्गदर्शन" : "Business"}
                 </span>
-              </Link>
-            </div>
-          </div>
-
-          {/* 3 Core Applications Card */}
-          <div className="rounded-2xl border border-[#E5DEC9] bg-[#FFFFFF] p-6">
-            <h2 className="font-display text-xl font-bold text-[#13382C]">
-              {locale === "hi"
-                ? "अंक ज्योतिष के 3 व्यावहारिक अनुप्रयोग"
-                : "Three Practical Pillars of Vedic Numerology"}
-            </h2>
-            <div className="mt-4 space-y-3.5">
-              <div className="rounded-xl border border-[#E5DEC9] bg-[#FAF7F2] p-4">
-                <div className="flex items-center gap-2 font-display text-base font-bold text-[#13382C]">
-                  <Sparkles className="h-4 w-4 text-[#C26D2D]" aria-hidden="true" />
-                  <span>
-                    {locale === "hi"
-                      ? "1. मूलांक व भाग्यांक संतुलन"
-                      : "1. Moolank (Driver) & Bhagyank (Destiny)"}
-                  </span>
-                </div>
-                <p className="mt-1 text-xs leading-relaxed text-[#3D5248]">
-                  {locale === "hi"
-                    ? "जन्म दिवस और पूर्ण जन्मतिथि से स्वामी ग्रह, अनुकूल दिशा और संतुलित रंगों की पहचान।"
-                    : "Maps your birth day and full DOB to Navagraha rulers (1 Sun through 9 Mars), favorable compass directions, and supportive palettes."}
+                <h2 className="mt-3.5 font-display text-2xl font-bold text-[#23150F]">
+                  {isHindi ? "व्यावसायिक अंक ज्योतिष परामर्श" : "Business Numerology Consultation"}
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-[#55443B]">
+                  {isHindi
+                    ? "फर्म या ब्रांड नामकरण, साझेदारों की जन्मतिथि का सामंजस्य, ऑफिस/दुकान नंबर और संस्थापक के कार्य-केबिन दिशा का वास्तु-अंक समन्वय।"
+                    : "Venture and brand naming audit, co-founder birth-number synergy, commercial shop/office unit alignment, and founder work-desk orientation."}
                 </p>
+                <ul className="mt-4 space-y-2 text-xs text-[#23150F] sm:text-sm">
+                  {[
+                    {
+                      en: "Chaldean brand-name evaluation synced to founder DOB",
+                      hi: "संस्थापक जन्मतिथि के अनुरूप ब्रांड व कंपनी नाम परीक्षण",
+                    },
+                    {
+                      en: "Commercial cabin & Universal 32-Pada entrance alignment",
+                      hi: "व्यावसायिक केबिन एवं 32-पद मुख्य प्रवेश द्वार समन्वय",
+                    },
+                  ].map((item) => (
+                    <li key={item.en} className="flex items-start gap-2">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#6E1D1B]" aria-hidden="true" />
+                      <span>{isHindi ? item.hi : item.en}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              <div className="rounded-xl border border-[#E5DEC9] bg-[#FAF7F2] p-4">
-                <div className="flex items-center gap-2 font-display text-base font-bold text-[#13382C]">
-                  <Building2 className="h-4 w-4 text-[#13382C]" aria-hidden="true" />
-                  <span>
-                    {locale === "hi"
-                      ? "2. फ्लैट, प्लॉट व फैक्ट्री नंबर समन्वय"
-                      : "2. House, Office & Plot Number Harmony"}
-                  </span>
-                </div>
-                <p className="mt-1 text-xs leading-relaxed text-[#3D5248]">
-                  {locale === "hi"
-                    ? "यदि मकान नंबर से ग्रह विरोधाभास हो, तो पता बदले बिना नेमप्लेट, रंग और द्वार दिशा से संतुलन।"
-                    : "Checks whether your flat, villa, or commercial unit number supports your birth chart—and tunes contrast via threshold & nameplate design."}
-                </p>
+              <div className="mt-6 border-t border-[#E6DFD3] pt-4">
+                <Link
+                  href="/consultation?package=commercial-audit"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#6E1D1B] bg-[#FFFFFF] px-5 text-sm font-bold text-[#6E1D1B] transition-colors hover:bg-[#6E1D1B] hover:text-[#FAF8F5]"
+                >
+                  <span>{isHindi ? "व्यावसायिक परामर्श बुक करें" : "Book Business Session"}</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
               </div>
-
-              <div className="rounded-xl border border-[#E5DEC9] bg-[#FAF7F2] p-4">
-                <div className="flex items-center gap-2 font-display text-base font-bold text-[#13382C]">
-                  <Compass className="h-4 w-4 text-[#D4A84B]" aria-hidden="true" />
-                  <span>
-                    {locale === "hi"
-                      ? "3. व्यापार नाम व प्रवेश पद (45-देवता) मिलान"
-                      : "3. Business Naming & Entrance Pada Sync"}
-                  </span>
-                </div>
-                <p className="mt-1 text-xs leading-relaxed text-[#3D5248]">
-                  {locale === "hi"
-                    ? "ब्रांड नाम, हस्ताक्षर और मुख्य कार्य डेस्क की दिशा को आपके भाग्यांक के अनुरूप करना।"
-                    : "Aligns founder work-desk orientation, company title phonetics, and 45-Devta entrance zones for steady execution."}
-                </p>
-              </div>
-            </div>
+            </article>
           </div>
         </div>
       </section>
 
-      {/* Interactive Workbench */}
-      <section id="numerology-workbench" className="bg-[#FFFFFF]">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      {/* Interactive Workbench — 2-Column Split Card (Inputs + Maroon Show Result on Left, Live Results on Right) */}
+      <section id="numerology-workbench" className="border-b border-[#E6DFD3] bg-[#FFFFFF]">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
           <div className="max-w-3xl">
-            <h2 className="font-display text-3xl font-bold text-[#13382C]">
-              {locale === "hi"
+            <h2 className="font-display text-2xl font-bold text-[#23150F] sm:text-3xl">
+              {isHindi
                 ? "इंटरैक्टिव मूलांक, भाग्यांक एवं मकान नंबर कैलकुलेटर"
                 : "Interactive Moolank, Bhagyank & Property Number Workbench"}
             </h2>
-            <p className="mt-2 text-sm text-[#3D5248]">
-              {locale === "hi"
-                ? "अपनी जन्मतिथि और वर्तमान मकान/फ्लैट/ऑफिस नंबर दर्ज करें और तुरंत ग्रह सामंजस्य देखें।"
-                : "Enter your Date of Birth and optional flat, plot, or office number to inspect planetary alignment and non-demolition tuning."}
+            <p className="mt-2 text-sm text-[#55443B]">
+              {isHindi
+                ? "अपनी जन्मतिथि, मकान/ऑफिस नंबर और मुख्य द्वार की दिशा चुनें और तुरंत ग्रह सामंजस्य देखें।"
+                : "Enter your Date of Birth, unit number, and main entrance facing to inspect planetary harmony and non-demolition tuning."}
             </p>
           </div>
 
-          <div className="mt-7 grid gap-6 lg:grid-cols-3">
-            {/* Inputs */}
-            <div className="space-y-4 rounded-2xl border border-[#E5DEC9] bg-[#FAF7F2] p-5">
-              <div>
-                <label htmlFor="num-route-dob" className="block text-sm font-bold text-[#13382C]">
-                  {locale === "hi" ? "जन्मतिथि (DD / MM / YYYY)" : "Date of Birth (DD / MM / YYYY)"}
-                </label>
-                <input
-                  id="num-route-dob"
-                  data-testid="num-route-dob"
-                  type="date"
-                  value={dob}
-                  onChange={(e) => setDob(e.target.value)}
-                  className="tabular-nums mt-1.5 min-h-11 w-full rounded-xl border border-[#E5DEC9] bg-[#FFFFFF] px-3.5 text-sm font-medium text-[#13382C]"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="num-route-unit" className="block text-sm font-bold text-[#13382C]">
-                  {locale === "hi"
-                    ? "मकान / फ्लैट / ऑफिस नंबर (वैकल्पिक)"
-                    : "House / Flat / Office Number (Optional)"}
-                </label>
-                <input
-                  id="num-route-unit"
-                  data-testid="num-route-unit"
-                  type="text"
-                  value={unitInput}
-                  onChange={(e) => setUnitInput(e.target.value)}
-                  placeholder="e.g., B-42, 108, A-14"
-                  className="mt-1.5 min-h-11 w-full rounded-xl border border-[#E5DEC9] bg-[#FFFFFF] px-3.5 text-sm font-medium text-[#13382C]"
-                />
-              </div>
-
-              <div className="flex flex-wrap gap-2 pt-1">
-                {["108", "B-42", "A-15"].map((sample) => (
-                  <button
-                    key={sample}
-                    type="button"
-                    onClick={() => setUnitInput(sample)}
-                    className="min-h-9 rounded-lg border border-[#E5DEC9] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#13382C] hover:border-[#C26D2D] cursor-pointer"
-                  >
-                    {locale === "hi" ? `उदाहरण ${sample}` : `Try ${sample}`}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Moolank & Bhagyank Cards */}
-            <div className="space-y-4">
-              <div className="rounded-2xl border border-[#E5DEC9] bg-[#FAF7F2] p-5">
-                <div className="flex items-baseline justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#56685F]">
-                    {locale === "hi" ? "मूलांक (जन्म दिवस मूल)" : "Moolank (Birth Day Root)"}
-                  </span>
-                  <span className="tabular-nums font-display text-3xl font-bold text-[#C26D2D]">
-                    {numerologyResult.moolank}
-                  </span>
-                </div>
-                <p className="mt-1 font-display text-lg font-bold text-[#13382C]">
-                  {locale === "hi"
-                    ? numerologyResult.moolankProfile.planetHi
-                    : numerologyResult.moolankProfile.planetEn}
-                </p>
-                <p className="mt-2 text-xs text-[#3D5248]">
-                  <strong>{locale === "hi" ? "वास्तु-सम्मत मुख्य द्वार:" : "Vastu-Safe Entrance:"}</strong>{" "}
-                  {numerologyResult.moolankProfile.favorableDirections.join(", ")}
-                </p>
-                <p className="mt-1 text-xs text-[#3D5248]">
-                  <strong>{locale === "hi" ? "व्यक्तिगत केबिन/ज़ोन:" : "Personal Cabin/Zone:"}</strong>{" "}
-                  {locale === "hi"
-                    ? numerologyResult.moolankProfile.personalZoneFocusHi
-                    : numerologyResult.moolankProfile.personalZoneFocusEn}
-                </p>
-                <p className="mt-1 text-xs text-[#3D5248]">
-                  <strong>{locale === "hi" ? "संतुलित रंग:" : "Supportive Colors:"}</strong>{" "}
-                  {numerologyResult.moolankProfile.luckyColors.join(", ")}
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-[#E5DEC9] bg-[#FAF7F2] p-5">
-                <div className="flex items-baseline justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#56685F]">
-                    {locale === "hi" ? "भाग्यांक (पूर्ण तिथि योग)" : "Bhagyank (Full DOB Destiny)"}
-                  </span>
-                  <span className="tabular-nums font-display text-3xl font-bold text-[#13382C]">
-                    {numerologyResult.bhagyank}
-                  </span>
-                </div>
-                <p className="mt-1 font-display text-lg font-bold text-[#13382C]">
-                  {locale === "hi"
-                    ? numerologyResult.bhagyankProfile.planetHi
-                    : numerologyResult.bhagyankProfile.planetEn}
-                </p>
-                <p className="mt-2 text-xs text-[#3D5248]">
-                  <strong>{locale === "hi" ? "अनुकूल दिशा:" : "Favorable Facing:"}</strong>{" "}
-                  {numerologyResult.bhagyankProfile.favorableDirections.join(", ")}
-                </p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {numerologyResult.bhagyankProfile.recommendedProductIds.map((pid) => {
-                    const prod = productById(pid);
-                    if (!prod) return null;
-                    return (
-                      <button
-                        key={pid}
-                        type="button"
-                        onClick={() => addToCart(pid, true)}
-                        className="inline-flex min-h-9 items-center gap-1 rounded-lg bg-[#13382C] px-3 text-xs font-semibold text-[#FAF7F2] hover:bg-[#1E4D3E] cursor-pointer"
-                      >
-                        <Plus className="h-3 w-3 text-[#D4A84B]" aria-hidden="true" />
-                        <span>{locale === "hi" ? prod.nameHi : prod.nameEn}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-
-            {/* Property / House Number Harmony Readout */}
-            <div
-              aria-live="polite"
-              data-testid="property-harmony-card"
-              className="flex flex-col justify-between rounded-2xl border border-[#D4A84B] bg-[#FAF7F2] p-5"
-            >
-              {propertyHarmony ? (
+          <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)]">
+            {/* Left Column: Inputs + Maroon Show Result Button */}
+            <div className="flex flex-col justify-between space-y-5 rounded-2xl border border-[#E6DFD3] bg-[#FAF8F5] p-5 sm:p-6">
+              <div className="space-y-5">
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#56685F]">
-                      {locale === "hi" ? "मकान / इकाई सामंजस्य" : "Unit Number Sync"}
+                  <label htmlFor="num-route-dob" className="block text-sm font-bold text-[#23150F]">
+                    {isHindi ? "जन्मतिथि (DD / MM / YYYY)" : "Date of Birth (DD / MM / YYYY)"}
+                  </label>
+                  <input
+                    id="num-route-dob"
+                    data-testid="num-route-dob"
+                    type="date"
+                    value={dob}
+                    onChange={(e) => setDob(e.target.value)}
+                    className="tabular-nums mt-1.5 min-h-11 w-full rounded-xl border border-[#E6DFD3] bg-[#FFFFFF] px-3.5 text-sm font-medium text-[#23150F]"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="num-route-unit" className="block text-sm font-bold text-[#23150F]">
+                    {isHindi
+                      ? "मकान / फ्लैट / ऑफिस नंबर (वैकल्पिक)"
+                      : "House / Flat / Office Number (Optional)"}
+                  </label>
+                  <input
+                    id="num-route-unit"
+                    data-testid="num-route-unit"
+                    type="text"
+                    value={unitInput}
+                    onChange={(e) => setUnitInput(e.target.value)}
+                    placeholder="e.g., B-42, 108, A-14"
+                    className="mt-1.5 min-h-11 w-full rounded-xl border border-[#E6DFD3] bg-[#FFFFFF] px-3.5 text-sm font-medium text-[#23150F]"
+                  />
+
+                  <div className="mt-2.5 flex flex-wrap gap-2">
+                    {["108", "B-42", "A-15"].map((sample) => (
+                      <button
+                        key={sample}
+                        type="button"
+                        onClick={() => setUnitInput(sample)}
+                        className="min-h-11 rounded-xl border border-[#E6DFD3] bg-[#FFFFFF] px-3.5 text-xs font-semibold text-[#23150F] transition-colors hover:border-[#6E1D1B] cursor-pointer"
+                      >
+                        {isHindi ? `उदाहरण ${sample}` : `Try ${sample}`}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Main Entrance Facing Selector ([P1-03] >= 44x44px min-h-11 min-w-11 preserved) */}
+                <div>
+                  <span className="block text-sm font-bold text-[#23150F]">
+                    {isHindi
+                      ? "मुख्य द्वार की मुखी दिशा (32-पद जांच)"
+                      : "Main Entrance Facing (32-Pada Check)"}
+                  </span>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {VASTU_8_DIRECTIONS.map((dir) => (
+                      <button
+                        key={`num-face-${dir}`}
+                        type="button"
+                        onClick={() => setSelectedFacing(dir)}
+                        aria-pressed={selectedFacing === dir}
+                        className={`min-h-11 min-w-11 rounded-xl border px-2.5 text-xs font-bold transition-colors cursor-pointer ${
+                          selectedFacing === dir
+                            ? "border-[#6E1D1B] bg-[#6E1D1B] text-[#FAF8F5]"
+                            : "border-[#E6DFD3] bg-[#FFFFFF] text-[#23150F] hover:border-[#6E1D1B]"
+                        }`}
+                      >
+                        {dir}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E6DFD3] pt-4">
+                <button
+                  type="button"
+                  onClick={handleShowResult}
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#6E1D1B] px-5 text-sm font-bold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D] cursor-pointer"
+                >
+                  <span>{isHindi ? "परिणाम देखें" : "Show result"}</span>
+                  <ArrowRight className="h-4 w-4 text-[#C8A25A]" aria-hidden="true" />
+                </button>
+                {resultConfirmed && (
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#6E1D1B]">
+                    <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{isHindi ? "परिणाम अद्यतन" : "Result updated"}</span>
+                  </span>
+                )}
+              </div>
+            </div>
+
+            {/* Right Column: Live Computed Result Panel */}
+            <div
+              ref={resultPanelRef}
+              className="space-y-4 rounded-2xl border border-[#C8A25A]/55 bg-[#FFFFFF] p-5 sm:p-6"
+            >
+              {/* Moolank & Bhagyank 2-Up */}
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-4">
+                  <div className="flex items-baseline justify-between">
+                    <span className="text-xs font-bold text-[#6E5B50]">
+                      {isHindi ? "मूलांक (जन्म दिवस मूल)" : "Moolank (Birth Day Root)"}
                     </span>
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
-                        propertyHarmony.compatibility === "harmonious"
-                          ? "bg-[#13382C] text-[#FAF7F2]"
-                          : propertyHarmony.compatibility === "needs_tuning"
-                            ? "bg-[#C26D2D] text-[#FFFFFF]"
-                            : "bg-[#D4A84B] text-[#13382C]"
-                      }`}
-                    >
-                      {propertyHarmony.compatibility === "harmonious"
-                        ? locale === "hi"
-                          ? "शुभ सामंजस्य"
-                          : "Harmonious"
-                        : propertyHarmony.compatibility === "needs_tuning"
-                          ? locale === "hi"
-                            ? "द्वार संतुलन सुझाया गया"
-                            : "Entrance Tuning Advised"
-                          : locale === "hi"
-                            ? "संतुलित / तटस्थ"
-                            : "Balanced Neutral"}
+                    <span className="tabular-nums font-display text-3xl font-bold text-[#6E1D1B]">
+                      {numerologyResult.moolank}
                     </span>
                   </div>
-
-                  <div className="mt-3 flex items-baseline gap-3">
-                    <span className="tabular-nums font-display text-4xl font-bold text-[#13382C]">
-                      {propertyHarmony.rootNumber}
-                    </span>
-                    <span className="text-sm font-bold text-[#9A4D16]">
-                      {locale === "hi"
-                        ? propertyHarmony.profile.planetHi
-                        : propertyHarmony.profile.planetEn}{" "}
-                      (Sum {propertyHarmony.compoundTotal})
-                    </span>
-                  </div>
-
-                  <p className="mt-3 text-sm leading-relaxed text-[#13382C]">
-                    {locale === "hi" ? propertyHarmony.summaryHi : propertyHarmony.summaryEn}
+                  <p className="mt-1 font-display text-lg font-bold text-[#23150F]">
+                    {isHindi
+                      ? numerologyResult.moolankProfile.planetHi
+                      : numerologyResult.moolankProfile.planetEn}
                   </p>
-                  <p className="mt-2.5 rounded-xl border border-[#E5DEC9] bg-[#FFFFFF] p-3 text-xs leading-relaxed text-[#3D5248]">
-                    {locale === "hi" ? propertyHarmony.tuningTipHi : propertyHarmony.tuningTipEn}
+                  <p className="mt-2 text-xs text-[#55443B]">
+                    <strong>{isHindi ? "वास्तु-सम्मत द्वार:" : "Vastu-Safe Entrance:"}</strong>{" "}
+                    {numerologyResult.moolankProfile.favorableDirections.join(", ")}
+                  </p>
+                  <p className="mt-1 text-xs text-[#55443B]">
+                    <strong>{isHindi ? "संतुलित रंग:" : "Supportive Colors:"}</strong>{" "}
+                    {numerologyResult.moolankProfile.luckyColors.join(", ")}
                   </p>
                 </div>
-              ) : (
-                <p className="text-sm text-[#3D5248]">
-                  {locale === "hi"
-                    ? "सामंजस्य जांचने के लिए ऊपर मकान या फ्लैट नंबर दर्ज करें।"
-                    : "Enter a house, flat, or office unit number above to inspect compatibility."}
-                </p>
-              )}
 
-              <div className="mt-5 border-t border-[#E5DEC9] pt-4">
+                <div className="flex flex-col justify-between rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-4">
+                  <div>
+                    <div className="flex items-baseline justify-between">
+                      <span className="text-xs font-bold text-[#6E5B50]">
+                        {isHindi ? "भाग्यांक (पूर्ण तिथि योग)" : "Bhagyank (Destiny Sum)"}
+                      </span>
+                      <span className="tabular-nums font-display text-3xl font-bold text-[#23150F]">
+                        {numerologyResult.bhagyank}
+                      </span>
+                    </div>
+                    <p className="mt-1 font-display text-lg font-bold text-[#23150F]">
+                      {isHindi
+                        ? numerologyResult.bhagyankProfile.planetHi
+                        : numerologyResult.bhagyankProfile.planetEn}
+                    </p>
+                    <p className="mt-2 text-xs text-[#55443B]">
+                      <strong>{isHindi ? "अनुकूल दिशा:" : "Favorable Facing:"}</strong>{" "}
+                      {numerologyResult.bhagyankProfile.favorableDirections.join(", ")}
+                    </p>
+                  </div>
+
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {numerologyResult.bhagyankProfile.recommendedProductIds.map((pid) => {
+                      const prod = productById(pid);
+                      if (!prod) return null;
+                      return (
+                        <button
+                          key={pid}
+                          type="button"
+                          onClick={() => addToCart(pid, true)}
+                          className="inline-flex min-h-11 items-center gap-1 rounded-lg bg-[#23150F] px-3 text-xs font-semibold text-[#FAF8F5] transition-colors hover:bg-[#311E16] cursor-pointer"
+                        >
+                          <Plus className="h-3 w-3 text-[#C8A25A]" aria-hidden="true" />
+                          <span>{isHindi ? prod.nameHi : prod.nameEn}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              {/* Property / House Number Harmony Readout */}
+              <div
+                aria-live="polite"
+                data-testid="property-harmony-card"
+                className="rounded-xl border border-[#C8A25A]/55 bg-[#FAF8F5] p-4 sm:p-5"
+              >
+                {propertyHarmony ? (
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-xs font-bold text-[#6E5B50]">
+                        {isHindi ? "मकान / इकाई सामंजस्य" : "Unit Number Sync"}
+                      </span>
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                          propertyHarmony.compatibility === "harmonious"
+                            ? "bg-[#23150F] text-[#C8A25A]"
+                            : propertyHarmony.compatibility === "needs_tuning"
+                              ? "bg-[#6E1D1B] text-[#FAF8F5]"
+                              : "bg-[#C8A25A] text-[#23150F]"
+                        }`}
+                      >
+                        {propertyHarmony.compatibility === "harmonious"
+                          ? isHindi
+                            ? "शुभ सामंजस्य"
+                            : "Harmonious"
+                          : propertyHarmony.compatibility === "needs_tuning"
+                            ? isHindi
+                              ? "द्वार संतुलन सुझाया गया"
+                              : "Entrance Tuning Advised"
+                            : isHindi
+                              ? "संतुलित / तटस्थ"
+                              : "Balanced Neutral"}
+                      </span>
+                    </div>
+
+                    <div className="mt-2.5 flex items-baseline gap-3">
+                      <span className="tabular-nums font-display text-3xl font-bold text-[#23150F]">
+                        {propertyHarmony.rootNumber}
+                      </span>
+                      <span className="text-sm font-bold text-[#6E1D1B]">
+                        {isHindi
+                          ? propertyHarmony.profile.planetHi
+                          : propertyHarmony.profile.planetEn}{" "}
+                        (Sum {propertyHarmony.compoundTotal})
+                      </span>
+                    </div>
+
+                    <p className="mt-2 text-sm leading-relaxed text-[#23150F]">
+                      {isHindi ? propertyHarmony.summaryHi : propertyHarmony.summaryEn}
+                    </p>
+                    <p className="mt-2 rounded-lg border border-[#E6DFD3] bg-[#FFFFFF] p-3 text-xs leading-relaxed text-[#55443B]">
+                      {isHindi ? propertyHarmony.tuningTipHi : propertyHarmony.tuningTipEn}
+                    </p>
+                  </div>
+                ) : (
+                  <p className="text-sm text-[#55443B]">
+                    {isHindi
+                      ? "सामंजस्य जांचने के लिए बाईं ओर मकान या ऑफिस नंबर दर्ज करें।"
+                      : "Enter a house, flat, or office unit number on the left to inspect compatibility."}
+                  </p>
+                )}
+              </div>
+
+              {/* Universal Year + Main Entrance 32-Pada Facing Readout */}
+              <div
+                data-testid="numerology-universal-facing-panel"
+                className="grid gap-4 sm:grid-cols-2"
+              >
+                <div className="rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-4">
+                  <span className="text-xs font-bold text-[#6E1D1B]">
+                    {isHindi
+                      ? "सार्वभौमिक एवं व्यक्तिगत वर्ष चक्र"
+                      : "Universal & Personal Year Cycle"}
+                  </span>
+                  <div className="mt-2 space-y-1.5">
+                    <p className="tabular-nums font-display text-lg font-bold text-[#23150F]">
+                      {isHindi
+                        ? `सार्वभौमिक ${universalCycle.referenceYear}: ${universalCycle.universalYear}`
+                        : `Universal ${universalCycle.referenceYear}: ${universalCycle.universalYear}`}{" "}
+                      (
+                      {isHindi
+                        ? universalCycle.universalYearProfile.planetHi
+                        : universalCycle.universalYearProfile.planetEn}
+                      )
+                    </p>
+                    {universalCycle.personalYear !== null && universalCycle.personalYearProfile && (
+                      <p className="tabular-nums font-display text-base font-bold text-[#6E1D1B]">
+                        {isHindi
+                          ? `व्यक्तिगत वर्ष: ${universalCycle.personalYear}`
+                          : `Personal Year: ${universalCycle.personalYear}`}{" "}
+                        (
+                        {isHindi
+                          ? universalCycle.personalYearProfile.planetHi
+                          : universalCycle.personalYearProfile.planetEn}
+                        )
+                      </p>
+                    )}
+                  </div>
+                  <p className="mt-2 text-xs leading-relaxed text-[#55443B]">
+                    {isHindi
+                      ? universalCycle.alignmentNoteHi
+                      : universalCycle.alignmentNoteEn}
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-4">
+                  <span className="text-xs font-bold text-[#23150F]">
+                    {isHindi
+                      ? `मुख्य द्वार (${selectedFacing}) — 32-पद व मूलांक जांच`
+                      : `Main Entrance (${selectedFacing}) — 32-Pada + DOB`}
+                  </span>
+                  <p className="mt-2 font-display text-sm font-bold text-[#23150F] sm:text-base">
+                    {isHindi ? facingAlignment.headlineHi : facingAlignment.headlineEn}
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-[#55443B]">
+                    {isHindi ? facingAlignment.guidanceHi : facingAlignment.guidanceEn}
+                  </p>
+                  <p className="mt-2 text-xs font-medium text-[#6E1D1B]">
+                    {isHindi ? facingAlignment.remedyHi : facingAlignment.remedyEn}
+                  </p>
+                </div>
+              </div>
+
+              {/* Direct Consultation / WhatsApp Share Action */}
+              <div className="pt-1">
                 {waUrl ? (
                   <a
                     href={waUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#C26D2D] px-4 text-xs font-bold text-[#FFFFFF] hover:bg-[#A6551B]"
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#6E1D1B] px-4 text-xs font-bold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D] sm:text-sm"
                   >
-                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    <MessageCircle className="h-4 w-4 text-[#C8A25A]" aria-hidden="true" />
                     <span>
-                      {locale === "hi"
+                      {isHindi
                         ? "WhatsApp पर अंक समीक्षा पूछें"
                         : "Share Numerology Summary on WhatsApp"}
                     </span>
@@ -426,15 +583,15 @@ export function NumerologyClient() {
                     type="button"
                     onClick={() =>
                       openInquiry(
-                        locale === "hi" ? "अंक ज्योतिष परामर्श सारांश" : "Vedic Numerology Review Brief",
+                        isHindi ? "अंक ज्योतिष परामर्श सारांश" : "Vedic Numerology Review Brief",
                         inquiryBrief,
                       )
                     }
-                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#C26D2D] px-4 text-xs font-bold text-[#FFFFFF] hover:bg-[#A6551B] cursor-pointer"
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#6E1D1B] px-4 text-xs font-bold text-[#FAF8F5] cursor-pointer sm:text-sm"
                   >
-                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    <MessageCircle className="h-4 w-4 text-[#C8A25A]" aria-hidden="true" />
                     <span>
-                      {locale === "hi"
+                      {isHindi
                         ? "परामर्श सारांश तैयार करें"
                         : "Prepare Personal Numerology Brief"}
                     </span>
@@ -444,106 +601,22 @@ export function NumerologyClient() {
             </div>
           </div>
 
-          {/* Universal Year Cycle + Universal 32-Pada Entrance vs Personal Facing Check */}
-          <div
-            data-testid="numerology-universal-facing-panel"
-            className="mt-6 grid gap-5 rounded-2xl border border-[#E5DEC9] bg-[#FAF7F2] p-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]"
-          >
-            <div className="rounded-xl border border-[#E5DEC9] bg-[#FFFFFF] p-4">
-              <span className="text-xs font-bold text-[#9A4D16]">
-                {locale === "hi"
-                  ? "सार्वभौमिक एवं व्यक्तिगत वर्ष चक्र"
-                  : "Universal & Personal Year Cycle"}
-              </span>
-              <div className="mt-2 flex flex-wrap items-baseline gap-4">
-                <div>
-                  <span className="block text-[11px] font-semibold text-[#56685F]">
-                    {locale === "hi"
-                      ? `सार्वभौमिक वर्ष (${universalCycle.referenceYear})`
-                      : `Universal Year (${universalCycle.referenceYear})`}
-                  </span>
-                  <span className="tabular-nums font-display text-2xl font-bold text-[#13382C]">
-                    {universalCycle.universalYear} ·{" "}
-                    {locale === "hi"
-                      ? universalCycle.universalYearProfile.planetHi
-                      : universalCycle.universalYearProfile.planetEn}
-                  </span>
-                </div>
-                {universalCycle.personalYear !== null && universalCycle.personalYearProfile && (
-                  <div>
-                    <span className="block text-[11px] font-semibold text-[#56685F]">
-                      {locale === "hi" ? "आपका व्यक्तिगत वर्ष" : "Your Personal Year"}
-                    </span>
-                    <span className="tabular-nums font-display text-2xl font-bold text-[#C26D2D]">
-                      {universalCycle.personalYear} ·{" "}
-                      {locale === "hi"
-                        ? universalCycle.personalYearProfile.planetHi
-                        : universalCycle.personalYearProfile.planetEn}
-                    </span>
-                  </div>
-                )}
-              </div>
-              <p className="mt-2.5 text-xs leading-relaxed text-[#3D5248]">
-                {locale === "hi"
-                  ? universalCycle.alignmentNoteHi
-                  : universalCycle.alignmentNoteEn}
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-[#E5DEC9] bg-[#FFFFFF] p-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-bold text-[#13382C]">
-                  {locale === "hi"
-                    ? "मुख्य द्वार मुखी जांच (32-पद सार्वभौमिक नियम + मूलांक)"
-                    : "Main Entrance Facing Check (Universal 32-Pada + DOB)"}
-                </span>
-                <div className="flex flex-wrap gap-1">
-                  {VASTU_8_DIRECTIONS.map((dir) => (
-                    <button
-                      key={`num-face-${dir}`}
-                      type="button"
-                      onClick={() => setSelectedFacing(dir)}
-                      aria-pressed={selectedFacing === dir}
-                      className={`min-h-11 min-w-11 rounded-lg border px-2.5 text-xs font-bold cursor-pointer ${
-                        selectedFacing === dir
-                          ? "border-[#13382C] bg-[#13382C] text-[#FAF7F2]"
-                          : "border-[#E5DEC9] bg-[#FAF7F2] text-[#13382C] hover:border-[#C26D2D]"
-                      }`}
-                    >
-                      {dir}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <p className="mt-2.5 font-display text-sm font-bold text-[#13382C] sm:text-base">
-                {locale === "hi" ? facingAlignment.headlineHi : facingAlignment.headlineEn}
-              </p>
-              <p className="mt-1 text-xs leading-relaxed text-[#3D5248]">
-                {locale === "hi" ? facingAlignment.guidanceHi : facingAlignment.guidanceEn}
-              </p>
-              <p className="mt-2 text-xs font-medium text-[#9A4D16]">
-                {locale === "hi" ? facingAlignment.remedyHi : facingAlignment.remedyEn}
-              </p>
-            </div>
-          </div>
-
           {/* Methodology & Limitations Disclaimer */}
-          <div
-            data-testid="numerology-methodology-disclaimer"
-            className="mt-6 rounded-2xl border border-[#E5DEC9] bg-[#FAF7F2] p-5"
-          >
-            <div className="flex items-start gap-3">
-              <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#9A4D16]" aria-hidden="true" />
-              <div className="text-xs leading-relaxed text-[#3D5248]">
-                <p className="font-bold text-[#13382C]">
-                  {locale === "hi"
-                    ? "पद्धति एवं सीमाएं (Methodology & Scope Disclaimer)"
-                    : "Methodology & Practical Limitations"}
+          <div className="mt-6 rounded-2xl border border-[#E6DFD3] bg-[#FAF8F5] p-4 text-xs leading-relaxed text-[#55443B]">
+            <div className="flex items-start gap-2.5">
+              <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#6E1D1B]" aria-hidden="true" />
+              <div className="space-y-1">
+                <p>
+                  <strong className="text-[#23150F]">
+                    {isHindi ? "पद्धति:" : "Methodology:"}
+                  </strong>{" "}
+                  {isHindi ? disclaimer.methodologyHi : disclaimer.methodologyEn}
                 </p>
-                <p className="mt-1">
-                  {locale === "hi"
-                    ? "यह टूल शास्त्रीय वैदिक अंक ज्योतिष (1–9 नवग्रह मूल) और चाल्डियन अक्षर-अंक योग पर आधारित प्रारंभिक मार्गदर्शन देता है। एकल-अंक गणना में पूर्ण जन्म-कुंडली (लग्न, नक्षत्र चरण, महादशा), परिवार के अन्य सदस्यों के संयुक्त प्रभाव या भवन के वास्तविक कम्पास डिग्री शामिल नहीं होते। यह शैक्षिक एवं सांस्कृतिक मार्गदर्शन है — कानूनी, वित्तीय या चिकित्सकीय निर्णय का विकल्प नहीं।"
-                    : "This utility applies classical Vedic base-9 digital root reduction (Moolank & Bhagyank) and Chaldean alphanumeric unit reduction for preliminary orientation. Single-digit roots do not capture full Vedic birth-chart planetary periods (Lagna, Nakshatra Pada, Mahadasha), multi-member family occupancy, or true-North floor-plan geometry. Provided as advisory cultural guidance, never as fear-based prediction or legal, financial, or medical advice."}
+                <p>
+                  <strong className="text-[#6E1D1B]">
+                    {isHindi ? "सीमा:" : "Limitation:"}
+                  </strong>{" "}
+                  {isHindi ? disclaimer.limitationHi : disclaimer.limitationEn}
                 </p>
               </div>
             </div>
@@ -551,107 +624,69 @@ export function NumerologyClient() {
         </div>
       </section>
 
-      {/* 1-9 Navagraha Planetary Matrix */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <h2 className="font-display text-3xl font-bold text-[#13382C]">
-              {locale === "hi"
-                ? "1 से 9 नवग्रह अंक एवं वास्तु दिशा संदर्भ"
-                : "1–9 Navagraha Rulers & Directional Reference"}
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm text-[#3D5248]">
-              {locale === "hi"
-                ? "प्रत्येक मूलांक का स्वामी ग्रह, अनुकूल प्रवेश दिशा, संतुलित रंग और पारंपरिक वास्तु आधार।"
-                : "Classical mapping between root numbers 1–9, governing planets, favorable house facing directions, and supportive spatial anchors."}
-            </p>
-          </div>
-          <Link
-            href="/guides/vedic-numerology-moolank-house-harmony"
-            className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-[#C26D2D] hover:underline"
-          >
-            <BookOpen className="h-4 w-4" aria-hidden="true" />
-            <span>
-              {locale === "hi" ? "अंक ज्योतिष गाइड व क्विज़ पढ़ें" : "Read Numerology Guide & Quiz"}
-            </span>
-          </Link>
-        </div>
-
-        <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {allProfiles.map((prof) => (
-            <article
-              key={prof.number}
-              className="rounded-2xl border border-[#E5DEC9] bg-[#FFFFFF] p-5"
+      {/* Complete 1–9 Navagraha Reference Grid */}
+      <section className="bg-[#FAF8F5]">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <h2 className="font-display text-2xl font-bold text-[#23150F] sm:text-3xl">
+                {isHindi
+                  ? "1 से 9 वैदिक नवग्रह एवं वास्तु दिशा संदर्भ"
+                  : "1–9 Navagraha Ruling Planets & Vastu-Safe Directions"}
+              </h2>
+              <p className="mt-1.5 text-sm text-[#55443B]">
+                {isHindi
+                  ? "प्रत्येक मूल अंक का स्वामी ग्रह, वास्तु-सम्मत प्रवेश दिशा और सहायक रंग।"
+                  : "Reference matrix linking each root number (1–9) to its planetary ruler, safe main entrance sectors, and supportive tones."}
+              </p>
+            </div>
+            <Link
+              href="/guides/vedic-numerology-moolank-house-harmony"
+              className="inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-bold text-[#6E1D1B] hover:underline"
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#13382C] font-display text-lg font-bold text-[#D4A84B]">
-                  {prof.number}
-                </span>
-                <span className="text-xs font-bold text-[#9A4D16]">
-                  {prof.favorableDirections.join(" · ")}
-                </span>
-              </div>
-              <h3 className="mt-3 font-display text-lg font-bold text-[#13382C]">
-                {locale === "hi" ? prof.planetHi : prof.planetEn}
-              </h3>
-              <p className="mt-1.5 text-xs text-[#3D5248]">
-                <strong>{locale === "hi" ? "रंग:" : "Palette:"}</strong>{" "}
-                {prof.luckyColors.join(", ")}
-              </p>
-              <p className="mt-1 text-xs text-[#56685F]">
-                <strong>{locale === "hi" ? "आधार उपाय:" : "Anchor:"}</strong> {prof.remedyItem}
-              </p>
-            </article>
-          ))}
-        </div>
-      </section>
+              <BookOpen className="h-4 w-4 text-[#C8A25A]" aria-hidden="true" />
+              <span>{isHindi ? "अंक ज्योतिष अध्ययन लेख पढ़ें" : "Read Numerology Study Monograph"}</span>
+            </Link>
+          </div>
 
-      {/* Dedicated Numerology Consultation CTA */}
-      <section className="bg-[#FFFFFF]">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-          <div className="rounded-2xl border border-[#D4A84B] bg-[#13382C] p-6 text-[#FAF7F2] sm:p-8">
-            <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-center">
-              <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4A84B] px-3 py-1 text-xs font-bold text-[#D4A84B]">
-                  <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                  {numerologyService.durationEn} · {numerologyService.turnaroundEn}
-                </span>
-                <h2 className="mt-3 font-display text-2xl font-bold sm:text-3xl">
-                  {locale === "hi" ? numerologyService.titleHi : numerologyService.titleEn}
-                </h2>
-                <ul className="mt-4 space-y-2 text-sm text-[#FAF7F2]/90">
-                  {(locale === "hi"
-                    ? numerologyService.deliverablesHi
-                    : numerologyService.deliverablesEn
-                  ).map((item) => (
-                    <li key={item} className="flex items-start gap-2">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#D4A84B]" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="flex flex-col items-start justify-between gap-4 rounded-xl border border-[#FAF7F2]/15 bg-[#1E4D3E] p-5 sm:flex-row sm:items-center lg:flex-col lg:items-stretch">
-                <div>
-                  <span className="block text-xs font-semibold text-[#D4A84B]">
-                    {locale === "hi" ? "परामर्श शुल्क" : "1-on-1 Consultation Fee"}
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {allProfiles.map((prof) => (
+              <article
+                key={prof.number}
+                className="editorial-surface rounded-2xl p-5"
+              >
+                <div className="flex items-baseline justify-between border-b border-[#E6DFD3] pb-2.5">
+                  <span className="font-display text-lg font-bold text-[#23150F]">
+                    {isHindi ? prof.planetHi : prof.planetEn}
                   </span>
-                  <span className="tabular-nums font-display text-3xl font-bold text-[#FAF7F2]">
-                    ₹{numerologyService.priceInr.toLocaleString("en-IN")}
+                  <span className="tabular-nums font-display text-2xl font-bold text-[#6E1D1B]">
+                    {prof.number}
                   </span>
                 </div>
-                <Link
-                  href="/consultation?package=numerology-alignment"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#C26D2D] px-5 text-sm font-bold text-[#FFFFFF] hover:bg-[#A6551B]"
-                >
-                  <span>
-                    {locale === "hi" ? "अंक ज्योतिष सत्र बुक करें" : "Book Personal Session"}
-                  </span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
+                <dl className="mt-3 space-y-1.5 text-xs text-[#55443B]">
+                  <div>
+                    <dt className="inline font-semibold text-[#23150F]">
+                      {isHindi ? "वास्तु-सम्मत प्रवेश: " : "Safe Entrance: "}
+                    </dt>
+                    <dd className="inline">{prof.favorableDirections.join(", ")}</dd>
+                  </div>
+                  <div>
+                    <dt className="inline font-semibold text-[#23150F]">
+                      {isHindi ? "व्यक्तिगत कार्य-ज़ोन: " : "Personal Zone: "}
+                    </dt>
+                    <dd className="inline">
+                      {isHindi ? prof.personalZoneFocusHi : prof.personalZoneFocusEn}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="inline font-semibold text-[#23150F]">
+                      {isHindi ? "सहायक रंग: " : "Colors: "}
+                    </dt>
+                    <dd className="inline">{prof.luckyColors.join(", ")}</dd>
+                  </div>
+                </dl>
+              </article>
+            ))}
           </div>
         </div>
       </section>

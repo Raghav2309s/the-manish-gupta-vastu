@@ -11,6 +11,8 @@ export interface SiteConfig {
   phoneNumber: string;
   contactEmail: string;
   studioStreet: string;
+  studioHoursEn: string;
+  studioHoursHi: string;
   freeShippingThresholdInr: number;
 }
 
@@ -23,16 +25,23 @@ export const siteConfig: SiteConfig = {
   region: "Rajasthan",
   country: "IN",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000",
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() ?? "",
-  phoneNumber: process.env.NEXT_PUBLIC_PHONE_NUMBER?.trim() ?? "",
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() ?? "",
-  studioStreet: process.env.NEXT_PUBLIC_STUDIO_STREET?.trim() ?? "",
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() || "+91 96101 43666",
+  phoneNumber: process.env.NEXT_PUBLIC_PHONE_NUMBER?.trim() || "+91 96101 43666",
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "contact@themanishgupta.in",
+  studioStreet:
+    process.env.NEXT_PUBLIC_STUDIO_STREET?.trim() ||
+    "201, Mudit Mansion, Pal Road, Jodhpur",
+  studioHoursEn: process.env.NEXT_PUBLIC_STUDIO_HOURS?.trim() || "Mon–Sat, 10am–6pm",
+  studioHoursHi: "सोम–शनि, सुबह 10 – शाम 6",
   freeShippingThresholdInr: 4000,
 };
 
 /** Returns a valid wa.me URL only when a real WhatsApp number is configured. */
-export function buildWhatsAppUrl(message: string): string | null {
-  const digits = siteConfig.whatsappNumber.replace(/\D/g, "");
+export function buildWhatsAppUrl(
+  message: string,
+  rawWhatsapp = siteConfig.whatsappNumber,
+): string | null {
+  const digits = rawWhatsapp.replace(/\D/g, "");
   if (digits.length < 8) return null;
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
@@ -67,7 +76,7 @@ export interface PublicContactFallbacks {
 }
 
 /**
- * Clean user-facing inquiry fallback copy when direct contact env vars are unset.
+ * Clean user-facing inquiry fallback copy when direct contact vars are overridden to empty.
  * Never exposes internal file paths, env var identifiers, or setup instructions.
  */
 export function getPublicContactFallbacks(locale: "en" | "hi"): PublicContactFallbacks {
@@ -100,58 +109,63 @@ export function getPublicContactFallbacks(locale: "en" | "hi"): PublicContactFal
   };
 }
 
-/** Formats verified studio location without inventing unverified street lines. */
-export function getStudioLocationLabel(): string {
-  return siteConfig.studioStreet
-    ? `${siteConfig.studioStreet}, ${siteConfig.city}, ${siteConfig.region}`
-    : `${siteConfig.city}, ${siteConfig.region}`;
+/** Formats verified studio location without duplicating city names. */
+export function getStudioLocationLabel(cfg: SiteConfig = siteConfig): string {
+  if (!cfg.studioStreet) {
+    return `${cfg.city}, ${cfg.region}`;
+  }
+  if (cfg.studioStreet.toLowerCase().includes(cfg.city.toLowerCase())) {
+    return cfg.studioStreet;
+  }
+  return `${cfg.studioStreet}, ${cfg.city}, ${cfg.region}`;
 }
 
 /**
  * Server-rendered LocalBusiness JSON-LD omitting any unconfigured contact
- * properties (telephone, email, streetAddress) per SEO/GEO honesty rules.
+ * properties (telephone, email, streetAddress) when blank.
  */
-export function buildLocalBusinessJsonLd() {
+export function buildLocalBusinessJsonLd(cfg: SiteConfig = siteConfig) {
   const address: Record<string, string> = {
     "@type": "PostalAddress",
-    addressLocality: siteConfig.city,
-    addressRegion: siteConfig.region,
-    addressCountry: siteConfig.country,
+    addressLocality: cfg.city,
+    addressRegion: cfg.region,
+    addressCountry: cfg.country,
   };
-  if (siteConfig.studioStreet) {
-    address.streetAddress = siteConfig.studioStreet;
+  if (cfg.studioStreet) {
+    address.streetAddress = cfg.studioStreet;
   }
 
   const schema: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    name: `${siteConfig.brandName} (${siteConfig.taglineEn})`,
-    url: siteConfig.siteUrl,
+    name: `${cfg.brandName} (${cfg.taglineEn})`,
+    url: cfg.siteUrl,
     founder: {
       "@type": "Person",
-      name: siteConfig.practitionerName,
+      name: cfg.practitionerName,
       jobTitle: "Vastu Shastra & Numerology Consultant",
     },
     address,
+    openingHours: "Mo-Sa 10:00-18:00",
     areaServed: [
-      { "@type": "City", name: siteConfig.city },
+      { "@type": "City", name: cfg.city },
       { "@type": "Country", name: "India" },
     ],
     serviceType: [
       "Residential Vastu Consultation",
       "Commercial Vastu Consultation",
       "Industrial & Factory Vastu Consultation",
-      "Numerology Consultation",
+      "Personal & Business Numerology Consultation",
       "45-Devta Vastu Remedies",
     ],
     priceRange: "₹2,100 - ₹99,000",
   };
 
-  if (siteConfig.phoneNumber) {
-    schema.telephone = siteConfig.phoneNumber;
+  if (cfg.phoneNumber) {
+    schema.telephone = cfg.phoneNumber;
   }
-  if (siteConfig.contactEmail) {
-    schema.email = siteConfig.contactEmail;
+  if (cfg.contactEmail) {
+    schema.email = cfg.contactEmail;
   }
 
   return schema;

@@ -134,8 +134,8 @@ function MandalaRadialSvg({
           cx={SVG_CENTER}
           cy={SVG_CENTER}
           r={276}
-          fill="#FAF7F2"
-          stroke="#E5DEC9"
+          fill="#FAF8F5"
+          stroke="#E6DFD3"
           strokeWidth="1"
         />
         <circle
@@ -143,7 +143,7 @@ function MandalaRadialSvg({
           cy={SVG_CENTER}
           r={248}
           fill="none"
-          stroke="#D4A84B"
+          stroke="#C8A25A"
           strokeWidth="1.2"
         />
 
@@ -172,7 +172,7 @@ function MandalaRadialSvg({
                 y1={innerPt.y}
                 x2={outerPt.x}
                 y2={outerPt.y}
-                stroke="#D4A84B"
+                stroke="#C8A25A"
                 strokeOpacity="0.35"
                 strokeWidth="1"
               />
@@ -184,7 +184,7 @@ function MandalaRadialSvg({
                 fontSize="11"
                 fontWeight="800"
                 letterSpacing="0.04em"
-                fill={isHighlightedDir ? "#9A4D16" : "#13382C"}
+                fill={isHighlightedDir ? "#6E1D1B" : "#23150F"}
               >
                 {marker.label}
               </text>
@@ -219,8 +219,8 @@ function MandalaRadialSvg({
                   cell.arcDeg.startDeg,
                   cell.arcDeg.endDeg,
                 )}
-                fill={isSelected ? "#13382C" : style.svgFill}
-                stroke={isSelected ? "#D4A84B" : style.svgStroke}
+                fill={isSelected ? "#23150F" : style.svgFill}
+                stroke={isSelected ? "#C8A25A" : style.svgStroke}
                 strokeWidth={isSelected ? "2.2" : "0.9"}
                 {...buildSvgCellProps(
                   cell,
@@ -241,7 +241,7 @@ function MandalaRadialSvg({
                 transform={`rotate(${labelRot.toFixed(2)} ${labelPt.x.toFixed(2)} ${labelPt.y.toFixed(2)})`}
                 fontSize="10"
                 fontWeight="700"
-                fill={isSelected ? "#FAF7F2" : style.svgText}
+                fill={isSelected ? "#FAF8F5" : style.svgText}
                 className="pointer-events-none select-none"
               >
                 {cell.code}
@@ -278,8 +278,8 @@ function MandalaRadialSvg({
                   cell.arcDeg.startDeg,
                   cell.arcDeg.endDeg,
                 )}
-                fill={isSelected ? "#13382C" : style.svgFill}
-                stroke={isSelected ? "#D4A84B" : style.svgStroke}
+                fill={isSelected ? "#23150F" : style.svgFill}
+                stroke={isSelected ? "#C8A25A" : style.svgStroke}
                 strokeWidth={isSelected ? "2.2" : "1"}
                 {...buildSvgCellProps(
                   cell,
@@ -302,7 +302,7 @@ function MandalaRadialSvg({
                     dominantBaseline="central"
                     fontSize="10.5"
                     fontWeight="700"
-                    fill={isSelected ? "#FAF7F2" : style.svgText}
+                    fill={isSelected ? "#FAF8F5" : style.svgText}
                   >
                     {cellName}
                   </text>
@@ -313,7 +313,7 @@ function MandalaRadialSvg({
                     dominantBaseline="central"
                     fontSize="8.5"
                     fontWeight="700"
-                    fill={isSelected ? "#D4A84B" : "#56685F"}
+                    fill={isSelected ? "#C8A25A" : "#6E5B50"}
                   >
                     {cell.code}
                   </text>
@@ -327,7 +327,7 @@ function MandalaRadialSvg({
                   transform={`rotate(${radialRot.toFixed(2)} ${labelPt.x.toFixed(2)} ${labelPt.y.toFixed(2)})`}
                   fontSize="9.2"
                   fontWeight="700"
-                  fill={isSelected ? "#FAF7F2" : style.svgText}
+                  fill={isSelected ? "#FAF8F5" : style.svgText}
                   className="pointer-events-none select-none"
                 >
                   {cellName}
@@ -346,8 +346,8 @@ function MandalaRadialSvg({
             cx={SVG_CENTER}
             cy={SVG_CENTER}
             r={RING0_R}
-            fill={isCenterSelected ? "#13382C" : centerStyle.svgFill}
-            stroke={isCenterSelected ? "#D4A84B" : centerStyle.svgStroke}
+            fill={isCenterSelected ? "#23150F" : centerStyle.svgFill}
+            stroke={isCenterSelected ? "#C8A25A" : centerStyle.svgStroke}
             strokeWidth={isCenterSelected ? "2.6" : "1.5"}
             {...buildSvgCellProps(
               CENTER_CELL,
@@ -367,7 +367,7 @@ function MandalaRadialSvg({
             dominantBaseline="central"
             fontSize="11"
             fontWeight="800"
-            fill={isCenterSelected ? "#D4A84B" : "#9A4D16"}
+            fill={isCenterSelected ? "#C8A25A" : "#6E1D1B"}
             className="pointer-events-none select-none"
           >
             C1
@@ -380,7 +380,7 @@ function MandalaRadialSvg({
             fontSize="11"
             fontWeight="800"
             letterSpacing="0.06em"
-            fill={isCenterSelected ? "#FAF7F2" : "#13382C"}
+            fill={isCenterSelected ? "#FAF8F5" : "#23150F"}
             className="pointer-events-none select-none"
           >
             {locale === "hi" ? "ब्रह्म" : "BRAHMA"}
@@ -392,21 +392,21 @@ function MandalaRadialSvg({
             dominantBaseline="central"
             fontSize="7.5"
             fontWeight="600"
-            fill={isCenterSelected ? "#FAF7F2" : "#56685F"}
+            fill={isCenterSelected ? "#FAF8F5" : "#6E5B50"}
             className="pointer-events-none select-none"
           >
             {locale === "hi" ? "ब्रह्मस्थान" : "Center Bindu"}
           </text>
         </g>
 
-        {/* Top-layer #D4A84B selection ring so adjacent cell strokes never clip it */}
+        {/* Top-layer #C8A25A selection ring so adjacent cell strokes never clip it */}
         {activeCell.ring === "center" ? (
           <circle
             cx={SVG_CENTER}
             cy={SVG_CENTER}
             r={RING0_R}
             fill="none"
-            stroke="#D4A84B"
+            stroke="#C8A25A"
             strokeWidth="2.8"
             className="pointer-events-none"
           />
@@ -422,7 +422,7 @@ function MandalaRadialSvg({
                 activeCell.arcDeg.endDeg,
               )}
               fill="none"
-              stroke="#D4A84B"
+              stroke="#C8A25A"
               strokeWidth="2.8"
               className="pointer-events-none"
             />
@@ -451,9 +451,9 @@ function ParamasayikaGrid({
 }: ParamasayikaGridProps) {
   return (
     <div className={`mx-auto w-full ${compact ? "max-w-[380px]" : "max-w-[500px]"}`}>
-      <div className="mb-1.5 flex items-center justify-between px-1 text-[10px] font-bold uppercase tracking-wider text-[#56685F]">
+      <div className="mb-1.5 flex items-center justify-between px-1 text-[10px] font-bold uppercase tracking-wider text-[#6E5B50]">
         <span>NW (N1)</span>
-        <span className="text-[#13382C]">{locale === "hi" ? "उत्तर · NORTH" : "NORTH"}</span>
+        <span className="text-[#23150F]">{locale === "hi" ? "उत्तर · NORTH" : "NORTH"}</span>
         <span>NE (E1)</span>
       </div>
 
@@ -462,7 +462,7 @@ function ParamasayikaGrid({
         aria-label={
           locale === "hi" ? "9×9 परमशायिका वास्तु ग्रिड" : "9 by 9 Paramasayika Vastu Grid"
         }
-        className="grid aspect-square w-full grid-cols-9 grid-rows-9 gap-0.5 rounded-xl border border-[#D4A84B] bg-[#E5DEC9] p-1"
+        className="grid aspect-square w-full grid-cols-9 grid-rows-9 gap-0.5 rounded-xl border border-[#C8A25A] bg-[#E6DFD3] p-1"
       >
         {DEVTAS_45.map((cell) => {
           const isSelected = cell.code === activeCell.code;
@@ -486,7 +486,7 @@ function ParamasayikaGrid({
               }}
               className={`flex min-h-0 min-w-0 flex-col items-center justify-center overflow-hidden rounded border px-0 text-[9px] leading-tight transition-all cursor-pointer sm:px-0.5 sm:text-[10px] ${
                 isSelected
-                  ? "border-[#D4A84B] bg-[#13382C] text-[#FAF7F2] ring-1 ring-[#D4A84B]"
+                  ? "border-[#C8A25A] bg-[#23150F] text-[#FAF8F5] ring-1 ring-[#C8A25A]"
                   : style.gridIdleClass
               } ${!isMatch && !isSelected ? "opacity-25" : "opacity-100"}`}
             >
@@ -494,7 +494,7 @@ function ParamasayikaGrid({
               {showWideLabel && (
                 <span
                   className={`max-w-full truncate px-0 text-[8px] font-medium sm:px-0.5 sm:text-[9px] ${
-                    isSelected ? "text-[#D4A84B]" : "opacity-90"
+                    isSelected ? "text-[#C8A25A]" : "opacity-90"
                   }`}
                 >
                   {cellName}
@@ -505,9 +505,9 @@ function ParamasayikaGrid({
         })}
       </div>
 
-      <div className="mt-1.5 flex items-center justify-between px-1 text-[10px] font-bold uppercase tracking-wider text-[#56685F]">
+      <div className="mt-1.5 flex items-center justify-between px-1 text-[10px] font-bold uppercase tracking-wider text-[#6E5B50]">
         <span>SW (W1)</span>
-        <span className="text-[#13382C]">{locale === "hi" ? "दक्षिण · SOUTH" : "SOUTH"}</span>
+        <span className="text-[#23150F]">{locale === "hi" ? "दक्षिण · SOUTH" : "SOUTH"}</span>
         <span>SE (S1)</span>
       </div>
     </div>
@@ -561,12 +561,12 @@ function DevtaInspector({
     <aside
       aria-live="polite"
       data-testid="devta-inspector"
-      className="min-w-0 rounded-xl border border-[#E5DEC9] bg-[#FAF7F2] p-4 sm:p-5"
+      className="min-w-0 rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-4 sm:p-5"
     >
       {/* Badges Row */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="rounded-md bg-[#13382C] px-2.5 py-1 text-xs font-bold text-[#FAF7F2]">
+          <span className="rounded-md bg-[#23150F] px-2.5 py-1 text-xs font-bold text-[#FAF8F5]">
             {activeCell.code}
           </span>
           <span
@@ -577,19 +577,19 @@ function DevtaInspector({
           </span>
         </div>
 
-        <span className="inline-flex items-center gap-1 rounded-full border border-[#D4A84B] bg-[#FFFFFF] px-2.5 py-0.5 text-xs font-semibold text-[#13382C]">
+        <span className="inline-flex items-center gap-1 rounded-full border border-[#C8A25A] bg-[#FFFFFF] px-2.5 py-0.5 text-xs font-semibold text-[#23150F]">
           {activeCell.direction} · {locale === "hi" ? activeCell.elementHi : activeCell.elementEn}
         </span>
       </div>
 
       {/* Devta Title & Ring */}
       <div className="mt-3">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-[#56685F]">
+        <p className="text-[11px] font-bold uppercase tracking-wider text-[#6E5B50]">
           {ringLabel}
         </p>
-        <h3 className="mt-0.5 font-display text-2xl font-bold text-[#13382C]">
+        <h3 className="mt-0.5 font-display text-2xl font-bold text-[#23150F]">
           {activeName}{" "}
-          <span className="text-base font-medium text-[#56685F]">
+          <span className="text-base font-medium text-[#6E5B50]">
             ({locale === "hi" ? activeCell.nameEn : activeCell.nameHi})
           </span>
         </h3>
@@ -607,7 +607,7 @@ function DevtaInspector({
           return (
             <span
               key={goalId}
-              className="rounded-md border border-[#E5DEC9] bg-[#FFFFFF] px-2 py-0.5 text-[11px] font-semibold text-[#3D5248]"
+              className="rounded-md border border-[#E6DFD3] bg-[#FFFFFF] px-2 py-0.5 text-[11px] font-semibold text-[#55443B]"
             >
               {label}
             </span>
@@ -616,24 +616,24 @@ function DevtaInspector({
       </div>
 
       {/* Summary, Placement Rule & Remedy */}
-      <p className="mt-3 text-sm leading-relaxed text-[#3D5248]">
+      <p className="mt-3 text-sm leading-relaxed text-[#55443B]">
         {locale === "hi" ? activeCell.guideSummaryHi : activeCell.guideSummaryEn}
       </p>
 
-      <dl className="mt-3 space-y-2.5 border-t border-[#E5DEC9] pt-3 text-xs sm:text-sm">
+      <dl className="mt-3 space-y-2.5 border-t border-[#E6DFD3] pt-3 text-xs sm:text-sm">
         <div>
-          <dt className="font-bold text-[#13382C]">
+          <dt className="font-bold text-[#23150F]">
             {locale === "hi" ? "स्थापना नियम:" : "Placement Rule:"}
           </dt>
-          <dd className="mt-0.5 text-[#3D5248]">
+          <dd className="mt-0.5 text-[#55443B]">
             {locale === "hi" ? activeCell.placementRuleHi : activeCell.placementRuleEn}
           </dd>
         </div>
         <div>
-          <dt className="font-bold text-[#9A4D16]">
+          <dt className="font-bold text-[#6E1D1B]">
             {locale === "hi" ? "बिना तोड़फोड़ उपाय:" : "Non-Demolition Remedy:"}
           </dt>
-          <dd className="mt-0.5 text-[#3D5248]">
+          <dd className="mt-0.5 text-[#55443B]">
             {locale === "hi" ? activeCell.remedyHi : activeCell.remedyEn}
           </dd>
         </div>
@@ -642,42 +642,42 @@ function DevtaInspector({
       <div className="mt-3">
         <Link
           href="/guides/45-devta-energy-field-basics"
-          className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold text-[#13382C] underline decoration-[#D4A84B] underline-offset-4 hover:text-[#9A4D16]"
+          className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold text-[#23150F] underline decoration-[#C8A25A] underline-offset-4 hover:text-[#6E1D1B]"
         >
-          <BookOpen className="h-3.5 w-3.5 text-[#C26D2D]" aria-hidden="true" />
+          <BookOpen className="h-3.5 w-3.5 text-[#6E1D1B]" aria-hidden="true" />
           <span>{locale === "hi" ? "45-देवता गाइड पढ़ें" : "Read 45-Devta Guide"}</span>
         </Link>
       </div>
 
       {/* Linked Modular Remedy Card */}
       {linkedProduct ? (
-        <div className="mt-3 rounded-xl border border-[#D4A84B] bg-[#FFFFFF] p-3.5">
+        <div className="mt-3 rounded-xl border border-[#C8A25A] bg-[#FFFFFF] p-3.5">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div className="min-w-0 flex-1">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#9A4D16]">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#6E1D1B]">
                 {locale === "hi" ? "संबद्ध वास्तु उपाय" : "Linked Modular Remedy"}
               </span>
-              <h4 className="font-display text-base font-bold text-[#13382C]">
+              <h4 className="font-display text-base font-bold text-[#23150F]">
                 {locale === "hi" ? linkedProduct.nameHi : linkedProduct.nameEn}
               </h4>
             </div>
             <div className="text-right">
-              <span className="tabular-nums block text-[11px] text-[#56685F] line-through">
+              <span className="tabular-nums block text-[11px] text-[#6E5B50] line-through">
                 ₹{linkedProduct.mrpInr.toLocaleString("en-IN")}
               </span>
-              <span className="tabular-nums font-display text-xl font-bold text-[#9A4D16]">
+              <span className="tabular-nums font-display text-xl font-bold text-[#6E1D1B]">
                 ₹{linkedProduct.priceInr.toLocaleString("en-IN")}
               </span>
             </div>
           </div>
 
-          <div className="mt-2 flex flex-wrap gap-1.5 text-[11px] text-[#13382C]">
-            <span className="inline-flex items-center gap-1 rounded-md border border-[#E5DEC9] bg-[#FAF7F2] px-2 py-0.5 font-medium">
-              <Shield className="h-3 w-3 text-[#13382C]" aria-hidden="true" />
+          <div className="mt-2 flex flex-wrap gap-1.5 text-[11px] text-[#23150F]">
+            <span className="inline-flex items-center gap-1 rounded-md border border-[#E6DFD3] bg-[#FAF8F5] px-2 py-0.5 font-medium">
+              <Shield className="h-3 w-3 text-[#23150F]" aria-hidden="true" />
               {linkedProduct.puritySpec}
             </span>
-            <span className="inline-flex items-center gap-1 rounded-md border border-[#E5DEC9] bg-[#FAF7F2] px-2 py-0.5 font-medium tabular-nums">
-              <Scale className="h-3 w-3 text-[#C26D2D]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1 rounded-md border border-[#E6DFD3] bg-[#FAF8F5] px-2 py-0.5 font-medium tabular-nums">
+              <Scale className="h-3 w-3 text-[#6E1D1B]" aria-hidden="true" />
               {linkedProduct.dimensions} · {linkedProduct.weightLabel}
             </span>
           </div>
@@ -687,24 +687,24 @@ function DevtaInspector({
               type="button"
               onClick={() => onAddToCart(linkedProduct.id, true)}
               data-testid="inspector-add-remedy"
-              className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#13382C] px-3.5 text-xs font-bold text-[#FAF7F2] transition-colors hover:bg-[#1E4D3E] cursor-pointer"
+              className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#23150F] px-3.5 text-xs font-bold text-[#FAF8F5] transition-colors hover:bg-[#311E16] cursor-pointer"
             >
-              <Plus className="h-3.5 w-3.5 text-[#D4A84B]" aria-hidden="true" />
+              <Plus className="h-3.5 w-3.5 text-[#C8A25A]" aria-hidden="true" />
               <span>{locale === "hi" ? "उपाय जोड़ें" : "Add Remedy"}</span>
             </button>
             <Link
               href={`/shop/product/${linkedProduct.slug}`}
               data-testid="inspector-view-product"
-              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[#E5DEC9] bg-[#FAF7F2] px-3.5 text-xs font-semibold text-[#13382C] transition-colors hover:border-[#C26D2D]"
+              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] px-3.5 text-xs font-semibold text-[#23150F] transition-colors hover:border-[#6E1D1B]"
             >
               <span>{locale === "hi" ? "उत्पाद देखें" : "View Product"}</span>
-              <ArrowRight className="h-3.5 w-3.5 text-[#C26D2D]" aria-hidden="true" />
+              <ArrowRight className="h-3.5 w-3.5 text-[#6E1D1B]" aria-hidden="true" />
             </Link>
           </div>
         </div>
       ) : (
-        <div className="mt-3 rounded-xl border border-[#E5DEC9] bg-[#FFFFFF] p-3.5">
-          <p className="text-xs text-[#3D5248]">
+        <div className="mt-3 rounded-xl border border-[#E6DFD3] bg-[#FFFFFF] p-3.5">
+          <p className="text-xs text-[#55443B]">
             {locale === "hi"
               ? `${practitionerHi} (${cityHi}) से सटीक डिग्री व बिना तोड़फोड़ स्थापना जांच के लिए नक्शा समीक्षा का अनुरोध करें।`
               : `Request a floor-plan check from ${siteConfig.practitionerName} (${siteConfig.city}) for exact degree alignment.`}
@@ -721,10 +721,10 @@ function DevtaInspector({
                   : `Requesting placement review for ${activeCell.code} (${activeCell.nameEn}) in ${activeCell.direction} with ${siteConfig.practitionerName} (${siteConfig.city}).`,
               )
             }
-            className="mt-2.5 inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[#13382C] px-4 text-xs font-bold text-[#FAF7F2] hover:bg-[#1E4D3E] cursor-pointer"
+            className="mt-2.5 inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[#23150F] px-4 text-xs font-bold text-[#FAF8F5] hover:bg-[#311E16] cursor-pointer"
           >
             <span>{locale === "hi" ? "परामर्श पूछें" : "Ask Practitioner"}</span>
-            <ArrowRight className="h-3.5 w-3.5 text-[#D4A84B]" aria-hidden="true" />
+            <ArrowRight className="h-3.5 w-3.5 text-[#C8A25A]" aria-hidden="true" />
           </button>
         </div>
       )}
@@ -798,7 +798,7 @@ export function MandalaChakra45({
           <div
             role="group"
             aria-label={locale === "hi" ? "मंडल दृश्य बदलें" : "Mandala view mode"}
-            className="inline-flex max-w-full flex-wrap gap-1.5 rounded-xl border border-[#E5DEC9] bg-[#FAF7F2] p-1"
+            className="inline-flex max-w-full flex-wrap gap-1.5 rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-1"
           >
             <button
               type="button"
@@ -807,11 +807,11 @@ export function MandalaChakra45({
               data-testid="mandala-view-radial"
               className={`inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-xs font-bold transition-colors cursor-pointer ${
                 viewMode === "radial"
-                  ? "bg-[#13382C] text-[#FAF7F2]"
-                  : "text-[#13382C] hover:bg-[#FFFFFF]"
+                  ? "bg-[#23150F] text-[#FAF8F5]"
+                  : "text-[#23150F] hover:bg-[#FFFFFF]"
               }`}
             >
-              <Compass className="h-3.5 w-3.5 text-[#D4A84B]" aria-hidden="true" />
+              <Compass className="h-3.5 w-3.5 text-[#C8A25A]" aria-hidden="true" />
               <span>{locale === "hi" ? "45-देवता चक्र" : "Radial 45-Devta Chakra"}</span>
             </button>
 
@@ -822,11 +822,11 @@ export function MandalaChakra45({
               data-testid="mandala-view-grid"
               className={`inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-xs font-bold transition-colors cursor-pointer ${
                 viewMode === "grid"
-                  ? "bg-[#13382C] text-[#FAF7F2]"
-                  : "text-[#13382C] hover:bg-[#FFFFFF]"
+                  ? "bg-[#23150F] text-[#FAF8F5]"
+                  : "text-[#23150F] hover:bg-[#FFFFFF]"
               }`}
             >
-              <Grid3X3 className="h-3.5 w-3.5 text-[#C26D2D]" aria-hidden="true" />
+              <Grid3X3 className="h-3.5 w-3.5 text-[#6E1D1B]" aria-hidden="true" />
               <span>{locale === "hi" ? "9×9 परमशायिका ग्रिड" : "9×9 Paramasayika Grid"}</span>
             </button>
           </div>
@@ -835,9 +835,9 @@ export function MandalaChakra45({
             type="button"
             onClick={() => setWizardOpen(true)}
             data-testid="open-devta-wizard"
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[#D4A84B] bg-[#FAF2DF] px-3.5 text-xs font-bold text-[#13382C] transition-colors hover:bg-[#13382C] hover:text-[#FAF7F2] cursor-pointer"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[#C8A25A] bg-[#FAF4E4] px-3.5 text-xs font-bold text-[#23150F] transition-colors hover:bg-[#23150F] hover:text-[#FAF8F5] cursor-pointer"
           >
-            <Sparkles className="h-3.5 w-3.5 text-[#C26D2D]" aria-hidden="true" />
+            <Sparkles className="h-3.5 w-3.5 text-[#6E1D1B]" aria-hidden="true" />
             <span>{locale === "hi" ? "30 सेकंड में देव चुनें" : "30s Help Me Choose"}</span>
           </button>
         </div>
@@ -859,8 +859,8 @@ export function MandalaChakra45({
                 data-testid={`mandala-filter-${chip.id}`}
                 className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border px-2.5 text-xs font-semibold transition-colors cursor-pointer ${
                   isActive
-                    ? "border-[#13382C] bg-[#13382C] text-[#FAF7F2]"
-                    : "border-[#E5DEC9] bg-[#FFFFFF] text-[#13382C] hover:border-[#C26D2D]"
+                    ? "border-[#23150F] bg-[#23150F] text-[#FAF8F5]"
+                    : "border-[#E6DFD3] bg-[#FFFFFF] text-[#23150F] hover:border-[#6E1D1B]"
                 }`}
               >
                 {locale === "hi" ? chip.shortHi : chip.shortEn}
@@ -900,16 +900,16 @@ export function MandalaChakra45({
 
           {/* Semantic Valence Legend */}
           <div className="flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#13382C]/35 bg-[#ECF5F0] px-2.5 py-1 text-[#13382C]">
-              <CheckCircle2 className="h-3.5 w-3.5 text-[#13382C]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#23150F]/35 bg-[#F5EFE4] px-2.5 py-1 text-[#23150F]">
+              <CheckCircle2 className="h-3.5 w-3.5 text-[#23150F]" aria-hidden="true" />
               <span>{locale === "hi" ? "शुभ प्रवेश पद" : "Auspicious Entrance"}</span>
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C26D2D]/45 bg-[#FDF2EC] px-2.5 py-1 text-[#9A4D16]">
-              <AlertTriangle className="h-3.5 w-3.5 text-[#C26D2D]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#6E1D1B]/45 bg-[#FAF0EE] px-2.5 py-1 text-[#6E1D1B]">
+              <AlertTriangle className="h-3.5 w-3.5 text-[#6E1D1B]" aria-hidden="true" />
               <span>{locale === "hi" ? "सावधानी पद" : "Caution Pada"}</span>
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4A84B] bg-[#FAF2DF] px-2.5 py-1 text-[#13382C]">
-              <Compass className="h-3.5 w-3.5 text-[#C26D2D]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C8A25A] bg-[#FAF4E4] px-2.5 py-1 text-[#23150F]">
+              <Compass className="h-3.5 w-3.5 text-[#6E1D1B]" aria-hidden="true" />
               <span>{locale === "hi" ? "आंतरिक मंडल" : "Mandala Core"}</span>
             </span>
           </div>

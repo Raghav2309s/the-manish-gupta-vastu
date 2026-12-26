@@ -14,17 +14,17 @@ export function RemedyCard({ product }: { product: RemedyProduct }) {
     <article
       id={product.id}
       data-testid={`remedy-card-${product.id}`}
-      className="flex flex-col justify-between rounded-2xl border border-[#E5DEC9] bg-[#FFFFFF] p-5 transition-transform duration-200 hover:-translate-y-0.5"
+      className="editorial-surface flex flex-col justify-between rounded-2xl p-5 transition-colors hover:border-[#6E1D1B]"
     >
       <div>
         {/* Sacred Geometric Emblem Frame + Badges */}
-        <div className="devta-grid-bg relative flex h-36 flex-col justify-between rounded-xl border border-[#E5DEC9] bg-[#FAF7F2] p-3.5">
+        <div className="devta-grid-bg relative flex h-36 flex-col justify-between rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-3.5">
           <div className="flex items-start justify-between gap-2">
-            <span className="rounded-md border border-[#D4A84B] bg-[#FFFFFF] px-2.5 py-0.5 text-xs font-bold text-[#13382C]">
+            <span className="rounded-md border border-[#C8A25A]/60 bg-[#FFFFFF] px-2.5 py-0.5 text-xs font-bold text-[#23150F]">
               {locale === "hi" ? product.zoneBadgeHi : product.zoneBadgeEn}
             </span>
             {product.bundleEligible && (
-              <span className="rounded-md bg-[#13382C] px-2 py-0.5 text-[11px] font-semibold text-[#D4A84B]">
+              <span className="rounded-md bg-[#23150F] px-2 py-0.5 text-[11px] font-semibold text-[#C8A25A]">
                 10% Bundle
               </span>
             )}
@@ -34,49 +34,49 @@ export function RemedyCard({ product }: { product: RemedyProduct }) {
             <svg
               viewBox="0 0 48 48"
               aria-hidden="true"
-              className="h-11 w-11 text-[#13382C]"
+              className="h-11 w-11 text-[#23150F]"
             >
-              <rect x="4" y="4" width="40" height="40" rx="4" fill="none" stroke="#D4A84B" strokeWidth="1.5" />
-              <polygon points="24,8 40,24 24,40 8,24" fill="none" stroke="#13382C" strokeWidth="1.5" />
-              <circle cx="24" cy="24" r="6" fill="#C26D2D" />
+              <rect x="4" y="4" width="40" height="40" rx="4" fill="none" stroke="#C8A25A" strokeWidth="1.5" />
+              <polygon points="24,8 40,24 24,40 8,24" fill="none" stroke="#23150F" strokeWidth="1.5" />
+              <circle cx="24" cy="24" r="6" fill="#6E1D1B" />
             </svg>
-            <span className="tabular-nums rounded-md bg-[#FFFFFF]/90 px-2 py-0.5 text-xs font-semibold text-[#C26D2D]">
+            <span className="tabular-nums rounded-md bg-[#FFFFFF]/95 px-2 py-0.5 text-xs font-semibold text-[#6E1D1B]">
               Save {savingsPct}%
             </span>
           </div>
         </div>
 
-        <h3 className="mt-4 font-display text-lg font-bold leading-snug text-[#13382C]">
+        <h3 className="mt-4 font-display text-lg font-bold leading-snug text-[#23150F]">
           <Link
             href={`/shop/product/${product.slug}`}
-            className="hover:text-[#C26D2D] transition-colors"
+            className="transition-colors hover:text-[#6E1D1B]"
           >
             {locale === "hi" ? product.nameHi : product.nameEn}
           </Link>
         </h3>
 
-        <p className="mt-1.5 text-sm leading-relaxed text-[#3D5248]">
+        <p className="mt-1.5 text-sm leading-relaxed text-[#55443B]">
           {locale === "hi" ? product.descriptionHi : product.descriptionEn}
         </p>
 
-        <div className="mt-3 flex flex-wrap gap-2 text-xs text-[#13382C]">
-          <span className="inline-flex items-center gap-1 rounded-md border border-[#E5DEC9] bg-[#FAF7F2] px-2.5 py-1 font-medium">
-            <Shield className="h-3.5 w-3.5 text-[#13382C]" aria-hidden="true" />
+        <div className="mt-3 flex flex-wrap gap-2 text-xs text-[#23150F]">
+          <span className="inline-flex items-center gap-1 rounded-md border border-[#E6DFD3] bg-[#FAF8F5] px-2.5 py-1 font-medium">
+            <Shield className="h-3.5 w-3.5 text-[#6E1D1B]" aria-hidden="true" />
             {product.puritySpec}
           </span>
-          <span className="inline-flex items-center gap-1 rounded-md border border-[#E5DEC9] bg-[#FAF7F2] px-2.5 py-1 font-medium tabular-nums">
-            <Scale className="h-3.5 w-3.5 text-[#C26D2D]" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1 rounded-md border border-[#E6DFD3] bg-[#FAF8F5] px-2.5 py-1 font-medium tabular-nums">
+            <Scale className="h-3.5 w-3.5 text-[#C8A25A]" aria-hidden="true" />
             {product.weightLabel}
           </span>
         </div>
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5 border-t border-[#E5DEC9] pt-4">
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5 border-t border-[#E6DFD3] pt-4">
         <div>
-          <span className="tabular-nums block text-xs text-[#56685F] line-through">
+          <span className="tabular-nums block text-xs text-[#6E5B50] line-through">
             MRP ₹{product.mrpInr.toLocaleString("en-IN")}
           </span>
-          <span className="tabular-nums font-display text-2xl font-bold text-[#9A4D16]">
+          <span className="tabular-nums font-display text-2xl font-bold text-[#6E1D1B]">
             ₹{product.priceInr.toLocaleString("en-IN")}
           </span>
         </div>
@@ -85,19 +85,19 @@ export function RemedyCard({ product }: { product: RemedyProduct }) {
           <Link
             href={`/shop/product/${product.slug}`}
             data-testid={`view-product-${product.id}`}
-            className="inline-flex min-h-11 items-center gap-1 rounded-xl border border-[#E5DEC9] bg-[#FAF7F2] px-3 text-xs font-bold text-[#13382C] transition-colors hover:border-[#C26D2D]"
+            className="inline-flex min-h-11 items-center gap-1 rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] px-3 text-xs font-bold text-[#23150F] transition-colors hover:border-[#6E1D1B]"
           >
             <span>{locale === "hi" ? "विवरण" : "View Details"}</span>
-            <ArrowRight className="h-3.5 w-3.5 text-[#C26D2D]" aria-hidden="true" />
+            <ArrowRight className="h-3.5 w-3.5 text-[#6E1D1B]" aria-hidden="true" />
           </Link>
 
           <button
             type="button"
             onClick={() => addToCart(product.id, true)}
             data-testid={`add-to-cart-${product.id}`}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[#13382C] px-3.5 text-sm font-semibold text-[#FAF7F2] transition-colors hover:bg-[#1E4D3E] cursor-pointer"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[#6E1D1B] px-3.5 text-sm font-semibold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D] cursor-pointer"
           >
-            <Plus className="h-4 w-4 text-[#D4A84B]" aria-hidden="true" />
+            <Plus className="h-4 w-4 text-[#C8A25A]" aria-hidden="true" />
             <span>{locale === "hi" ? "जोड़ें" : "Add to Cart"}</span>
           </button>
         </div>
