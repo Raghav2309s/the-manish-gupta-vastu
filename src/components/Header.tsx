@@ -135,8 +135,8 @@ export function Header() {
       className="sticky top-0 z-40 border-b border-[#E6DFD3] bg-[#FFFFFF]/98 backdrop-blur-sm"
     >
       {/* Slim Dark Espresso Top Utility Bar */}
-      <div className="border-b border-[#C8A25A]/20 bg-[#23150F] text-[#E5DBC9]">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 py-1.5 text-[11px] font-medium sm:px-6 sm:text-xs lg:px-8">
+      <div className="border-b border-[#C8A25A]/20 bg-[#23150F] text-[#E5DBC9] md:h-10">
+        <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-3 py-1.5 text-[11px] font-medium sm:px-6 sm:text-xs lg:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <span className="inline-flex min-w-0 items-center gap-1.5">
               <MapPin className="h-3.5 w-3.5 shrink-0 text-[#C8A25A]" aria-hidden="true" />
@@ -180,7 +180,7 @@ export function Header() {
 
       {/* Main White Single-Row Navbar */}
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-6 xl:px-8">
-        <div className="flex min-h-16 items-center justify-between gap-1.5 py-2 sm:gap-3">
+        <div className="flex min-h-16 items-center justify-between gap-1.5 py-2 sm:gap-3 md:h-[4.5rem] md:py-0">
           {/* Left: Mobile Menu Trigger + Brand Wordmark */}
           <div className="flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2.5">
             <button

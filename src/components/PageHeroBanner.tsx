@@ -27,7 +27,7 @@ export function PageHeroBanner({
 
   return (
     <section className="relative overflow-hidden border-b border-[#C8A25A]/25 bg-[#23150F] text-[#FAF8F5]">
-      <CompassWatermark className="absolute -right-20 -top-16 h-[300px] w-[300px] opacity-[0.13] sm:-right-14 sm:-top-14 sm:h-[420px] sm:w-[420px]" />
+      <CompassWatermark className="absolute -right-20 -top-16 h-[300px] w-[300px] opacity-[0.10] sm:-right-14 sm:-top-14 sm:h-[420px] sm:w-[420px] sm:opacity-[0.22]" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         {topSlot && <div className="mb-4">{topSlot}</div>}

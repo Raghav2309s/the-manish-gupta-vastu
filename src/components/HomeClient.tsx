@@ -21,52 +21,6 @@ import { DEVTAS_45 } from "@/data/devtas";
 import { getStudioLocationLabel, siteConfig } from "@/config/site";
 import { polarToCartesian, wedgePath } from "@/lib/svg-geometry";
 
-interface ClientReview {
-  id: string;
-  authorEn: string;
-  authorHi: string;
-  contextEn: string;
-  contextHi: string;
-  quoteEn: string;
-  quoteHi: string;
-}
-
-const CLIENT_REVIEWS: ClientReview[] = [
-  {
-    id: "review-residential-jodhpur",
-    authorEn: "R. Sharma",
-    authorHi: "आर. शर्मा",
-    contextEn: "Residential Home · Jodhpur",
-    contextHi: "आवासीय घर · जोधपुर",
-    quoteEn:
-      "Our North-East bathroom clash was balanced with flush metal strips and calm Mandir placement—without breaking a single new tile.",
-    quoteHi:
-      "ईशान कोण के बाथरूम दोष को बिना एक भी नई टाइल तोड़े धातु पट्टी और शांत पूजा स्थान से संतुलित किया गया।",
-  },
-  {
-    id: "review-commercial-jaipur",
-    authorEn: "A. Kothari",
-    authorHi: "ए. कोठारी",
-    contextEn: "Commercial Showroom · Jaipur",
-    contextHi: "व्यावसायिक शोरूम · जयपुर",
-    quoteEn:
-      "Re-orienting the billing desk and threshold per the 45-Devta map brought clear structure to our showroom floor within two days.",
-    quoteHi:
-      "45-देवता मानचित्र के अनुसार कैश डेस्क और प्रवेश दहलीज सुधारने से दो दिनों में शोरूम की कार्य-व्यवस्था स्पष्ट हो गई।",
-  },
-  {
-    id: "review-industrial-marwar",
-    authorEn: "V. Mehta",
-    authorHi: "वी. मेहता",
-    contextEn: "Manufacturing Unit · Marwar",
-    contextHi: "औद्योगिक इकाई · मारवाड़",
-    quoteEn:
-      "Raw storage and South-East electrical bays were reorganized on our active factory floor with zero downtime and a crisp CAD report.",
-    quoteHi:
-      "उत्पादन रोके बिना फैक्ट्री के कच्चे माल व आग्नेय विद्युत क्षेत्र का पुनर्गठन और समयबद्ध स्पष्ट लिखित रिपोर्ट मिली।",
-  },
-];
-
 const INNER_PREVIEW_CELLS = DEVTAS_45.filter((d) => d.ring === "inner");
 const OUTER_PREVIEW_CELLS = DEVTAS_45.filter((d) => d.ring === "outer");
 const PREVIEW_CARDINALS = [
@@ -189,6 +143,7 @@ export function HomeClient() {
     {
       num: "01",
       icon: Home,
+      image: "/images/residential-vastu.webp",
       titleEn: "Home",
       titleHi: "घर व आवास",
       subtitleEn: "Apartments, villas & residential plots",
@@ -204,6 +159,7 @@ export function HomeClient() {
     {
       num: "02",
       icon: Building2,
+      image: "/images/commercial-vastu.webp",
       titleEn: "Business",
       titleHi: "व्यवसाय व कार्यालय",
       subtitleEn: "Offices, showrooms, clinics & retail",
@@ -219,6 +175,7 @@ export function HomeClient() {
     {
       num: "03",
       icon: Factory,
+      image: "/images/industrial-vastu.webp",
       titleEn: "Factory",
       titleHi: "फैक्ट्री व उद्योग",
       subtitleEn: "Manufacturing plants, sheds & warehouses",
@@ -349,7 +306,7 @@ export function HomeClient() {
         data-testid="home-band-hero"
         className="relative overflow-hidden border-b border-[#C8A25A]/25 bg-[#23150F] text-[#FAF8F5]"
       >
-        <CompassWatermark className="absolute -right-24 -top-20 h-[360px] w-[360px] opacity-[0.14] sm:-right-16 sm:-top-12 sm:h-[520px] sm:w-[520px]" />
+        <CompassWatermark className="absolute -right-24 -top-20 h-[360px] w-[360px] opacity-[0.10] sm:-right-16 sm:-top-12 sm:h-[520px] sm:w-[520px] sm:opacity-[0.22]" />
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 pt-12 pb-12 sm:px-6 sm:pt-16 sm:pb-16 lg:px-8 lg:pt-20">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1.18fr)_minmax(0,0.82fr)] lg:items-center lg:gap-12">
@@ -396,45 +353,23 @@ export function HomeClient() {
               </div>
             </div>
 
-            {/* Manish Gupta Editorial Portrait Slot */}
+            {/* Manish Gupta Editorial Portrait */}
             <aside
               aria-label={isHindi ? "मनीष गुप्ता परामर्श प्रोफ़ाइल" : "Manish Gupta consultant portrait frame"}
               className="mx-auto w-full max-w-sm lg:ml-auto lg:mr-0"
             >
-              <div className="relative overflow-hidden rounded-2xl border border-[#C8A25A]/40 bg-[#311E16] p-5 shadow-xl">
-                <div className="relative flex aspect-[4/4.4] flex-col items-center justify-between overflow-hidden rounded-xl border border-[#C8A25A]/30 bg-gradient-to-b from-[#3A241A] to-[#23150F] p-6 text-center">
-                  <span className="rounded-full border border-[#C8A25A]/40 bg-[#23150F]/80 px-3 py-1 text-[11px] font-semibold text-[#C8A25A]">
-                    {isHindi ? "प्रमुख वास्तु एवं अंक परामर्शदाता" : "Principal Consultant"}
-                  </span>
-
-                  {/* Architectural Portrait Monogram & Silhouette Slot */}
-                  <div className="my-2 flex flex-col items-center">
-                    <div className="relative flex h-32 w-32 items-center justify-center rounded-full border border-[#C8A25A]/65 bg-[#23150F]">
-                      <div className="absolute inset-2 rounded-full border border-dashed border-[#C8A25A]/40" />
-                      <svg
-                        viewBox="0 0 96 96"
-                        aria-hidden="true"
-                        className="h-20 w-20 text-[#C8A25A]"
-                      >
-                        <circle cx="48" cy="34" r="15" fill="none" stroke="currentColor" strokeWidth="1.8" />
-                        <path
-                          d="M22 80c3-15 14-24 26-24s23 9 26 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1.8"
-                          strokeLinecap="round"
-                        />
-                      </svg>
-                    </div>
-                  </div>
-
-                  <div className="w-full border-t border-[#C8A25A]/25 pt-3.5">
+              <div className="relative overflow-hidden rounded-2xl border border-[#C8A25A]/40 bg-[#311E16] p-5">
+                <div className="relative aspect-[4/4.4] overflow-hidden rounded-xl border border-[#C8A25A]/30 bg-[#23150F]">
+                  <img
+                    src="/images/manish-gupta-portrait.webp"
+                    alt={isHindi ? "मनीष गुप्ता — वास्तु एवं अंक ज्योतिष परामर्शदाता, जोधपुर" : "Manish Gupta — Vastu and Numerology consultant, Jodhpur"}
+                    className="h-full w-full object-cover object-top"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 border-t border-[#C8A25A]/25 bg-[#23150F]/92 px-5 py-3.5 text-center">
                     <p className="font-display text-xl font-bold text-[#FAF8F5]">
                       {siteConfig.practitionerName}
                     </p>
-                    <p className="mt-0.5 text-xs text-[#E5DBC9]">
-                      {studioLocation}
-                    </p>
+                    <p className="mt-0.5 text-xs text-[#E5DBC9]">{studioLocation}</p>
                   </div>
                 </div>
               </div>
@@ -490,9 +425,16 @@ export function HomeClient() {
                 <Link
                   key={path.num}
                   href={path.href}
-                  className="editorial-surface group flex flex-col justify-between rounded-2xl p-6 transition-colors hover:border-[#6E1D1B] sm:p-7"
+                  className="editorial-surface group flex flex-col justify-between overflow-hidden rounded-2xl p-6 transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-[#6E1D1B] sm:p-7"
                 >
                   <div>
+                    <div className="-mx-6 -mt-6 mb-5 overflow-hidden sm:-mx-7 sm:-mt-7">
+                      <img
+                        src={path.image}
+                        alt={isHindi ? `${path.titleHi} वास्तु परामर्श` : `${path.titleEn} Vastu consultation`}
+                        className="aspect-[16/10] h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                      />
+                    </div>
                     <div className="flex items-center justify-between border-b border-[#E6DFD3] pb-3.5">
                       <span className="tabular-nums font-display text-lg font-bold text-[#6E1D1B]">
                         {path.num}
@@ -568,7 +510,7 @@ export function HomeClient() {
               {approachPillars.map((pillar) => (
                 <article
                   key={pillar.titleEn}
-                  className="rounded-2xl border border-[#E6DFD3] bg-[#FAF8F5] p-5"
+                  className="editorial-surface rounded-2xl border-t-2 border-t-[#C8A25A] bg-[#FAF8F5] p-5"
                 >
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 shrink-0 text-[#6E1D1B]" aria-hidden="true" />
@@ -616,8 +558,15 @@ export function HomeClient() {
 
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             {/* Personal Numerology */}
-            <article className="editorial-surface flex flex-col justify-between rounded-2xl p-6 sm:p-8">
+            <article className="editorial-surface flex flex-col justify-between rounded-2xl p-6 transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-[#C8A25A] sm:p-8">
               <div>
+                <div className="-mx-6 -mt-6 mb-5 overflow-hidden rounded-t-xl sm:-mx-8 sm:-mt-8">
+                  <img
+                    src="/images/personal-numerology.webp"
+                    alt={isHindi ? "व्यक्तिगत अंक ज्योतिष परामर्श" : "Personal Numerology consultation"}
+                    className="aspect-[16/8] h-full w-full object-cover"
+                  />
+                </div>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C8A25A]/55 bg-[#FAF8F5] px-3 py-1 text-xs font-bold text-[#6E1D1B]">
                   <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                   {isHindi ? "व्यक्तिगत मार्गदर्शन" : "Personal"}
@@ -661,8 +610,15 @@ export function HomeClient() {
             </article>
 
             {/* Business Numerology */}
-            <article className="editorial-surface flex flex-col justify-between rounded-2xl p-6 sm:p-8">
+            <article className="editorial-surface flex flex-col justify-between rounded-2xl p-6 transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-[#C8A25A] sm:p-8">
               <div>
+                <div className="-mx-6 -mt-6 mb-5 overflow-hidden rounded-t-xl sm:-mx-8 sm:-mt-8">
+                  <img
+                    src="/images/business-numerology.webp"
+                    alt={isHindi ? "व्यावसायिक अंक ज्योतिष परामर्श" : "Business Numerology consultation"}
+                    className="aspect-[16/8] h-full w-full object-cover"
+                  />
+                </div>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C8A25A]/55 bg-[#FAF8F5] px-3 py-1 text-xs font-bold text-[#6E1D1B]">
                   <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
                   {isHindi ? "व्यावसायिक मार्गदर्शन" : "Business"}
@@ -920,24 +876,18 @@ export function HomeClient() {
             </p>
           </div>
 
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {CLIENT_REVIEWS.map((review) => (
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {Array.from({ length: 4 }, (_, index) => (
               <figure
-                key={review.id}
-                className="editorial-surface flex flex-col justify-between rounded-2xl p-6 sm:p-7"
+                key={index}
+                className="editorial-surface overflow-hidden rounded-2xl"
               >
-                <blockquote className={`text-sm text-[#23150F] sm:text-base ${bodySpacing}`}>
-                  “{isHindi ? review.quoteHi : review.quoteEn}”
-                </blockquote>
-
-                <figcaption className="mt-6 flex items-center justify-between border-t border-[#E6DFD3] pt-3.5 text-xs">
-                  <span className="font-bold text-[#6E1D1B]">
-                    {isHindi ? review.authorHi : review.authorEn}
-                  </span>
-                  <span className="font-medium text-[#6E5B50]">
-                    {isHindi ? review.contextHi : review.contextEn}
-                  </span>
-                </figcaption>
+                <img
+                  src={`/images/review-${index + 1}.webp`}
+                  alt={isHindi ? `ग्राहक समीक्षा ${index + 1}` : `Client review ${index + 1}`}
+                  loading="lazy"
+                  className="h-auto w-full"
+                />
               </figure>
             ))}
           </div>

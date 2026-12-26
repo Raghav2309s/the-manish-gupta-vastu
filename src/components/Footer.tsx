@@ -36,6 +36,9 @@ export function Footer() {
     { href: "/consultation#industrial-factory-vastu", en: "Industrial & Factory Vastu", hi: "औद्योगिक व फैक्ट्री वास्तु" },
     { href: "/numerology#personal-numerology", en: "Personal & Business Numerology", hi: "व्यक्तिगत व व्यावसायिक अंक ज्योतिष" },
     { href: "/tools", en: "Free Vastu & 45-Devta Tools", hi: "निःशुल्क वास्तु व 45-देवता टूल्स" },
+  ];
+
+  const resourceLinks = [
     { href: "/shop/all", en: "Sacred Remedies Shop", hi: "प्रामाणिक वास्तु उपाय स्टोर" },
     { href: "/academy", en: "Vastu & Numerology Academy", hi: "वास्तु एवं अंक ज्योतिष अकादमी" },
     { href: "/guides", en: "Blog & Study Monographs", hi: "ब्लॉग व अध्ययन अध्याय" },
@@ -46,9 +49,10 @@ export function Footer() {
       {/* Deep Maroon Pre-Footer Booking CTA Band */}
       <section
         data-testid="prefooter-booking-cta"
-        className="border-t border-[#C8A25A]/30 bg-[#6E1D1B] text-[#FAF8F5]"
+        className="relative overflow-hidden border-t border-[#C8A25A]/30 bg-[#6E1D1B] text-[#FAF8F5]"
       >
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-4 py-12 sm:px-6 sm:py-14 lg:flex-row lg:items-center lg:px-8">
+        <CompassWatermark className="absolute -left-28 top-1/2 h-[280px] w-[280px] -translate-y-1/2 opacity-[0.18] sm:-left-20 sm:h-[340px] sm:w-[340px]" />
+        <div className="relative z-10 mx-auto flex max-w-7xl flex-col justify-between gap-6 px-4 py-16 sm:px-6 md:py-20 lg:flex-row lg:items-center lg:px-8">
           <div className="max-w-2xl">
             <h2 className={`font-display text-2xl font-bold text-[#FAF8F5] sm:text-3xl ${headingSpacing}`}>
               {isHindi ? "परामर्श बुक करें" : "Book a consultation"}
@@ -98,12 +102,12 @@ export function Footer() {
         </div>
       </section>
 
-      {/* 3-Column Dark Espresso Footer with Rotating Compass Watermark */}
+      {/* 4-Column Dark Espresso Footer with Rotating Compass Watermark */}
       <footer className="relative overflow-hidden border-t border-[#C8A25A]/20 bg-[#23150F] pb-28 pt-14 text-[#FAF8F5] sm:pt-16">
-        <CompassWatermark className="absolute -bottom-24 -right-20 h-[320px] w-[320px] opacity-[0.11] sm:h-[420px] sm:w-[420px]" />
+        <CompassWatermark className="absolute -bottom-24 -right-20 h-[320px] w-[320px] opacity-[0.15] sm:h-[420px] sm:w-[420px]" />
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-10 pb-12 md:grid-cols-3">
+          <div className="grid gap-10 pb-12 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
             {/* Column 1: Practice Identity & Credentials */}
             <div>
               <span className="font-display text-xl font-bold tracking-tight text-[#FAF8F5]">
@@ -126,12 +130,12 @@ export function Footer() {
               </p>
             </div>
 
-            {/* Column 2: Consultations, Tools, Shop & Academy */}
+            {/* Column 2: Vastu & Tools */}
             <div>
               <h3 className="border-b border-[#C8A25A]/25 pb-2.5 font-display text-sm font-bold text-[#C8A25A]">
-                {isHindi ? "परामर्श एवं संसाधन" : "Consultations & Practice"}
+                {isHindi ? "वास्तु एवं टूल्स" : "Vastu & Tools"}
               </h3>
-              <ul className="mt-4 grid grid-cols-1 gap-2 text-sm text-[#E5DBC9] sm:grid-cols-2 md:grid-cols-1">
+              <ul className="mt-4 grid grid-cols-1 gap-2 text-sm text-[#E5DBC9]">
                 {practiceLinks.map((link) => (
                   <li key={link.href}>
                     <Link
@@ -145,7 +149,26 @@ export function Footer() {
               </ul>
             </div>
 
-            {/* Column 3: Jodhpur Studio & Direct Contact */}
+            {/* Column 3: Shop, Academy & Blog */}
+            <div>
+              <h3 className="border-b border-[#C8A25A]/25 pb-2.5 font-display text-sm font-bold text-[#C8A25A]">
+                {isHindi ? "स्टोर, अकादमी एवं ब्लॉग" : "Shop, Academy & Blog"}
+              </h3>
+              <ul className="mt-4 grid grid-cols-1 gap-2 text-sm text-[#E5DBC9]">
+                {resourceLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="transition-colors hover:text-[#C8A25A]"
+                    >
+                      {isHindi ? link.hi : link.en}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Column 4: Jodhpur Studio & Direct Contact */}
             <div>
               <h3 className="border-b border-[#C8A25A]/25 pb-2.5 font-display text-sm font-bold text-[#C8A25A]">
                 {isHindi ? "जोधपुर स्टूडियो एवं संपर्क" : "Jodhpur Studio & Contact"}

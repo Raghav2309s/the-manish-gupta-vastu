@@ -67,7 +67,7 @@ body {
   outline-offset: 2px;
 }
 
-/* Continuous 75s architectural compass watermark rotation */
+/* Continuous 110s architectural compass watermark rotation */
 @keyframes compass-watermark-spin {
   from {
     transform: rotate(0deg);
@@ -78,7 +78,7 @@ body {
 }
 
 .compass-watermark-rotate {
-  animation: compass-watermark-spin 75s linear infinite;
+  animation: compass-watermark-spin 110s linear infinite;
   transform-origin: center;
   will-change: transform;
 }
