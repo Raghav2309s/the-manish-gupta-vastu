@@ -7,10 +7,15 @@ import { useApp } from "@/components/AppProvider";
 import { buildWhatsAppUrl, siteConfig } from "@/config/site";
 
 export function StickyActionDock() {
-  const { locale, openInquiry } = useApp();
+  const { locale, openInquiry, isPdpStickyActive } = useApp();
   const waUrl = buildWhatsAppUrl(
     `Namaste ${siteConfig.practitionerName}, I would like to book a Vastu consultation (${siteConfig.city}).`,
   );
+
+  // Hide global dock while a PDP's scroll-activated sticky purchase bar is active
+  if (isPdpStickyActive) {
+    return null;
+  }
 
   return (
     <div

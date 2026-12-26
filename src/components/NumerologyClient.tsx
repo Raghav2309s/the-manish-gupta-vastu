@@ -16,10 +16,15 @@ import {
   Sparkles,
 } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
+import { useClientReferenceDate } from "@/lib/use-client-date";
 import {
   NUMEROLOGY_PROFILES,
+  VASTU_8_DIRECTIONS,
   calculateNumerology,
+  calculateUniversalNumerologyCycle,
+  evaluateFacingAlignment,
   evaluatePropertyNumberHarmony,
+  type Vastu8Direction,
 } from "@/lib/vastu-math";
 import { CONSULTATION_SERVICES, REMEDY_PRODUCTS } from "@/data/catalog";
 import { buildWhatsAppUrl, siteConfig } from "@/config/site";
@@ -28,14 +33,37 @@ export function NumerologyClient() {
   const { locale, addToCart, openInquiry } = useApp();
   const [dob, setDob] = useState("1985-08-28");
   const [unitInput, setUnitInput] = useState("B-42");
+  const [selectedFacing, setSelectedFacing] = useState<Vastu8Direction>("E");
+  const referenceDate = useClientReferenceDate();
 
-  const numerologyResult = useMemo(() => {
+  const parsedDob = useMemo(() => {
     const parts = dob.split("-").map(Number);
-    const year = parts[0] || 1990;
-    const month = parts[1] || 1;
-    const day = parts[2] || 1;
-    return calculateNumerology(day, month, year);
+    return {
+      year: Number.isFinite(parts[0]) && parts[0] > 0 ? parts[0] : 1990,
+      month: Number.isFinite(parts[1]) && parts[1] >= 1 && parts[1] <= 12 ? parts[1] : 1,
+      day: Number.isFinite(parts[2]) && parts[2] >= 1 && parts[2] <= 31 ? parts[2] : 1,
+    };
   }, [dob]);
+
+  const numerologyResult = useMemo(
+    () => calculateNumerology(parsedDob.day, parsedDob.month, parsedDob.year),
+    [parsedDob],
+  );
+
+  const universalCycle = useMemo(
+    () => calculateUniversalNumerologyCycle(referenceDate, parsedDob.day, parsedDob.month),
+    [referenceDate, parsedDob],
+  );
+
+  const facingAlignment = useMemo(
+    () =>
+      evaluateFacingAlignment(
+        selectedFacing,
+        numerologyResult.moolank,
+        numerologyResult.bhagyank,
+      ),
+    [selectedFacing, numerologyResult.moolank, numerologyResult.bhagyank],
+  );
 
   const propertyHarmony = useMemo(
     () =>
@@ -263,8 +291,14 @@ export function NumerologyClient() {
                     : numerologyResult.moolankProfile.planetEn}
                 </p>
                 <p className="mt-2 text-xs text-[#3D5248]">
-                  <strong>{locale === "hi" ? "अनुकूल मुखी दिशा:" : "Favorable Facing:"}</strong>{" "}
+                  <strong>{locale === "hi" ? "वास्तु-सम्मत मुख्य द्वार:" : "Vastu-Safe Entrance:"}</strong>{" "}
                   {numerologyResult.moolankProfile.favorableDirections.join(", ")}
+                </p>
+                <p className="mt-1 text-xs text-[#3D5248]">
+                  <strong>{locale === "hi" ? "व्यक्तिगत केबिन/ज़ोन:" : "Personal Cabin/Zone:"}</strong>{" "}
+                  {locale === "hi"
+                    ? numerologyResult.moolankProfile.personalZoneFocusHi
+                    : numerologyResult.moolankProfile.personalZoneFocusEn}
                 </p>
                 <p className="mt-1 text-xs text-[#3D5248]">
                   <strong>{locale === "hi" ? "संतुलित रंग:" : "Supportive Colors:"}</strong>{" "}
@@ -407,6 +441,89 @@ export function NumerologyClient() {
                   </button>
                 )}
               </div>
+            </div>
+          </div>
+
+          {/* Universal Year Cycle + Universal 32-Pada Entrance vs Personal Facing Check */}
+          <div
+            data-testid="numerology-universal-facing-panel"
+            className="mt-6 grid gap-5 rounded-2xl border border-[#E5DEC9] bg-[#FAF7F2] p-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]"
+          >
+            <div className="rounded-xl border border-[#E5DEC9] bg-[#FFFFFF] p-4">
+              <span className="text-xs font-bold text-[#9A4D16]">
+                {locale === "hi"
+                  ? "सार्वभौमिक एवं व्यक्तिगत वर्ष चक्र"
+                  : "Universal & Personal Year Cycle"}
+              </span>
+              <div className="mt-2 flex flex-wrap items-baseline gap-4">
+                <div>
+                  <span className="block text-[11px] font-semibold text-[#56685F]">
+                    {locale === "hi"
+                      ? `सार्वभौमिक वर्ष (${universalCycle.referenceYear})`
+                      : `Universal Year (${universalCycle.referenceYear})`}
+                  </span>
+                  <span className="tabular-nums font-display text-2xl font-bold text-[#13382C]">
+                    {universalCycle.universalYear} ·{" "}
+                    {locale === "hi"
+                      ? universalCycle.universalYearProfile.planetHi
+                      : universalCycle.universalYearProfile.planetEn}
+                  </span>
+                </div>
+                {universalCycle.personalYear !== null && universalCycle.personalYearProfile && (
+                  <div>
+                    <span className="block text-[11px] font-semibold text-[#56685F]">
+                      {locale === "hi" ? "आपका व्यक्तिगत वर्ष" : "Your Personal Year"}
+                    </span>
+                    <span className="tabular-nums font-display text-2xl font-bold text-[#C26D2D]">
+                      {universalCycle.personalYear} ·{" "}
+                      {locale === "hi"
+                        ? universalCycle.personalYearProfile.planetHi
+                        : universalCycle.personalYearProfile.planetEn}
+                    </span>
+                  </div>
+                )}
+              </div>
+              <p className="mt-2.5 text-xs leading-relaxed text-[#3D5248]">
+                {locale === "hi"
+                  ? universalCycle.alignmentNoteHi
+                  : universalCycle.alignmentNoteEn}
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-[#E5DEC9] bg-[#FFFFFF] p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-bold text-[#13382C]">
+                  {locale === "hi"
+                    ? "मुख्य द्वार मुखी जांच (32-पद सार्वभौमिक नियम + मूलांक)"
+                    : "Main Entrance Facing Check (Universal 32-Pada + DOB)"}
+                </span>
+                <div className="flex flex-wrap gap-1">
+                  {VASTU_8_DIRECTIONS.map((dir) => (
+                    <button
+                      key={`num-face-${dir}`}
+                      type="button"
+                      onClick={() => setSelectedFacing(dir)}
+                      aria-pressed={selectedFacing === dir}
+                      className={`min-h-11 min-w-11 rounded-lg border px-2.5 text-xs font-bold cursor-pointer ${
+                        selectedFacing === dir
+                          ? "border-[#13382C] bg-[#13382C] text-[#FAF7F2]"
+                          : "border-[#E5DEC9] bg-[#FAF7F2] text-[#13382C] hover:border-[#C26D2D]"
+                      }`}
+                    >
+                      {dir}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <p className="mt-2.5 font-display text-sm font-bold text-[#13382C] sm:text-base">
+                {locale === "hi" ? facingAlignment.headlineHi : facingAlignment.headlineEn}
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-[#3D5248]">
+                {locale === "hi" ? facingAlignment.guidanceHi : facingAlignment.guidanceEn}
+              </p>
+              <p className="mt-2 text-xs font-medium text-[#9A4D16]">
+                {locale === "hi" ? facingAlignment.remedyHi : facingAlignment.remedyEn}
+              </p>
             </div>
           </div>
 

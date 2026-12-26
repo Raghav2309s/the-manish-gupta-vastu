@@ -5,13 +5,17 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import {
   NUMEROLOGY_PROFILES,
+  UNIVERSAL_FACING_RULES,
   VASTU_16_ZONES,
   VASTU_8_DIRECTIONS,
   ZONE_ELEMENT_MAP,
   calculateAyadiShadvarga,
   calculateNumerology,
+  calculateUniversalNumerologyCycle,
+  evaluateFacingAlignment,
   evaluatePropertyNumberHarmony,
   evaluateZoneColor,
+  getIstCalendarParts,
   reduceToSingleDigit,
   scoreHomeVastuChecklist,
   type RoomType,
@@ -58,6 +62,12 @@ import {
   evaluatePdpCompleteness,
   getPdpOrderChecklist,
 } from "../src/data/disclaimers-checklists.ts";
+import {
+  getDailyBlogFeedStatus,
+  getPublishedGuideBySlug,
+  ingestDailyBlogDraftStub,
+  listPublishedGuides,
+} from "../src/lib/daily-blog-service.ts";
 
 test("Ayadi Shadvarga converts feet to Hastas (1 Hasta = 1.5 ft) and applies exact mod formulas", () => {
   // 15 ft x 12 ft -> 10 Hastas x 8 Hastas -> Area A = 80 sq. Hastas
@@ -825,5 +835,255 @@ test("HomeClient is a calm 5-band editorial overview and delegates heavy widgets
   assert.ok(
     consultSource.includes("GuidedSelector") &&
       consultSource.includes("booking-completeness-checklist"),
+  );
+});
+
+test("Header omits desktop/mobile search inputs, ARIA listbox markup, and orphaned search state", () => {
+  const headerSource = readFileSync(
+    join(process.cwd(), "src", "components", "Header.tsx"),
+    "utf8",
+  );
+
+  for (const removedToken of [
+    "portal-predictive-search",
+    'type="search"',
+    'role="listbox"',
+    "SearchHit",
+    "searchHits",
+    "searchFocused",
+    "setQuery",
+    "REMEDY_PRODUCTS",
+    "VASTU_GUIDES",
+    "COMPASS_DIRECTIONS",
+  ]) {
+    assert.equal(
+      headerSource.includes(removedToken),
+      false,
+      `Expected "${removedToken}" to be removed from Header.tsx`,
+    );
+  }
+
+  for (const preservedToken of [
+    "primary-nav",
+    "mobile-nav-drawer",
+    "locale-toggle",
+    "cart-open-button",
+    "whitespace-nowrap",
+  ]) {
+    assert.ok(
+      headerSource.includes(preservedToken),
+      `Expected "${preservedToken}" to remain intact in Header.tsx`,
+    );
+  }
+});
+
+test("Universal 32-Pada facing rules and Universal Numerology cycle enforce Vastu entrance invariants", () => {
+  for (const dir of VASTU_8_DIRECTIONS) {
+    const rule = UNIVERSAL_FACING_RULES[dir];
+    assert.ok(rule, `Missing UNIVERSAL_FACING_RULES for ${dir}`);
+    assert.ok(rule.universalSummaryEn.trim().length > 15);
+    assert.ok(rule.universalSummaryHi.trim().length > 15);
+  }
+
+  assert.equal(UNIVERSAL_FACING_RULES.N.universalVerdict, "auspicious");
+  assert.equal(UNIVERSAL_FACING_RULES.E.universalVerdict, "auspicious");
+  assert.equal(UNIVERSAL_FACING_RULES.S.universalVerdict, "pada_selective");
+  assert.equal(UNIVERSAL_FACING_RULES.W.universalVerdict, "pada_selective");
+  assert.equal(UNIVERSAL_FACING_RULES.SW.universalVerdict, "caution");
+  assert.equal(UNIVERSAL_FACING_RULES.SW.auspiciousPadas.length, 0);
+
+  // No personal Moolank/Bhagyank profile may recommend South-West as a main entrance facing
+  for (const profile of Object.values(NUMEROLOGY_PROFILES)) {
+    assert.equal(
+      profile.favorableDirections.includes("South-West"),
+      false,
+      `Numerology profile ${profile.number} must not recommend South-West main entrance facing`,
+    );
+    assert.ok(profile.personalZoneFocusEn.trim().length > 10);
+    assert.ok(profile.personalZoneFocusHi.trim().length > 10);
+  }
+
+  // Universal caution overrides personal Rahu (4) / Saturn (8) affinity on SW main entrances
+  const swForRahu = evaluateFacingAlignment("SW", 4, 8);
+  assert.equal(swForRahu.universalVerdict, "caution");
+  assert.equal(swForRahu.personalResonance, "universal_override");
+
+  // West entrance for Saturn (8) / Rahu (4) is pada-selective and personally harmonious
+  const westForSaturn = evaluateFacingAlignment("W", 8, 4);
+  assert.equal(westForSaturn.universalVerdict, "pada_selective");
+  assert.equal(westForSaturn.personalResonance, "harmonious");
+  assert.ok(westForSaturn.auspiciousPadas.length >= 2);
+
+  // Universal mode without DOB
+  const universalEast = evaluateFacingAlignment("E");
+  assert.equal(universalEast.universalVerdict, "auspicious");
+  assert.equal(universalEast.personalResonance, "universal_only");
+
+  // Universal Numerology Cycle: 2026-12-26 -> Universal Year 2026 = 1 (Sun), DOB 28-08 -> 1 + 8 + 1 = 10 -> 1
+  const cycle = calculateUniversalNumerologyCycle(new Date("2026-12-26T00:00:00Z"), 28, 8);
+  assert.equal(cycle.referenceYear, 2026);
+  assert.equal(cycle.universalYear, 1);
+  assert.equal(cycle.universalYearProfile.planetEn, "Sun (Surya)");
+  assert.equal(cycle.personalYear, 1);
+  assert.ok(cycle.alignmentNoteEn.trim().length > 15);
+  assert.ok(cycle.alignmentNoteHi.trim().length > 15);
+});
+
+test("Daily-blog ingestion service layer serves curated guides and safely stubs remote ingestion", () => {
+  const guides = listPublishedGuides();
+  assert.ok(guides.length >= 6);
+  assert.equal(
+    getPublishedGuideBySlug("45-devta-energy-field-basics")?.slug,
+    "45-devta-energy-field-basics",
+  );
+  assert.equal(getPublishedGuideBySlug("missing-slug"), null);
+
+  const status = getDailyBlogFeedStatus("en");
+  assert.equal(status.mode, "seeded_curated");
+  assert.equal(/site\.ts|NEXT_PUBLIC_|RAZORPAY_|Pending/i.test(status.publicNote), false);
+
+  const stubResult = ingestDailyBlogDraftStub({
+    slug: "daily-vastu-note",
+    titleEn: "Daily Vastu Note",
+    bodyEn: "Balanced North-East morning light.",
+  });
+  assert.equal(stubResult.accepted, false);
+  assert.equal(stubResult.mode, "stub_disabled");
+});
+
+test("Review fixes enforce PDP sticky dock coordination and Consultation 48-72 hr SLA alignment", () => {
+  const dockSource = readFileSync(
+    join(process.cwd(), "src", "components", "StickyActionDock.tsx"),
+    "utf8",
+  );
+  const pdpSource = readFileSync(
+    join(process.cwd(), "src", "components", "ProductDetailClient.tsx"),
+    "utf8",
+  );
+  const consultSource = readFileSync(
+    join(process.cwd(), "src", "components", "ConsultationClient.tsx"),
+    "utf8",
+  );
+
+  assert.ok(dockSource.includes("isPdpStickyActive"));
+  assert.ok(pdpSource.includes("setIsPdpStickyActive"));
+  assert.ok(consultSource.includes("48–72"));
+});
+
+// ---------------------------------------------------------------------------
+// P1 regression suite (docs/pre-commit-review.md P1-01 .. P1-06)
+// ---------------------------------------------------------------------------
+
+function readComponent(name: string): string {
+  return readFileSync(join(process.cwd(), "src", "components", name), "utf8");
+}
+
+test("[P1-01] PDP sticky tab bar follows the measured header height via --site-header-h", () => {
+  const header = readComponent("Header.tsx");
+  const pdp = readComponent("ProductDetailClient.tsx");
+  const css = readFileSync(join(process.cwd(), "src", "app", "globals.css"), "utf8");
+
+  assert.ok(header.includes("ResizeObserver"), "Header must observe its own rendered height");
+  assert.ok(header.includes("--site-header-h"), "Header must publish --site-header-h");
+  assert.ok(css.includes("--site-header-h"), "globals.css must declare a --site-header-h fallback");
+  assert.ok(pdp.includes("top-[var(--site-header-h)]"), "PDP tab bar must use the measured offset");
+  assert.equal(pdp.includes("top-[8.5rem]"), false, "Hardcoded 8.5rem offset must be gone");
+});
+
+test("[P1-02] Header brand wordmark never truncates and scales with viewport below 375px", () => {
+  const header = readComponent("Header.tsx");
+  const brandLine = header
+    .split(/\r?\n/)
+    .find((line) => line.includes("font-display") && line.includes("whitespace-nowrap"));
+  assert.ok(brandLine, "Brand wordmark span must stay whitespace-nowrap");
+  assert.equal(/\btruncate\b/.test(brandLine), false, "Brand wordmark must not use truncate");
+  assert.ok(/vw\)/.test(brandLine), "Brand wordmark must use viewport-relative sizing below 375px");
+
+  // Cart badge overlays the icon on mobile so the brand gets the reclaimed width
+  assert.ok(header.includes("absolute -right-1.5 -top-1.5"), "Mobile cart badge must overlay the icon");
+});
+
+test("[P1-03] Facing chips, mode switches, and PDP Devta chips meet the 44px touch target", () => {
+  for (const file of ["NumerologyClient.tsx", "CalculatorsSuite.tsx"]) {
+    const src = readComponent(file);
+    assert.equal(/\bmin-h-8\b/.test(src), false, `${file} still has a 32px (min-h-8) control`);
+  }
+
+  const pdp = readComponent("ProductDetailClient.tsx");
+  const chipStart = pdp.indexOf("linkedDevtas.slice(0, 5)");
+  const chipBlock = pdp.slice(chipStart, pdp.indexOf("</Link>", chipStart));
+  assert.ok(chipStart > 0 && chipBlock.includes("min-h-11"), "PDP Devta chips must be min-h-11");
+  assert.equal(chipBlock.includes("min-h-8"), false);
+});
+
+test("[P1-04] Consultation tier cards render unique DOM ids", () => {
+  const consult = readComponent("ConsultationClient.tsx");
+  assert.equal(consult.includes("id={svc.category}"), false, "Category ids collide (residential x2)");
+  assert.ok(consult.includes("id={svc.id}"));
+  const ids = CONSULTATION_SERVICES.map((s) => s.id);
+  assert.equal(new Set(ids).size, ids.length, "CONSULTATION_SERVICES ids must be unique");
+});
+
+test("[P1-05] Numerology math rejects NaN / invalid dates and computes calendar in IST", () => {
+  // Explicit RangeError instead of silent NaN or downstream TypeError
+  assert.throws(() => reduceToSingleDigit(Number.NaN), RangeError);
+  assert.throws(() => reduceToSingleDigit(Number.POSITIVE_INFINITY), RangeError);
+  assert.throws(() => calculateNumerology(Number.NaN, 8, 1985), RangeError);
+  assert.throws(() => calculateUniversalNumerologyCycle(new Date("invalid")), RangeError);
+  assert.throws(
+    () => calculateUniversalNumerologyCycle(new Date("2026-12-26T00:00:00Z"), Number.NaN, 8),
+    RangeError,
+  );
+  assert.throws(() => evaluateFacingAlignment("SW", Number.NaN), RangeError);
+  assert.throws(() => getIstCalendarParts(new Date("invalid")), RangeError);
+
+  // Existing behaviour preserved for valid inputs
+  assert.equal(reduceToSingleDigit(0), 9);
+  assert.equal(reduceToSingleDigit(-28), 1);
+
+  // 2026-12-31T18:45Z is 2027-01-01 00:15 IST -> must not drift back to 2026
+  assert.deepEqual(getIstCalendarParts(new Date("2026-12-31T18:45:00Z")), {
+    year: 2027,
+    month: 1,
+    day: 1,
+  });
+  // 05:29 IST boundary still the same IST day; 18:29Z is 23:59 IST
+  assert.deepEqual(getIstCalendarParts(new Date("2027-01-01T05:29:00+05:30")), {
+    year: 2027,
+    month: 1,
+    day: 1,
+  });
+  assert.deepEqual(getIstCalendarParts(new Date("2026-12-31T18:29:00Z")), {
+    year: 2026,
+    month: 12,
+    day: 31,
+  });
+
+  const newYearIst = calculateUniversalNumerologyCycle(
+    new Date("2027-01-01T00:15:00+05:30"),
+    28,
+    8,
+  );
+  assert.equal(newYearIst.referenceYear, 2027);
+  assert.equal(newYearIst.universalYear, 2); // 2+0+2+7 = 11 -> 2
+  assert.equal(newYearIst.universalDay, reduceToSingleDigit(1 + 1 + 2));
+
+  // Components must not compute "now" during render (static /numerology SSR vs hydration drift)
+  for (const file of ["CalculatorsSuite.tsx", "NumerologyClient.tsx"]) {
+    const src = readComponent(file);
+    assert.equal(
+      src.includes("calculateUniversalNumerologyCycle(new Date()"),
+      false,
+      `${file} must not call new Date() during render`,
+    );
+    assert.ok(src.includes("useClientReferenceDate"), `${file} must use the client reference date hook`);
+  }
+});
+
+test("[P1-06] PDP linked Devta chips deep-link the exact Devta cell on /tools", () => {
+  const pdp = readComponent("ProductDetailClient.tsx");
+  assert.ok(
+    pdp.includes("&devta=${cell.code}#devta-mandala"),
+    "PDP Devta chip href must carry &devta=${cell.code}",
   );
 });

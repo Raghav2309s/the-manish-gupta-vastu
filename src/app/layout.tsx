@@ -55,7 +55,7 @@ export default function RootLayout({
       lang="en"
       className={`${eczar.variable} ${manrope.variable} ${notoDevanagari.variable}`}
     >
-      <body className="font-sans antialiased bg-[#FAF7F2] text-[#13382C]">
+      <body className="font-sans antialiased bg-[#FAF7F2] text-[#13382C] selection:bg-[#13382C] selection:text-[#FAF7F2]">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-[#13382C] focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-[#FAF7F2]"

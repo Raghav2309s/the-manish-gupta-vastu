@@ -533,7 +533,11 @@ export interface NumerologyProfile {
   number: number;
   planetEn: string;
   planetHi: string;
+  /** Universal 32-Pada Vastu-safe main entrance facing directions (never SW). */
   favorableDirections: string[];
+  /** Personal work-desk, master cabin, or directional anchor zone. */
+  personalZoneFocusEn: string;
+  personalZoneFocusHi: string;
   luckyColors: string[];
   remedyItem: string;
   recommendedProductIds: string[];
@@ -545,6 +549,8 @@ export const NUMEROLOGY_PROFILES: Record<number, NumerologyProfile> = {
     planetEn: "Sun (Surya)",
     planetHi: "सूर्य (Sun)",
     favorableDirections: ["East", "North-East"],
+    personalZoneFocusEn: "East (Aryama · E3–E4) leadership cabin & morning solar axis",
+    personalZoneFocusHi: "पूर्व (अर्यमा · E3–E4) नेतृत्व केबिन एवं प्रातः सौर अक्ष",
     luckyColors: ["Warm Gold", "Saffron Copper", "Cream"],
     remedyItem: "1 Mukhi / Copper Sun Yantra",
     recommendedProductIds: ["brass-shree-yantra", "copper-vastu-strip"],
@@ -553,7 +559,9 @@ export const NUMEROLOGY_PROFILES: Record<number, NumerologyProfile> = {
     number: 2,
     planetEn: "Moon (Chandra)",
     planetHi: "चंद्र (Moon)",
-    favorableDirections: ["North-West", "North"],
+    favorableDirections: ["North", "North-East"],
+    personalZoneFocusEn: "North Water balance & organized North-West support desk",
+    personalZoneFocusHi: "उत्तर जल संतुलन एवं व्यवस्थित वायव्य सहयोग डेस्क",
     luckyColors: ["Pure Alabaster", "Pearl Cream", "Silver"],
     remedyItem: "2 Mukhi Rudraksha / Silver Moon Anchor",
     recommendedProductIds: ["kamdhenu-cow-1kg", "aluminium-vastu-strip"],
@@ -563,6 +571,8 @@ export const NUMEROLOGY_PROFILES: Record<number, NumerologyProfile> = {
     planetEn: "Jupiter (Guru)",
     planetHi: "बृहस्पति / गुरु (Jupiter)",
     favorableDirections: ["North-East", "East"],
+    personalZoneFocusEn: "North-East (Ishanya) study, advisory desk & altar clarity",
+    personalZoneFocusHi: "ईशान कोण अध्ययन, परामर्श डेस्क एवं पूजा स्पष्टता",
     luckyColors: ["Muted Brass Gold", "Haldi Yellow", "Warm Cream"],
     remedyItem: "5 Mukhi Rudraksha & Brass Shree Yantra",
     recommendedProductIds: ["brass-shree-yantra", "kamdhenu-cow-1kg"],
@@ -571,7 +581,9 @@ export const NUMEROLOGY_PROFILES: Record<number, NumerologyProfile> = {
     number: 4,
     planetEn: "Rahu",
     planetHi: "राहु (Rahu)",
-    favorableDirections: ["South-West", "West"],
+    favorableDirections: ["West", "North"],
+    personalZoneFocusEn: "West (W3–W4) entrance; keep SW solid for master cabin (never SW door)",
+    personalZoneFocusHi: "पश्चिम (W3–W4) प्रवेश; नैऋत्य को ठोस केबिन हेतु रखें (SW मुख्य द्वार नहीं)",
     luckyColors: ["Earthy Grey", "Smoky Sandstone", "Off-White"],
     remedyItem: "8 Mukhi Rudraksha / Brass Owl Protection",
     recommendedProductIds: ["brass-owl-idol", "brass-vastu-strip"],
@@ -580,7 +592,9 @@ export const NUMEROLOGY_PROFILES: Record<number, NumerologyProfile> = {
     number: 5,
     planetEn: "Mercury (Budha)",
     planetHi: "बुध (Mercury)",
-    favorableDirections: ["North", "North-East"],
+    favorableDirections: ["North", "East"],
+    personalZoneFocusEn: "North (Bhallat · Soma) commerce, accounts & communication desk",
+    personalZoneFocusHi: "उत्तर (भल्लाट · सोम) व्यापार, लेखा एवं संवाद डेस्क",
     luckyColors: ["Deep Temple Emerald", "Pastel Green", "Ivory"],
     remedyItem: "4 Mukhi Rudraksha & Kuber Ji 8\" Brass",
     recommendedProductIds: ["kuber-ji-brass-8in", "brass-shree-yantra"],
@@ -589,7 +603,9 @@ export const NUMEROLOGY_PROFILES: Record<number, NumerologyProfile> = {
     number: 6,
     planetEn: "Venus (Shukra)",
     planetHi: "शुक्र (Venus)",
-    favorableDirections: ["South-East", "North"],
+    favorableDirections: ["North", "East"],
+    personalZoneFocusEn: "South-East warm creative studio paired with North/East entrance",
+    personalZoneFocusHi: "आग्नेय सृजनात्मक कार्यक्षेत्र तथा उत्तर/पूर्व मुख्य प्रवेश",
     luckyColors: ["Pure White", "Warm Rose Ivory", "Light Silver"],
     remedyItem: "6 Mukhi Rudraksha & Shree Yantra",
     recommendedProductIds: ["brass-shree-yantra", "kuber-ji-brass-8in"],
@@ -598,7 +614,9 @@ export const NUMEROLOGY_PROFILES: Record<number, NumerologyProfile> = {
     number: 7,
     planetEn: "Ketu",
     planetHi: "केतु (Ketu)",
-    favorableDirections: ["North-East", "North-West"],
+    favorableDirections: ["North-East", "North"],
+    personalZoneFocusEn: "North-East contemplative research corner & calm West storage",
+    personalZoneFocusHi: "ईशान शोध/चिंतन क्षेत्र एवं शांत पश्चिम भंडारण",
     luckyColors: ["Muted Sandstone", "Soft Sage", "Ivory"],
     remedyItem: "9 Mukhi Rudraksha & Brass Owl Idol",
     recommendedProductIds: ["brass-owl-idol", "kamdhenu-cow-1kg"],
@@ -607,7 +625,9 @@ export const NUMEROLOGY_PROFILES: Record<number, NumerologyProfile> = {
     number: 8,
     planetEn: "Saturn (Shani)",
     planetHi: "शनि (Saturn)",
-    favorableDirections: ["West", "South-West"],
+    favorableDirections: ["West", "North"],
+    personalZoneFocusEn: "West (Sugreev · Pushpdant) gains & SW heavy machinery/anchor mass",
+    personalZoneFocusHi: "पश्चिम (सुग्रीव · पुष्पदंत) लाभ पद एवं नैऋत्य भारी स्थिरता क्षेत्र",
     luckyColors: ["Deep Emerald", "Slate Blue", "Muted Charcoal"],
     remedyItem: "7 Mukhi Rudraksha & Iron/Brass Alignment",
     recommendedProductIds: ["kuber-ji-brass-8in", "brass-vastu-strip"],
@@ -616,7 +636,9 @@ export const NUMEROLOGY_PROFILES: Record<number, NumerologyProfile> = {
     number: 9,
     planetEn: "Mars (Mangala)",
     planetHi: "मंगल (Mars)",
-    favorableDirections: ["South", "South-East"],
+    favorableDirections: ["South", "East"],
+    personalZoneFocusEn: "South (S3–S4 Vitatha · Grihakshat) execution cabin & SE fire balance",
+    personalZoneFocusHi: "दक्षिण (S3–S4 वितथ · गृहक्षत) कार्य-केबिन एवं आग्नेय अग्नि संतुलन",
     luckyColors: ["Terracotta Copper", "Warm Coral", "Sandstone"],
     remedyItem: "3 Mukhi Rudraksha & Copper Remedy Strip",
     recommendedProductIds: ["copper-vastu-strip", "brass-shree-yantra"],
@@ -624,6 +646,9 @@ export const NUMEROLOGY_PROFILES: Record<number, NumerologyProfile> = {
 };
 
 export function reduceToSingleDigit(value: number): number {
+  if (!Number.isFinite(value)) {
+    throw new RangeError("Expected a finite number for numerology reduction");
+  }
   let current = Math.abs(Math.trunc(value));
   if (current === 0) return 9;
   while (current > 9) {
@@ -642,6 +667,9 @@ export interface NumerologyResult {
 }
 
 export function calculateNumerology(day: number, month: number, year: number): NumerologyResult {
+  if (!Number.isFinite(day) || !Number.isFinite(month) || !Number.isFinite(year)) {
+    throw new RangeError("Expected finite day, month, and year numbers");
+  }
   const moolank = reduceToSingleDigit(day);
   const allDigits = `${Math.abs(Math.trunc(day))}${Math.abs(Math.trunc(month))}${Math.abs(Math.trunc(year))}`;
   const digitSum = allDigits.split("").reduce((acc, d) => acc + Number(d), 0);
@@ -711,6 +739,9 @@ export function evaluatePropertyNumberHarmony(
   moolank: number,
   bhagyank: number,
 ): PropertyNumberHarmony | null {
+  if (!Number.isFinite(moolank) || !Number.isFinite(bhagyank)) {
+    throw new RangeError("Expected finite moolank and bhagyank numbers");
+  }
   const cleanInput = rawUnitLabel.trim().toUpperCase();
   const tokens = cleanInput.replace(/[^A-Z0-9]/g, "");
   if (!tokens) return null;
@@ -778,5 +809,394 @@ export function evaluatePropertyNumberHarmony(
     summaryHi,
     tuningTipEn,
     tuningTipHi,
+  };
+}
+
+export type UniversalFacingVerdict = "auspicious" | "pada_selective" | "caution";
+
+export interface UniversalFacingRule {
+  facing: Vastu8Direction;
+  labelEn: string;
+  labelHi: string;
+  universalVerdict: UniversalFacingVerdict;
+  auspiciousPadas: string[];
+  cautionPadas: string[];
+   favoredNumbers: number[];
+  universalSummaryEn: string;
+  universalSummaryHi: string;
+  remedyEn: string;
+  remedyHi: string;
+  recommendedProductIds: string[];
+}
+
+export const UNIVERSAL_FACING_RULES: Record<Vastu8Direction, UniversalFacingRule> = {
+  N: {
+    facing: "N",
+    labelEn: "North (Uttar)",
+    labelHi: "उत्तर (Uttar)",
+    universalVerdict: "auspicious",
+    auspiciousPadas: ["N4 (Bhallat)", "N5 (Soma)"],
+    cautionPadas: ["N1 (Roga)", "N2 (Naga)", "N6 (Bhujag)"],
+    favoredNumbers: [2, 4, 5, 6, 7, 8],
+    universalSummaryEn:
+      "Universally auspicious magnetic Water axis supporting steady career inflows and liquidity when placed in N3–N5 central-north padas.",
+    universalSummaryHi:
+      "सार्वभौमिक रूप से शुभ जल/कुबेर अक्ष — मध्य-उत्तर के N3–N5 (भल्लाट/सोम) पदों में मुख्य द्वार व्यापार व अवसरों को बल देता है।",
+    remedyEn:
+      "Keep North entrance free of red paint/shoe clutter; anchor North shelf with Kuber Ji 8″ Brass.",
+    remedyHi:
+      "उत्तर प्रवेश को लाल रंग व जूते-चप्पल से मुक्त रखें; उत्तर शेल्फ पर पीतल कुबेर जी स्थापित करें।",
+    recommendedProductIds: ["kuber-ji-brass-8in", "aluminium-vastu-strip"],
+  },
+  NE: {
+    facing: "NE",
+    labelEn: "North-East (Ishanya)",
+    labelHi: "ईशान (North-East)",
+    universalVerdict: "auspicious",
+    auspiciousPadas: ["N8 (Diti)", "E3 (Jayant)"],
+    cautionPadas: ["E1 (Sikhi — extreme corner fire point)"],
+    favoredNumbers: [1, 2, 3, 7],
+    universalSummaryEn:
+      "High-clarity morning solar sector; calm and auspicious in N8/E2–E3 provided the exact diagonal corner point (E1 Sikhi) is not punctured by heavy gates.",
+    universalSummaryHi:
+      "उच्च मानसिक स्पष्टता का प्रातः सौर क्षेत्र; कोने के अग्नि बिंदु (E1 शिखी) को छोड़कर N8/E3 के पास प्रवेश शुभ व शांत रहता है।",
+    remedyEn:
+      "Keep threshold light and uncluttered; place Meru Brass Shree Yantra in the dry NE altar.",
+    remedyHi:
+      "प्रवेश को हल्का व स्वच्छ रखें तथा ईशान पूजा स्थान में मेरू पीतल श्री यंत्र स्थापित करें।",
+    recommendedProductIds: ["brass-shree-yantra", "aluminium-vastu-strip"],
+  },
+  E: {
+    facing: "E",
+    labelEn: "East (Purva)",
+    labelHi: "पूर्व (Purva)",
+    universalVerdict: "auspicious",
+    auspiciousPadas: ["E3 (Jayant)", "E4 (Mahendra)"],
+    cautionPadas: ["E7 (Bhrisha)", "E8 (Aakash)"],
+    favoredNumbers: [1, 3, 5, 6, 9],
+    universalSummaryEn:
+      "Universally auspicious Prana & Aditya sunrise axis; E3 (Jayant) and E4 (Mahendra) support civic authority, vitality, and social goodwill.",
+    universalSummaryHi:
+      "सार्वभौमिक रूप से शुभ सूर्योदय अक्ष; E3 (जयंत) और E4 (महेंद्र) पद स्वास्थ्य, प्रतिष्ठा व सामाजिक जुड़ाव को पोषित करते हैं।",
+    remedyEn:
+      "Ensure bright morning airflow; if door shifts toward E7–E8, balance threshold with a Copper Vastu Strip.",
+    remedyHi:
+      "प्रातः प्रकाश का प्रवाह खुला रखें; यदि द्वार E7–E8 की ओर खिसका हो तो तांबे की वास्तु पट्टी लगाएं।",
+    recommendedProductIds: ["copper-vastu-strip", "kamdhenu-cow-1kg"],
+  },
+  SE: {
+    facing: "SE",
+    labelEn: "South-East (Agneya)",
+    labelHi: "आग्नेय (South-East)",
+    universalVerdict: "caution",
+    auspiciousPadas: [],
+    cautionPadas: ["E8 (Aakash)", "S1 (Anil)"],
+    favoredNumbers: [],
+    universalSummaryEn:
+      "Universal caution diagonal Fire corner (E8/S1): direct corner doors trigger friction or rushed expenses unless shifted into S2–S4 or sealed.",
+    universalSummaryHi:
+      "सार्वभौमिक सावधानी वाला आग्नेय कोना (E8/S1): सीधा कोणीय द्वार अनावश्यक खर्च व तनाव बढ़ाता है, इसे बिना तोड़फोड़ तांबा पट्टी से संतुलित करें।",
+    remedyEn:
+      "Seal threshold flush with a 99.9% Electrolytic Copper Vastu Strip and avoid blue/black mats at the door.",
+    remedyHi:
+      "दहलीज पर शुद्ध तांबे की वास्तु पट्टी समतल लगाएं और दरवाजे पर नीले/काले पायदान से बचें।",
+    recommendedProductIds: ["copper-vastu-strip", "kamdhenu-cow-1kg"],
+  },
+  S: {
+    facing: "S",
+    labelEn: "South (Dakshin)",
+    labelHi: "दक्षिण (Dakshin)",
+    universalVerdict: "pada_selective",
+    auspiciousPadas: ["S2 (Pusha)", "S3 (Vitatha)", "S4 (Grihakshat)"],
+    cautionPadas: ["S5 (Yama)", "S6 (Gandharva)", "S7 (Bhringraj)", "S8 (Mrigah)"],
+    favoredNumbers: [9],
+    universalSummaryEn:
+      "Pada-selective: South is NOT universally bad—S3 (Vitatha) & S4 (Grihakshat) thrive for retail and manufacturing, whereas S5–S8 require strict sealing.",
+    universalSummaryHi:
+      "पद-आधारित परिणाम: पूरी दक्षिण दिशा अशुभ नहीं होती — S3 (वितथ) व S4 (गृहक्षत) व्यापार/उद्योग में श्रेष्ठ हैं, जबकि S5–S8 में दहलीज सीलिंग आवश्यक है।",
+    remedyEn:
+      "Verify exact compass degree from Brahmasthan; seal S5–S8 doors with a Copper or Brass threshold strip.",
+    remedyHi:
+      "ब्रह्मस्थान से सटीक डिग्री जांचें; यदि द्वार S5–S8 में हो तो तांबा/पीतल दहलीज पट्टी से संतुलित करें।",
+    recommendedProductIds: ["copper-vastu-strip", "brass-vastu-strip"],
+  },
+  SW: {
+    facing: "SW",
+    labelEn: "South-West (Nairutya)",
+    labelHi: "नैऋत्य (South-West)",
+    universalVerdict: "caution",
+    auspiciousPadas: [],
+    cautionPadas: ["S7 (Bhringraj)", "S8 (Mrigah)", "W1 (Pitra)", "W2 (Dauwarik)"],
+    favoredNumbers: [],
+    universalSummaryEn:
+      "Universal 32-Pada caution for ALL birth numbers: South-West stores Earth stability and leaks financial/family grounding when opened as a main entrance.",
+    universalSummaryHi:
+      "सभी मूलांकों के लिए सार्वभौमिक सावधानी: नैऋत्य (S7–W2) पृथ्वी स्थिरता का संचय क्षेत्र है; यहां मुख्य द्वार किसी भी जन्म-अंक के लिए अनुशंसित नहीं है।",
+    remedyEn:
+      "Zero demolition: embed a heavy-gauge Brass Vastu Strip + 45-Devta Panchdhatu Rods at the SW threshold and activate NE clarity.",
+    remedyHi:
+      "बिना तोड़फोड़: नैऋत्य दहलीज में ठोस पीतल वास्तु पट्टी व पंचधातु रॉड लगाएं तथा ईशान कोण को स्वच्छ व सक्रिय रखें।",
+    recommendedProductIds: ["brass-vastu-strip", "panchdhatu-vastu-rods"],
+  },
+  W: {
+    facing: "W",
+    labelEn: "West (Paschim)",
+    labelHi: "पश्चिम (Paschim)",
+    universalVerdict: "pada_selective",
+    auspiciousPadas: ["W3 (Sugreev)", "W4 (Pushpdant)"],
+    cautionPadas: ["W1 (Pitra)", "W6 (Asur)", "W7 (Shosha)", "W8 (Papyakshma)"],
+    favoredNumbers: [4, 8],
+    universalSummaryEn:
+      "Pada-selective Gains axis: W3 (Sugreev) and W4 (Pushpdant) deliver durable commercial profits and study focus, especially for Saturn/Rahu/Mercury profiles.",
+    universalSummaryHi:
+      "पद-आधारित लाभ अक्ष: W3 (सुग्रीव) और W4 (पुष्पदंत) स्थायी व्यापारिक लाभ व एकाग्रता देते हैं, जबकि W6–W8 में पीतल पट्टी संतुलन आवश्यक है।",
+    remedyEn:
+      "Confirm W3–W4 degree alignment; if shifted toward W1 or W6–W8, seal threshold with a Brass Vastu Strip.",
+    remedyHi:
+      "W3–W4 डिग्री की पुष्टि करें; यदि द्वार W1 या W6–W8 में हो तो पीतल वास्तु पट्टी से दहलीज संतुलित करें।",
+    recommendedProductIds: ["brass-vastu-strip", "brass-owl-idol"],
+  },
+  NW: {
+    facing: "NW",
+    labelEn: "North-West (Vayavya)",
+    labelHi: "वायव्य (North-West)",
+    universalVerdict: "caution",
+    auspiciousPadas: [],
+    cautionPadas: ["W8 (Papyakshma)", "N1 (Roga)", "N2 (Naga)"],
+    favoredNumbers: [],
+    universalSummaryEn:
+      "Diagonal Air/Space corner (W8/N1): suitable for finished-goods dispatch bays in factories, but residential main doors here require grounding to prevent restlessness.",
+    universalSummaryHi:
+      "वायव्य कोणीय क्षेत्र (W8/N1): फैक्ट्री माल-प्रेषण (डिस्पैच) हेतु उपयोगी, किंतु आवासीय मुख्य द्वार होने पर अस्थिरता रोकने हेतु धातु संतुलन आवश्यक है।",
+    remedyEn:
+      "Stabilize threshold with Brass/Aluminium strip and place Brass Owl Idol on an organized NW console.",
+    remedyHi:
+      "दहलीज पर पीतल/एल्युमिनियम पट्टी लगाएं और व्यवस्थित वायव्य शेल्फ पर पीतल उल्लू स्थापित करें।",
+    recommendedProductIds: ["brass-owl-idol", "aluminium-vastu-strip"],
+  },
+};
+
+export type PersonalFacingResonance =
+  | "universal_only"
+  | "universal_override"
+  | "harmonious"
+  | "neutral"
+  | "needs_tuning";
+
+export interface FacingAlignmentEvaluation {
+  facing: Vastu8Direction;
+  labelEn: string;
+  labelHi: string;
+  universalVerdict: UniversalFacingVerdict;
+  auspiciousPadas: string[];
+  cautionPadas: string[];
+  personalResonance: PersonalFacingResonance;
+  headlineEn: string;
+  headlineHi: string;
+  guidanceEn: string;
+  guidanceHi: string;
+  remedyEn: string;
+  remedyHi: string;
+  recommendedProductIds: string[];
+}
+
+/**
+ * Evaluates a property/entrance facing under Universal 32-Pada Vastu geometry first,
+ * then overlays optional Moolank & Bhagyank birth-number resonance.
+ * Universal caution zones (SW, SE, NW corners) NEVER flip to auspicious via personal numbers.
+ */
+export function evaluateFacingAlignment(
+  facing: Vastu8Direction,
+  moolank?: number,
+  bhagyank?: number,
+): FacingAlignmentEvaluation {
+  if (
+    (moolank !== undefined && !Number.isFinite(moolank)) ||
+    (bhagyank !== undefined && !Number.isFinite(bhagyank))
+  ) {
+    throw new RangeError("Expected finite moolank and bhagyank numbers when provided");
+  }
+  const rule = UNIVERSAL_FACING_RULES[facing];
+
+  if (moolank === undefined) {
+    return {
+      facing,
+      labelEn: rule.labelEn,
+      labelHi: rule.labelHi,
+      universalVerdict: rule.universalVerdict,
+      auspiciousPadas: rule.auspiciousPadas,
+      cautionPadas: rule.cautionPadas,
+      personalResonance: "universal_only",
+      headlineEn:
+        rule.universalVerdict === "auspicious"
+          ? `${rule.labelEn}: Universally Auspicious Entrance Sector`
+          : rule.universalVerdict === "pada_selective"
+            ? `${rule.labelEn}: Auspicious Only in Specific 32-Pada Windows`
+            : `${rule.labelEn}: Universal Caution Corner — Seal Without Demolition`,
+      headlineHi:
+        rule.universalVerdict === "auspicious"
+          ? `${rule.labelHi}: सार्वभौमिक रूप से शुभ प्रवेश क्षेत्र`
+          : rule.universalVerdict === "pada_selective"
+            ? `${rule.labelHi}: चयनित 32-पद डिग्री में ही शुभ`
+            : `${rule.labelHi}: सार्वभौमिक सावधानी क्षेत्र — बिना तोड़फोड़ संतुलन आवश्यक`,
+      guidanceEn: rule.universalSummaryEn,
+      guidanceHi: rule.universalSummaryHi,
+      remedyEn: rule.remedyEn,
+      remedyHi: rule.remedyHi,
+      recommendedProductIds: rule.recommendedProductIds,
+    };
+  }
+
+  const normM = reduceToSingleDigit(moolank);
+  const normB = bhagyank !== undefined ? reduceToSingleDigit(bhagyank) : normM;
+  const mProfile = NUMEROLOGY_PROFILES[normM];
+
+  if (rule.universalVerdict === "caution") {
+    return {
+      facing,
+      labelEn: rule.labelEn,
+      labelHi: rule.labelHi,
+      universalVerdict: "caution",
+      auspiciousPadas: rule.auspiciousPadas,
+      cautionPadas: rule.cautionPadas,
+      personalResonance: "universal_override",
+      headlineEn: `${rule.labelEn}: Universal 32-Pada Caution Overrides Personal Number ${normM}`,
+      headlineHi: `${rule.labelHi}: सार्वभौमिक 32-पद नियम मूलांक ${normM} पर प्राथमिकता रखता है`,
+      guidanceEn: `${rule.universalSummaryEn} Even for Moolank ${normM} (${mProfile.planetEn}), prefer ${mProfile.favorableDirections.join(" or ")} for main entrances and reserve ${facing} for non-door functional zoning.`,
+      guidanceHi: `${rule.universalSummaryHi} मूलांक ${normM} (${mProfile.planetHi}) के लिए भी मुख्य द्वार हेतु ${mProfile.favorableDirections.join(" या ")} चुनें; ${facing} द्वार होने पर बिना तोड़फोड़ दहलीज सील करें।`,
+      remedyEn: rule.remedyEn,
+      remedyHi: rule.remedyHi,
+      recommendedProductIds: rule.recommendedProductIds,
+    };
+  }
+
+  const matchesMoolank = rule.favoredNumbers.includes(normM);
+  const matchesBhagyank = rule.favoredNumbers.includes(normB);
+  const personalResonance: PersonalFacingResonance =
+    matchesMoolank || matchesBhagyank
+      ? "harmonious"
+      : rule.universalVerdict === "auspicious"
+        ? "neutral"
+        : "needs_tuning";
+
+  return {
+    facing,
+    labelEn: rule.labelEn,
+    labelHi: rule.labelHi,
+    universalVerdict: rule.universalVerdict,
+    auspiciousPadas: rule.auspiciousPadas,
+    cautionPadas: rule.cautionPadas,
+    personalResonance,
+    headlineEn:
+      personalResonance === "harmonious"
+        ? `${rule.labelEn}: Strong Universal & Personal (Moolank ${normM} / Bhagyank ${normB}) Alignment`
+        : personalResonance === "neutral"
+          ? `${rule.labelEn}: Universally Supportive & Steady for Moolank ${normM}`
+          : `${rule.labelEn}: Pada-Selective Sector — Verify Degree & Tune for Moolank ${normM}`,
+    headlineHi:
+      personalResonance === "harmonious"
+        ? `${rule.labelHi}: सार्वभौमिक वास्तु एवं मूलांक ${normM} / भाग्यांक ${normB} का श्रेष्ठ सामंजस्य`
+        : personalResonance === "neutral"
+          ? `${rule.labelHi}: सार्वभौमिक रूप से शुभ एवं मूलांक ${normM} के लिए संतुलित`
+          : `${rule.labelHi}: पद-आधारित क्षेत्र — डिग्री सत्यापित करें व मूलांक ${normM} हेतु संतुलन रखें`,
+    guidanceEn: `${rule.universalSummaryEn} Target ${rule.auspiciousPadas.join(", ")} from your property's Brahmasthan.`,
+    guidanceHi: `${rule.universalSummaryHi} ब्रह्मस्थान से ${rule.auspiciousPadas.join(", ")} डिग्री की पुष्टि करें।`,
+    remedyEn: rule.remedyEn,
+    remedyHi: rule.remedyHi,
+    recommendedProductIds: rule.recommendedProductIds,
+  };
+}
+
+export interface UniversalNumerologyCycle {
+  referenceYear: number;
+  universalYear: number;
+  universalYearProfile: NumerologyProfile;
+  universalDay: number;
+  universalDayProfile: NumerologyProfile;
+  personalYear: number | null;
+  personalYearProfile: NumerologyProfile | null;
+  alignmentNoteEn: string;
+  alignmentNoteHi: string;
+}
+
+/**
+ * Computes Universal Year & Universal Day numbers from a reference date,
+ * plus optional Personal Year resonance when birth day & month are provided.
+ */
+const IST_UTC_OFFSET_MS = (5 * 60 + 30) * 60 * 1000; // Asia/Kolkata (UTC+05:30, no DST)
+
+/**
+ * Extracts calendar year, month (1-12), and day (1-31) in Asia/Kolkata (IST)
+ * so midnight-to-05:29 IST timestamps never drift back to the prior UTC day/year.
+ */
+export function getIstCalendarParts(date: Date): { year: number; month: number; day: number } {
+  if (!(date instanceof Date) || !Number.isFinite(date.getTime())) {
+    throw new RangeError("Expected a valid Date for Asia/Kolkata calendar calculation");
+  }
+  const istShifted = new Date(date.getTime() + IST_UTC_OFFSET_MS);
+  return {
+    year: istShifted.getUTCFullYear(),
+    month: istShifted.getUTCMonth() + 1,
+    day: istShifted.getUTCDate(),
+  };
+}
+
+export function calculateUniversalNumerologyCycle(
+  referenceDate: Date = new Date(),
+  birthDay?: number,
+  birthMonth?: number,
+): UniversalNumerologyCycle {
+  if (
+    (birthDay !== undefined && !Number.isFinite(birthDay)) ||
+    (birthMonth !== undefined && !Number.isFinite(birthMonth)) ||
+    (birthDay === undefined) !== (birthMonth === undefined)
+  ) {
+    throw new RangeError("Expected finite birthDay and birthMonth numbers when provided");
+  }
+
+  const { year: referenceYear, month: refMonth, day: refDay } = getIstCalendarParts(referenceDate);
+
+  const universalYear = reduceToSingleDigit(referenceYear);
+  const universalYearProfile = NUMEROLOGY_PROFILES[universalYear];
+
+  const universalDay = reduceToSingleDigit(
+    reduceToSingleDigit(refDay) + reduceToSingleDigit(refMonth) + universalYear,
+  );
+  const universalDayProfile = NUMEROLOGY_PROFILES[universalDay];
+
+  if (birthDay === undefined || birthMonth === undefined) {
+    return {
+      referenceYear,
+      universalYear,
+      universalYearProfile,
+      universalDay,
+      universalDayProfile,
+      personalYear: null,
+      personalYearProfile: null,
+      alignmentNoteEn: `Universal Year ${referenceYear} vibrates to ${universalYear} (${universalYearProfile.planetEn}), favoring ${universalYearProfile.favorableDirections.join(" & ")} clarity.`,
+      alignmentNoteHi: `सार्वभौमिक वर्ष ${referenceYear} का अंक ${universalYear} (${universalYearProfile.planetHi}) है, जो ${universalYearProfile.favorableDirections.join(" व ")} दिशा की स्पष्टता को सहारा देता है।`,
+    };
+  }
+
+  const personalYear = reduceToSingleDigit(
+    reduceToSingleDigit(birthDay) + reduceToSingleDigit(birthMonth) + universalYear,
+  );
+  const personalYearProfile = NUMEROLOGY_PROFILES[personalYear];
+  const friendly = FRIENDLY_NUMBERS[universalYear]?.includes(personalYear) ?? false;
+
+  return {
+    referenceYear,
+    universalYear,
+    universalYearProfile,
+    universalDay,
+    universalDayProfile,
+    personalYear,
+    personalYearProfile,
+    alignmentNoteEn: friendly
+      ? `${referenceYear} Universal Year ${universalYear} (${universalYearProfile.planetEn}) harmonizes smoothly with your Personal Year ${personalYear} (${personalYearProfile.planetEn})—keep ${personalYearProfile.favorableDirections[0]} clutter-free.`
+      : `${referenceYear} Universal Year ${universalYear} (${universalYearProfile.planetEn}) paces your Personal Year ${personalYear} (${personalYearProfile.planetEn})—prioritize steady execution and clean ${personalYearProfile.favorableDirections[0]} zoning.`,
+    alignmentNoteHi: friendly
+      ? `सार्वभौमिक वर्ष ${referenceYear} (अंक ${universalYear} · ${universalYearProfile.planetHi}) आपके व्यक्तिगत वर्ष ${personalYear} (${personalYearProfile.planetHi}) के अनुकूल है — ${personalYearProfile.favorableDirections[0]} क्षेत्र स्वच्छ रखें।`
+      : `सार्वभौमिक वर्ष ${referenceYear} (अंक ${universalYear} · ${universalYearProfile.planetHi}) और व्यक्तिगत वर्ष ${personalYear} (${personalYearProfile.planetHi}) में धैर्यपूर्ण अनुशासन एवं ${personalYearProfile.favorableDirections[0]} संतुलन लाभकारी है।`,
   };
 }

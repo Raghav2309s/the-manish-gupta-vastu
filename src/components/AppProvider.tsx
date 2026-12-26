@@ -36,6 +36,8 @@ interface AppContextValue {
   inquiry: InquiryState;
   openInquiry: (subject: string, summary: string) => void;
   closeInquiry: () => void;
+  isPdpStickyActive: boolean;
+  setIsPdpStickyActive: (active: boolean) => void;
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
@@ -48,6 +50,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [cartMap, setCartMap] = useState<Record<string, number>>({});
   const [hydrated, setHydrated] = useState(false);
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isPdpStickyActive, setIsPdpStickyActive] = useState(false);
   const [inquiry, setInquiry] = useState<InquiryState>({
     open: false,
     subject: "",
@@ -185,6 +188,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         inquiry,
         openInquiry,
         closeInquiry,
+        isPdpStickyActive,
+        setIsPdpStickyActive,
       }}
     >
       {children}

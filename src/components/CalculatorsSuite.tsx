@@ -19,6 +19,8 @@ import {
 import {
   calculateAyadiShadvarga,
   calculateNumerology,
+  calculateUniversalNumerologyCycle,
+  evaluateFacingAlignment,
   evaluateZoneColor,
   HOME_CHECKLIST_QUESTIONS,
   PANCH_TATVA_META,
@@ -29,6 +31,7 @@ import {
   type HomeChecklistAnswers,
   type PanchTatva,
   type RoomType,
+  type Vastu8Direction,
   type VastuZone,
 } from "@/lib/vastu-math";
 import { REMEDY_PRODUCTS } from "@/data/catalog";
@@ -37,6 +40,7 @@ import {
   type CalculatorDisclaimerKey,
 } from "@/data/disclaimers-checklists";
 import { useApp } from "@/components/AppProvider";
+import { useClientReferenceDate } from "@/lib/use-client-date";
 
 const DEFAULT_ANSWERS: HomeChecklistAnswers = {
   mainEntrance: "NE",
@@ -50,6 +54,13 @@ const DEFAULT_ANSWERS: HomeChecklistAnswers = {
 };
 
 const ROOM_TYPES: RoomType[] = ["Bedroom", "Kitchen", "Toilet", "Mandir", "Office"];
+const ROOM_TYPE_LABELS_HI: Record<RoomType, string> = {
+  Bedroom: "बेडरूम",
+  Kitchen: "रसोई",
+  Toilet: "शौचालय",
+  Mandir: "पूजा घर",
+  Office: "ऑफिस / केबिन",
+};
 
 type ProjectSpaceType = "home" | "office" | "plot" | "factory";
 
@@ -196,15 +207,42 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
   const [answers, setAnswers] = useState<HomeChecklistAnswers>(DEFAULT_ANSWERS);
   const homeScoreResult = useMemo(() => scoreHomeVastuChecklist(answers), [answers]);
 
-  // 4. Moolank & Bhagyank State
+  // 4. Moolank & Bhagyank + Universal Cycle State
   const [dob, setDob] = useState("1985-08-28");
-  const numerologyResult = useMemo(() => {
+  const referenceDate = useClientReferenceDate();
+  const parsedDob = useMemo(() => {
     const parts = dob.split("-").map(Number);
-    const year = parts[0] || 1990;
-    const month = parts[1] || 1;
-    const day = parts[2] || 1;
-    return calculateNumerology(day, month, year);
+    return {
+      year: Number.isFinite(parts[0]) && parts[0] > 0 ? parts[0] : 1990,
+      month: Number.isFinite(parts[1]) && parts[1] >= 1 && parts[1] <= 12 ? parts[1] : 1,
+      day: Number.isFinite(parts[2]) && parts[2] >= 1 && parts[2] <= 31 ? parts[2] : 1,
+    };
   }, [dob]);
+
+  const numerologyResult = useMemo(
+    () => calculateNumerology(parsedDob.day, parsedDob.month, parsedDob.year),
+    [parsedDob],
+  );
+
+  const universalCycle = useMemo(
+    () => calculateUniversalNumerologyCycle(referenceDate, parsedDob.day, parsedDob.month),
+    [referenceDate, parsedDob],
+  );
+
+  // 5. Universal vs Personal Entrance Facing State
+  const [entranceFacing, setEntranceFacing] = useState<Vastu8Direction>("E");
+  const [facingOverlayDob, setFacingOverlayDob] = useState(true);
+  const facingEval = useMemo(
+    () =>
+      facingOverlayDob
+        ? evaluateFacingAlignment(
+            entranceFacing,
+            numerologyResult.moolank,
+            numerologyResult.bhagyank,
+          )
+        : evaluateFacingAlignment(entranceFacing),
+    [entranceFacing, facingOverlayDob, numerologyResult.moolank, numerologyResult.bhagyank],
+  );
 
   const productById = (id: string) => REMEDY_PRODUCTS.find((p) => p.id === id);
 
@@ -250,7 +288,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
                         : "border-[#E5DEC9] bg-[#FAF7F2] text-[#13382C] hover:border-[#C26D2D]"
                     }`}
                   >
-                    {r}
+                    {locale === "hi" ? ROOM_TYPE_LABELS_HI[r] : r}
                   </button>
                 ))}
               </div>
@@ -273,7 +311,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
                     onClick={() => setZoneGridMode("8")}
                     data-testid="zone-mode-8"
                     aria-pressed={zoneGridMode === "8"}
-                    className={`min-h-8 rounded-md px-2.5 cursor-pointer ${
+                    className={`min-h-11 rounded-md px-3 cursor-pointer ${
                       zoneGridMode === "8" ? "bg-[#13382C] text-[#FAF7F2]" : "text-[#13382C]"
                     }`}
                   >
@@ -284,7 +322,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
                     onClick={() => setZoneGridMode("16")}
                     data-testid="zone-mode-16"
                     aria-pressed={zoneGridMode === "16"}
-                    className={`min-h-8 rounded-md px-2.5 cursor-pointer ${
+                    className={`min-h-11 rounded-md px-3 cursor-pointer ${
                       zoneGridMode === "16" ? "bg-[#13382C] text-[#FAF7F2]" : "text-[#13382C]"
                     }`}
                   >
@@ -378,13 +416,17 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
 
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <div className="rounded-lg border border-[#E5DEC9] bg-[#FFFFFF] p-3">
-                <p className="text-xs font-bold text-[#13382C]">Balanced Colors</p>
+                <p className="text-xs font-bold text-[#13382C]">
+                  {locale === "hi" ? "संतुलित रंग" : "Balanced Colors"}
+                </p>
                 <p className="mt-1 text-xs text-[#3D5248]">
                   {(locale === "hi" ? zoneResult.balancedColorsHi : zoneResult.balancedColors).join(", ")}
                 </p>
               </div>
               <div className="rounded-lg border border-[#E5DEC9] bg-[#FFFFFF] p-3">
-                <p className="text-xs font-bold text-[#C26D2D]">Avoid Colors</p>
+                <p className="text-xs font-bold text-[#C26D2D]">
+                  {locale === "hi" ? "वर्जित रंग" : "Avoid Colors"}
+                </p>
                 <p className="mt-1 text-xs text-[#3D5248]">{zoneResult.avoidColors.join(", ")}</p>
               </div>
             </div>
@@ -442,7 +484,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
           <div className="space-y-4 rounded-xl border border-[#E5DEC9] bg-[#FAF7F2] p-5">
             <div>
               <label htmlFor="ayadi-unit" className="block text-sm font-semibold text-[#13382C]">
-                Measurement Unit
+                {locale === "hi" ? "मापन इकाई" : "Measurement Unit"}
               </label>
               <select
                 id="ayadi-unit"
@@ -450,16 +492,22 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
                 onChange={(e) => setUnit(e.target.value as DimensionUnit)}
                 className="mt-1.5 min-h-11 w-full rounded-xl border border-[#E5DEC9] bg-[#FFFFFF] px-3 text-sm font-medium text-[#13382C]"
               >
-                <option value="feet">Feet (ft · 1 Hasta = 1.5 ft)</option>
-                <option value="inches">Inches (in · 1 Hasta = 18 in)</option>
-                <option value="hastas">Traditional Hastas (Cubits)</option>
+                <option value="feet">
+                  {locale === "hi" ? "फीट (1 हस्त = 1.5 फीट)" : "Feet (ft · 1 Hasta = 1.5 ft)"}
+                </option>
+                <option value="inches">
+                  {locale === "hi" ? "इंच (1 हस्त = 18 इंच)" : "Inches (in · 1 Hasta = 18 in)"}
+                </option>
+                <option value="hastas">
+                  {locale === "hi" ? "पारंपरिक हस्त (Cubits)" : "Traditional Hastas (Cubits)"}
+                </option>
               </select>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label htmlFor="ayadi-length" className="block text-sm font-semibold text-[#13382C]">
-                  Length
+                  {locale === "hi" ? "लंबाई" : "Length"}
                 </label>
                 <input
                   id="ayadi-length"
@@ -474,7 +522,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
               </div>
               <div>
                 <label htmlFor="ayadi-width" className="block text-sm font-semibold text-[#13382C]">
-                  Width
+                  {locale === "hi" ? "चौड़ाई" : "Width"}
                 </label>
                 <input
                   id="ayadi-width"
@@ -823,7 +871,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
         <div className="mt-6 grid gap-6 lg:grid-cols-3">
           <div className="rounded-xl border border-[#E5DEC9] bg-[#FAF7F2] p-5">
             <label htmlFor="numerology-dob" className="block text-sm font-semibold text-[#13382C]">
-              Date of Birth (DD / MM / YYYY)
+              {locale === "hi" ? "जन्मतिथि (DD / MM / YYYY)" : "Date of Birth (DD / MM / YYYY)"}
             </label>
             <input
               id="numerology-dob"
@@ -833,9 +881,18 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
               onChange={(e) => setDob(e.target.value)}
               className="tabular-nums mt-2 min-h-11 w-full rounded-xl border border-[#E5DEC9] bg-[#FFFFFF] px-3 text-sm font-medium text-[#13382C]"
             />
-            <p className="mt-3 text-xs text-[#56685F]">
-              Planetary map: 1 Sun · 2 Moon · 3 Jupiter · 4 Rahu · 5 Mercury · 6 Venus · 7 Ketu · 8 Saturn · 9 Mars
-            </p>
+            <div className="mt-3 rounded-lg border border-[#E5DEC9] bg-[#FFFFFF] p-3 text-xs text-[#3D5248]">
+              <p className="font-bold text-[#13382C]">
+                {locale === "hi"
+                  ? `सार्वभौमिक वर्ष ${universalCycle.referenceYear}: अंक ${universalCycle.universalYear} · व्यक्तिगत वर्ष: ${universalCycle.personalYear}`
+                  : `Universal Year ${universalCycle.referenceYear}: ${universalCycle.universalYear} · Personal Year: ${universalCycle.personalYear}`}
+              </p>
+              <p className="mt-1 leading-relaxed">
+                {locale === "hi"
+                  ? universalCycle.alignmentNoteHi
+                  : universalCycle.alignmentNoteEn}
+              </p>
+            </div>
           </div>
 
           <div
@@ -843,8 +900,8 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
             className="rounded-xl border border-[#E5DEC9] bg-[#FAF7F2] p-5"
           >
             <div className="flex items-baseline justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#56685F]">
-                Moolank (Root)
+              <span className="text-xs font-bold text-[#56685F]">
+                {locale === "hi" ? "मूलांक (जन्म मूल)" : "Moolank (Root)"}
               </span>
               <span data-testid="moolank-value" className="tabular-nums font-display text-3xl font-bold text-[#C26D2D]">
                 {numerologyResult.moolank}
@@ -857,15 +914,31 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
             </p>
             <dl className="mt-3 space-y-1.5 text-xs text-[#3D5248]">
               <div>
-                <dt className="inline font-semibold text-[#13382C]">Favorable House Facing: </dt>
+                <dt className="inline font-semibold text-[#13382C]">
+                  {locale === "hi" ? "वास्तु-सम्मत मुख्य द्वार: " : "Vastu-Safe Entrance: "}
+                </dt>
                 <dd className="inline">{numerologyResult.moolankProfile.favorableDirections.join(", ")}</dd>
               </div>
               <div>
-                <dt className="inline font-semibold text-[#13382C]">Lucky Colors: </dt>
+                <dt className="inline font-semibold text-[#13382C]">
+                  {locale === "hi" ? "व्यक्तिगत केबिन/ज़ोन: " : "Personal Cabin/Zone: "}
+                </dt>
+                <dd className="inline">
+                  {locale === "hi"
+                    ? numerologyResult.moolankProfile.personalZoneFocusHi
+                    : numerologyResult.moolankProfile.personalZoneFocusEn}
+                </dd>
+              </div>
+              <div>
+                <dt className="inline font-semibold text-[#13382C]">
+                  {locale === "hi" ? "सहायक रंग: " : "Supportive Colors: "}
+                </dt>
                 <dd className="inline">{numerologyResult.moolankProfile.luckyColors.join(", ")}</dd>
               </div>
               <div>
-                <dt className="inline font-semibold text-[#13382C]">Recommended: </dt>
+                <dt className="inline font-semibold text-[#13382C]">
+                  {locale === "hi" ? "सुझावित आधार: " : "Recommended: "}
+                </dt>
                 <dd className="inline">{numerologyResult.moolankProfile.remedyItem}</dd>
               </div>
             </dl>
@@ -876,8 +949,8 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
             className="rounded-xl border border-[#E5DEC9] bg-[#FAF7F2] p-5"
           >
             <div className="flex items-baseline justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#56685F]">
-                Bhagyank (Destiny)
+              <span className="text-xs font-bold text-[#56685F]">
+                {locale === "hi" ? "भाग्यांक (भाग्य योग)" : "Bhagyank (Destiny)"}
               </span>
               <span data-testid="bhagyank-value" className="tabular-nums font-display text-3xl font-bold text-[#13382C]">
                 {numerologyResult.bhagyank}
@@ -890,11 +963,25 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
             </p>
             <dl className="mt-3 space-y-1.5 text-xs text-[#3D5248]">
               <div>
-                <dt className="inline font-semibold text-[#13382C]">Favorable Facing: </dt>
+                <dt className="inline font-semibold text-[#13382C]">
+                  {locale === "hi" ? "वास्तु-सम्मत प्रवेश: " : "Vastu-Safe Entrance: "}
+                </dt>
                 <dd className="inline">{numerologyResult.bhagyankProfile.favorableDirections.join(", ")}</dd>
               </div>
               <div>
-                <dt className="inline font-semibold text-[#13382C]">Lucky Colors: </dt>
+                <dt className="inline font-semibold text-[#13382C]">
+                  {locale === "hi" ? "व्यक्तिगत कार्य-ज़ोन: " : "Personal Zone Focus: "}
+                </dt>
+                <dd className="inline">
+                  {locale === "hi"
+                    ? numerologyResult.bhagyankProfile.personalZoneFocusHi
+                    : numerologyResult.bhagyankProfile.personalZoneFocusEn}
+                </dd>
+              </div>
+              <div>
+                <dt className="inline font-semibold text-[#13382C]">
+                  {locale === "hi" ? "सहायक रंग: " : "Supportive Colors: "}
+                </dt>
                 <dd className="inline">{numerologyResult.bhagyankProfile.luckyColors.join(", ")}</dd>
               </div>
             </dl>
@@ -925,25 +1012,150 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
         />
       </section>
 
-      {/* 5 & 6: Panch Tatva Reference Map + Vedic Facing Overview */}
+      {/* 5 & 6: Universal 32-Pada Entrance Facing Evaluator + Panch Tatva Reference Matrix */}
       <section
         id="panch-tatva"
+        data-testid="calc-universal-facing"
         className="rounded-2xl border border-[#E5DEC9] bg-[#FFFFFF] p-6 sm:p-8"
       >
         <h2 className="font-display text-2xl font-bold text-[#13382C]">
-          5 & 6. Panch Tatva Zone Matrix & Vedic Facing Quick Reference
+          {locale === "hi"
+            ? "5 व 6. सार्वभौमिक 32-पद मुख्य द्वार मुखी जांच एवं पंच तत्व तालिका"
+            : "5 & 6. Universal 32-Pada Entrance Facing & Panch Tatva Matrix"}
         </h2>
-        <p className="mt-1.5 text-sm text-[#3D5248]">
-          Summary table connecting all five elements, 16-zone sectors, balanced shades, and Vedic entrance tendencies.
+        <p className="mt-1.5 max-w-3xl text-sm text-[#3D5248]">
+          {locale === "hi"
+            ? "शास्त्रीय वास्तु में मुख्य प्रवेश द्वार की 32-पद ज्यामिति व्यक्तिगत जन्म-अंक पर प्राथमिकता रखती है (उदाहरण: नैऋत्य SW मुख्य द्वार किसी भी मूलांक के लिए शुभ नहीं होता)।"
+            : "In classical Vastu, 32-Pada structural geometry governs main entrances first—universal caution corners (such as South-West) require threshold sealing regardless of personal Moolank."}
         </p>
-        <div className="mt-5 overflow-x-auto">
+
+        {/* Interactive Universal vs Personal Entrance Facing Evaluator */}
+        <div className="mt-6 grid gap-6 rounded-xl border border-[#E5DEC9] bg-[#FAF7F2] p-5 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-sm font-bold text-[#13382C]">
+                {locale === "hi" ? "मुख्य द्वार की मुखी दिशा चुनें" : "Select Main Entrance Facing"}
+              </span>
+              <div className="inline-flex rounded-lg border border-[#E5DEC9] bg-[#FFFFFF] p-0.5 text-xs font-bold">
+                <button
+                  type="button"
+                  onClick={() => setFacingOverlayDob(false)}
+                  aria-pressed={!facingOverlayDob}
+                  className={`min-h-11 rounded-md px-3 cursor-pointer ${
+                    !facingOverlayDob ? "bg-[#13382C] text-[#FAF7F2]" : "text-[#13382C]"
+                  }`}
+                >
+                  {locale === "hi" ? "केवल सार्वभौमिक" : "Universal Rule"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFacingOverlayDob(true)}
+                  aria-pressed={facingOverlayDob}
+                  className={`min-h-11 rounded-md px-3 cursor-pointer ${
+                    facingOverlayDob ? "bg-[#13382C] text-[#FAF7F2]" : "text-[#13382C]"
+                  }`}
+                >
+                  {locale === "hi"
+                    ? `मूलांक ${numerologyResult.moolank} समन्वय`
+                    : `Universal + Moolank ${numerologyResult.moolank}`}
+                </button>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {COMPASS_8_CARDS.map((card) => (
+                <button
+                  key={`facing-${card.dir}`}
+                  type="button"
+                  onClick={() => setEntranceFacing(card.dir)}
+                  aria-pressed={entranceFacing === card.dir}
+                  data-testid={`facing-dir-${card.dir}`}
+                  className={`min-h-11 rounded-xl border px-2.5 py-2 text-left text-xs font-bold cursor-pointer ${
+                    entranceFacing === card.dir
+                      ? "border-[#13382C] bg-[#13382C] text-[#FAF7F2]"
+                      : "border-[#E5DEC9] bg-[#FFFFFF] text-[#13382C] hover:border-[#C26D2D]"
+                  }`}
+                >
+                  <span className="block text-sm">{card.dir}</span>
+                  <span className="block text-[11px] font-medium opacity-85">
+                    {locale === "hi" ? card.hi : card.en}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div
+            aria-live="polite"
+            data-testid="universal-facing-readout"
+            className="rounded-xl border border-[#E5DEC9] bg-[#FFFFFF] p-4 sm:p-5"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-bold text-[#56685F]">
+                {locale === "hi" ? "32-पद प्रवेश निर्णय" : "32-Pada Entrance Verdict"}
+              </span>
+              <span
+                className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                  facingEval.universalVerdict === "auspicious"
+                    ? "bg-[#13382C] text-[#FAF7F2]"
+                    : facingEval.universalVerdict === "pada_selective"
+                      ? "bg-[#D4A84B] text-[#13382C]"
+                      : "bg-[#C26D2D] text-[#FFFFFF]"
+                }`}
+              >
+                {facingEval.universalVerdict === "auspicious"
+                  ? locale === "hi"
+                    ? "सार्वभौमिक शुभ"
+                    : "Universally Auspicious"
+                  : facingEval.universalVerdict === "pada_selective"
+                    ? locale === "hi"
+                      ? "चयनित पद शुभ"
+                      : "Pada-Selective"
+                    : locale === "hi"
+                      ? "सार्वभौमिक सावधानी"
+                      : "Universal Caution"}
+              </span>
+            </div>
+
+            <h3 className="mt-2.5 font-display text-base font-bold text-[#13382C] sm:text-lg">
+              {locale === "hi" ? facingEval.headlineHi : facingEval.headlineEn}
+            </h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-[#3D5248] sm:text-sm">
+              {locale === "hi" ? facingEval.guidanceHi : facingEval.guidanceEn}
+            </p>
+
+            {facingEval.auspiciousPadas.length > 0 && (
+              <p className="mt-2 text-xs text-[#13382C]">
+                <strong>{locale === "hi" ? "शुभ प्रवेश पद:" : "Auspicious Padas:"}</strong>{" "}
+                {facingEval.auspiciousPadas.join(", ")}
+              </p>
+            )}
+            <p className="mt-2 rounded-lg border border-[#E5DEC9] bg-[#FAF7F2] p-2.5 text-xs text-[#3D5248]">
+              <strong className="text-[#9A4D16]">
+                {locale === "hi" ? "बिना तोड़फोड़ संतुलन:" : "Zero-Demolition Tuning:"}
+              </strong>{" "}
+              {locale === "hi" ? facingEval.remedyHi : facingEval.remedyEn}
+            </p>
+          </div>
+        </div>
+
+        {/* Bilingual 16-Zone Panch Tatva Table */}
+        <div className="mt-6 overflow-x-auto">
           <table className="w-full min-w-[600px] border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-[#E5DEC9] bg-[#FAF7F2] text-xs font-bold uppercase text-[#13382C]">
-                <th className="px-4 py-3">Element (Tatva)</th>
-                <th className="px-4 py-3">Compass Zones</th>
-                <th className="px-4 py-3">Balanced Palette</th>
-                <th className="px-4 py-3">Avoid Colors</th>
+              <tr className="border-b border-[#E5DEC9] bg-[#FAF7F2] text-xs font-bold text-[#13382C]">
+                <th className="px-4 py-3">
+                  {locale === "hi" ? "तत्व (पंच तत्व)" : "Element (Tatva)"}
+                </th>
+                <th className="px-4 py-3">
+                  {locale === "hi" ? "16-दिशा ज़ोन" : "16-Compass Zones"}
+                </th>
+                <th className="px-4 py-3">
+                  {locale === "hi" ? "संतुलित रंग पैलेट" : "Balanced Palette"}
+                </th>
+                <th className="px-4 py-3">
+                  {locale === "hi" ? "वर्जित रंग" : "Avoid Colors"}
+                </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E5DEC9]">
@@ -955,7 +1167,9 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
                       {locale === "hi" ? meta.elementHi : meta.element}
                     </td>
                     <td className="px-4 py-3 font-medium text-[#3D5248]">{meta.zonesLabel}</td>
-                    <td className="px-4 py-3 text-[#3D5248]">{meta.balancedColors.join(", ")}</td>
+                    <td className="px-4 py-3 text-[#3D5248]">
+                      {(locale === "hi" ? meta.balancedColorsHi : meta.balancedColors).join(", ")}
+                    </td>
                     <td className="px-4 py-3 text-[#C26D2D]">{meta.avoidColors.join(", ")}</td>
                   </tr>
                 );

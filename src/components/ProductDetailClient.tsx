@@ -35,7 +35,7 @@ import { getPdpOrderChecklist } from "@/data/disclaimers-checklists";
 import { getDevtasForProduct } from "@/data/devtas";
 
 export function ProductDetailClient({ product }: { product: RemedyProduct }) {
-  const { locale, addToCart, openInquiry } = useApp();
+  const { locale, addToCart, openInquiry, setIsPdpStickyActive } = useApp();
   const [quantity, setQuantity] = useState(1);
   const [checkedSymptoms, setCheckedSymptoms] = useState<number[]>([]);
   const [checkedReadiness, setCheckedReadiness] = useState<string[]>([]);
@@ -62,12 +62,17 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
 
   useEffect(() => {
     const onScroll = () => {
-      setShowStickyBar(window.scrollY > 520);
+      const active = window.scrollY > 520;
+      setShowStickyBar(active);
+      setIsPdpStickyActive(active);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      setIsPdpStickyActive(false);
+    };
+  }, [setIsPdpStickyActive]);
 
   const toggleSymptom = (idx: number) => {
     setCheckedSymptoms((prev) =>
@@ -166,8 +171,8 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
                     {linkedDevtas.slice(0, 5).map((cell) => (
                       <Link
                         key={cell.code}
-                        href={`/tools?direction=${cell.direction === "C" ? "NE" : cell.direction}#devta-mandala`}
-                        className="inline-flex min-h-8 items-center gap-1 rounded-lg border border-[#E5DEC9] bg-[#FFFFFF] px-2.5 text-xs font-semibold text-[#13382C] hover:border-[#C26D2D]"
+                        href={`/tools?direction=${cell.direction === "C" ? "NE" : cell.direction}&devta=${cell.code}#devta-mandala`}
+                        className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-[#E5DEC9] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#13382C] hover:border-[#C26D2D]"
                       >
                         <span className="font-bold text-[#9A4D16]">{cell.code}</span>
                         <span>{locale === "hi" ? cell.nameHi : cell.nameEn}</span>
@@ -359,13 +364,13 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
       </section>
 
       {/* 2. Sticky Section Anchor Tabs */}
-      <div className="sticky top-[8.5rem] z-20 border-y border-[#E5DEC9] bg-[#FAF7F2]/95 backdrop-blur-sm">
+      <div className="sticky top-[var(--site-header-h)] z-20 border-y border-[#E5DEC9] bg-[#FAF7F2]/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto px-4 py-2 sm:px-6 lg:px-8">
           {anchorTabs.map((tab) => (
             <a
               key={tab.href}
               href={tab.href}
-              className="inline-flex min-h-10 shrink-0 items-center rounded-xl border border-[#E5DEC9] bg-[#FFFFFF] px-3.5 text-xs font-bold text-[#13382C] hover:border-[#C26D2D]"
+              className="inline-flex min-h-11 shrink-0 items-center rounded-xl border border-[#E5DEC9] bg-[#FFFFFF] px-3.5 text-xs font-bold text-[#13382C] hover:border-[#C26D2D]"
             >
               {locale === "hi" ? tab.hi : tab.en}
             </a>
@@ -719,7 +724,7 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
                 key={faq.questionEn}
                 className="group rounded-xl border border-[#E5DEC9] bg-[#FAF7F2] p-4"
               >
-                <summary className="flex min-h-8 cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold text-[#13382C]">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold text-[#13382C]">
                   <span>{locale === "hi" ? faq.questionHi : faq.questionEn}</span>
                   <ChevronRight
                     className="h-4 w-4 shrink-0 text-[#C26D2D] transition-transform group-open:rotate-90"
@@ -752,11 +757,11 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
         </section>
       </div>
 
-      {/* 10. Scroll-Activated Sticky Purchase Bar (positioned clear of StickyActionDock) */}
+      {/* 10. Scroll-Activated Sticky Purchase Bar (global StickyActionDock auto-hides while active) */}
       {showStickyBar && (
         <div
           data-testid="pdp-sticky-bar"
-          className="fixed bottom-[4.75rem] left-3 right-3 z-20 flex items-center justify-between gap-3 rounded-2xl border border-[#D4A84B] bg-[#FFFFFF]/95 px-4 py-2.5 shadow-lg backdrop-blur-sm md:bottom-5 md:left-5 md:right-auto md:max-w-md"
+          className="fixed bottom-4 left-3 right-3 z-30 flex items-center justify-between gap-3 rounded-2xl border border-[#D4A84B] bg-[#FFFFFF]/95 px-4 py-3 shadow-lg backdrop-blur-sm md:bottom-5 md:left-auto md:right-5 md:w-full md:max-w-md"
         >
           <div className="min-w-0">
             <p className="truncate font-display text-sm font-bold text-[#13382C]">

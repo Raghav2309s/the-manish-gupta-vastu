@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
-import { VASTU_GUIDES } from "@/data/guides";
+import { listPublishedGuides } from "@/lib/daily-blog-service";
 import { REMEDY_PRODUCTS } from "@/data/catalog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -37,7 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   }
 
-  for (const guide of VASTU_GUIDES) {
+  for (const guide of listPublishedGuides()) {
     entries.push({
       url: `${siteConfig.siteUrl}/guides/${guide.slug}`,
       lastModified: new Date(guide.updatedAt),

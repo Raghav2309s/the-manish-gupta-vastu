@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Calendar, Clock } from "lucide-react";
-import { VASTU_GUIDES } from "@/data/guides";
+import { Calendar, Clock } from "lucide-react";
+import { GuideLanguageNotice } from "@/components/GuideLanguageNotice";
 import { GuideQuiz } from "@/components/GuideQuiz";
 import { siteConfig } from "@/config/site";
+import { getPublishedGuideBySlug, listPublishedGuides } from "@/lib/daily-blog-service";
 
 export async function generateStaticParams() {
-  return VASTU_GUIDES.map((g) => ({ slug: g.slug }));
+  return listPublishedGuides().map((g) => ({ slug: g.slug }));
 }
 
 export async function generateMetadata({
@@ -16,7 +16,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const guide = VASTU_GUIDES.find((g) => g.slug === slug);
+  const guide = getPublishedGuideBySlug(slug);
   if (!guide) {
     return { title: "Guide Not Found" };
   }
@@ -32,7 +32,7 @@ export default async function GuideDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const guide = VASTU_GUIDES.find((g) => g.slug === slug);
+  const guide = getPublishedGuideBySlug(slug);
   if (!guide) {
     notFound();
   }
@@ -55,19 +55,13 @@ export default async function GuideDetailPage({
   };
 
   return (
-    <article className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <article className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
 
-      <Link
-        href="/guides"
-        className="inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-[#13382C] hover:text-[#C26D2D]"
-      >
-        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-        <span>Back to Knowledge Centre</span>
-      </Link>
+      <GuideLanguageNotice summaryHi={guide.summaryHi} />
 
       <header className="mt-5 border-b border-[#E5DEC9] pb-6">
         <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-[#56685F]">
@@ -97,7 +91,7 @@ export default async function GuideDetailPage({
         {guide.sections.map((sec) => (
           <section
             key={sec.headingEn}
-            className="rounded-2xl border border-[#E5DEC9] bg-[#FFFFFF] p-6"
+            className="editorial-surface rounded-2xl p-6"
           >
             <h2 className="font-display text-xl font-bold text-[#13382C]">{sec.headingEn}</h2>
             <p className="mt-2.5 max-w-[70ch] text-base leading-relaxed text-[#3D5248]">

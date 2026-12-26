@@ -21,10 +21,14 @@
   color-scheme: light;
   --bg-canvas: #FAF7F2;
   --bg-surface: #FFFFFF;
+  --bg-surface-muted: #F4EFE6;
   --border-sand: #E5DEC9;
+  --border-hairline: #E5DEC9;
   --brand-emerald: #13382C;
   --accent-copper: #C26D2D;
   --accent-brass: #D4A84B;
+  --shadow-editorial: 0 1px 2px rgba(19, 56, 44, 0.045);
+  --site-header-h: 8.75rem;
 }
 
 html {
@@ -58,6 +62,13 @@ body {
     linear-gradient(to right, rgba(212, 168, 75, 0.14) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(212, 168, 75, 0.14) 1px, transparent 1px);
   background-size: 40px 40px;
+}
+
+/* Crisp 1px architectural surface with restrained paper elevation */
+.editorial-surface {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-editorial);
 }
 
 .tabular-nums {
