@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Eczar, Manrope, Noto_Sans_Devanagari } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { AppProvider } from "@/components/AppProvider";
 import { Header } from "@/components/Header";
@@ -8,22 +8,66 @@ import { StickyActionDock } from "@/components/StickyActionDock";
 import { Footer } from "@/components/Footer";
 import { buildLocalBusinessJsonLd, siteConfig } from "@/config/site";
 
-const eczar = Eczar({
-  subsets: ["latin", "devanagari"],
-  weight: ["500", "600", "700"],
+const eczar = localFont({
+  src: "./fonts/eczar-latin.woff2",
+  display: "swap",
+  weight: "500 700",
   variable: "--font-eczar",
+  adjustFontFallback: false,
+  declarations: [
+    { prop: "font-family", value: "Eczar" },
+    {
+      prop: "unicode-range",
+      value:
+        "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    },
+  ],
 });
 
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const eczarDevanagari = localFont({
+  src: "./fonts/eczar-devanagari.woff2",
+  display: "swap",
+  weight: "500 700",
+  variable: "--font-eczar",
+  adjustFontFallback: false,
+  declarations: [
+    { prop: "font-family", value: "Eczar" },
+    {
+      prop: "unicode-range",
+      value:
+        "U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A",
+    },
+  ],
+});
+
+const manrope = localFont({
+  src: "./fonts/manrope-latin.woff2",
+  display: "swap",
+  weight: "400 700",
   variable: "--font-manrope",
+  adjustFontFallback: false,
+  declarations: [
+    {
+      prop: "unicode-range",
+      value:
+        "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    },
+  ],
 });
 
-const notoDevanagari = Noto_Sans_Devanagari({
-  subsets: ["devanagari"],
-  weight: ["400", "500", "600", "700"],
+const notoDevanagari = localFont({
+  src: "./fonts/noto-sans-devanagari-devanagari.woff2",
+  display: "swap",
+  weight: "400 700",
   variable: "--font-devanagari",
+  adjustFontFallback: false,
+  declarations: [
+    {
+      prop: "unicode-range",
+      value:
+        "U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A",
+    },
+  ],
 });
 
 export const metadata: Metadata = {
@@ -53,7 +97,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${eczar.variable} ${manrope.variable} ${notoDevanagari.variable}`}
+      className={`${eczar.variable} ${eczarDevanagari.variable} ${manrope.variable} ${notoDevanagari.variable}`}
     >
       <body className="font-sans antialiased bg-[#FAF8F5] text-[#23150F] selection:bg-[#6E1D1B] selection:text-[#FAF8F5]">
         <a
