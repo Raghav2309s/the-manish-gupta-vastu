@@ -14,11 +14,11 @@ export function RemedyCard({ product }: { product: RemedyProduct }) {
     <article
       id={product.id}
       data-testid={`remedy-card-${product.id}`}
-      className="editorial-surface flex flex-col justify-between rounded-2xl p-5 transition-colors hover:border-[#6E1D1B]"
+      className="editorial-surface flex flex-col justify-between rounded-[4px] p-5 transition-colors hover:border-[#6E1D1B]"
     >
       <div>
         {/* Sacred Geometric Emblem Frame + Badges */}
-        <div className="devta-grid-bg relative flex h-36 flex-col justify-between rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-3.5">
+        <div className="devta-grid-bg relative flex h-36 flex-col justify-between rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-3.5">
           <div className="flex items-start justify-between gap-2">
             <span className="rounded-md border border-[#C8A25A]/60 bg-[#FFFFFF] px-2.5 py-0.5 text-xs font-bold text-[#23150F]">
               {locale === "hi" ? product.zoneBadgeHi : product.zoneBadgeEn}
@@ -85,7 +85,7 @@ export function RemedyCard({ product }: { product: RemedyProduct }) {
           <Link
             href={`/shop/product/${product.slug}`}
             data-testid={`view-product-${product.id}`}
-            className="inline-flex min-h-11 items-center gap-1 rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] px-3 text-xs font-bold text-[#23150F] transition-colors hover:border-[#6E1D1B]"
+            className="inline-flex min-h-11 items-center gap-1 rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] px-3 text-xs font-bold text-[#23150F] transition-colors hover:border-[#6E1D1B]"
           >
             <span>{locale === "hi" ? "विवरण" : "View Details"}</span>
             <ArrowRight className="h-3.5 w-3.5 text-[#6E1D1B]" aria-hidden="true" />
@@ -95,7 +95,7 @@ export function RemedyCard({ product }: { product: RemedyProduct }) {
             type="button"
             onClick={() => addToCart(product.id, true)}
             data-testid={`add-to-cart-${product.id}`}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[#6E1D1B] px-3.5 text-sm font-semibold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D] cursor-pointer"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-[4px] bg-[#6E1D1B] px-3.5 text-sm font-semibold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D] cursor-pointer"
           >
             <Plus className="h-4 w-4 text-[#C8A25A]" aria-hidden="true" />
             <span>{locale === "hi" ? "जोड़ें" : "Add to Cart"}</span>

@@ -50,11 +50,11 @@ export function ShopCategoryClient({ activeCategory }: { activeCategory: string 
         }
         actions={
           <div className="flex flex-wrap gap-2.5 text-xs font-bold">
-            <span className="inline-flex items-center gap-1.5 rounded-xl border border-[#C8A25A]/45 bg-[#311E16] px-3.5 py-2 text-[#FAF8F5]">
+            <span className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#C8A25A]/45 bg-[#311E16] px-3.5 py-2 text-[#FAF8F5]">
               <Truck className="h-4 w-4 text-[#C8A25A]" aria-hidden="true" />
               {isHindi ? "₹4,000+ पर मुफ्त शिपिंग" : "Free Shipping ₹4,000+"}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-xl border border-[#C8A25A]/45 bg-[#6E1D1B] px-3.5 py-2 text-[#FAF8F5]">
+            <span className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#C8A25A]/45 bg-[#6E1D1B] px-3.5 py-2 text-[#FAF8F5]">
               <Sparkles className="h-4 w-4 text-[#C8A25A]" aria-hidden="true" />
               {isHindi ? "2+ उपायों पर 10% बंडल छूट" : "10% Bundle on 2+ Remedies"}
             </span>
@@ -74,7 +74,7 @@ export function ShopCategoryClient({ activeCategory }: { activeCategory: string 
               <Link
                 key={tab.slug}
                 href={`/shop/${tab.slug}`}
-                className={`inline-flex min-h-11 items-center rounded-xl border px-4 text-sm font-semibold transition-colors ${
+                className={`inline-flex min-h-11 items-center rounded-[4px] border px-4 text-sm font-semibold transition-colors ${
                   isCurrent
                     ? "border-[#6E1D1B] bg-[#6E1D1B] text-[#FAF8F5]"
                     : "border-[#E6DFD3] bg-[#FFFFFF] text-[#23150F] hover:border-[#6E1D1B]"

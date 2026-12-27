@@ -8,14 +8,13 @@ import { StickyActionDock } from "@/components/StickyActionDock";
 import { Footer } from "@/components/Footer";
 import { buildLocalBusinessJsonLd, siteConfig } from "@/config/site";
 
-const eczar = localFont({
-  src: "./fonts/eczar-latin.woff2",
+const sourceSerif4 = localFont({
+  src: "./fonts/source-serif-4-latin.woff2",
   display: "swap",
-  weight: "500 700",
-  variable: "--font-eczar",
+  weight: "400 700",
+  variable: "--font-source-serif-4",
   adjustFontFallback: false,
   declarations: [
-    { prop: "font-family", value: "Eczar" },
     {
       prop: "unicode-range",
       value:
@@ -24,27 +23,11 @@ const eczar = localFont({
   ],
 });
 
-const eczarDevanagari = localFont({
-  src: "./fonts/eczar-devanagari.woff2",
-  display: "swap",
-  weight: "500 700",
-  variable: "--font-eczar",
-  adjustFontFallback: false,
-  declarations: [
-    { prop: "font-family", value: "Eczar" },
-    {
-      prop: "unicode-range",
-      value:
-        "U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A",
-    },
-  ],
-});
-
-const manrope = localFont({
-  src: "./fonts/manrope-latin.woff2",
+const sourceSans3 = localFont({
+  src: "./fonts/source-sans-3-latin.woff2",
   display: "swap",
   weight: "400 700",
-  variable: "--font-manrope",
+  variable: "--font-source-sans-3",
   adjustFontFallback: false,
   declarations: [
     {
@@ -97,12 +80,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${eczar.variable} ${eczarDevanagari.variable} ${manrope.variable} ${notoDevanagari.variable}`}
+      className={`${sourceSerif4.variable} ${sourceSans3.variable} ${notoDevanagari.variable}`}
     >
       <body className="font-sans antialiased bg-[#FAF8F5] text-[#23150F] selection:bg-[#6E1D1B] selection:text-[#FAF8F5]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-[#6E1D1B] focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-[#FAF8F5]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[4px] focus:bg-[#6E1D1B] focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-[#FAF8F5]"
         >
           Skip to main content
         </a>

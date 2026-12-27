@@ -98,7 +98,7 @@ export default async function GuideDetailPage({
           {guide.sections.map((sec) => (
             <section
               key={sec.headingEn}
-              className="editorial-surface rounded-2xl p-6"
+              className="editorial-surface rounded-[4px] p-6"
             >
               <h2 className="font-display text-xl font-bold text-[#23150F]">{sec.headingEn}</h2>
               <p className="mt-2.5 max-w-[70ch] text-base leading-relaxed text-[#55443B]">

@@ -19,7 +19,7 @@ function polar(radius: number, angleDeg: number): { x: number; y: number } {
 }
 
 export function CompassWatermark({
-  className = "h-[340px] w-[340px] sm:h-[440px] sm:w-[440px] opacity-[0.14]",
+  className = "h-[34rem] w-[34rem] opacity-[0.15]",
 }: {
   className?: string;
 }) {

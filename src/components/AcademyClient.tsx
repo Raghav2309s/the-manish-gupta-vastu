@@ -47,7 +47,7 @@ export function AcademyClient() {
           {ACADEMY_TIERS.map((tier) => (
             <article
               key={tier.id}
-              className="editorial-surface flex flex-col justify-between rounded-2xl p-6"
+              className="editorial-surface flex flex-col justify-between rounded-[4px] p-6"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
@@ -75,7 +75,7 @@ export function AcademyClient() {
               <button
                 type="button"
                 onClick={() => handleSeatReserve(`${tier.partLabel}: ${tier.titleEn}`, tier.priceInr)}
-                className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-[#6E1D1B] px-4 text-sm font-semibold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D] cursor-pointer"
+                className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-[4px] bg-[#6E1D1B] px-4 text-sm font-semibold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D] cursor-pointer"
               >
                 {isHindi
                   ? `सीट आरक्षित करें (₹${tier.depositInr.toLocaleString("en-IN")} जमा)`
@@ -87,11 +87,11 @@ export function AcademyClient() {
 
         <section
           id="bundle"
-          className="mt-10 rounded-2xl border border-[#C8A25A]/45 bg-[#23150F] p-6 text-[#FAF8F5] sm:p-8"
+          className="mt-10 rounded-[4px] border border-[#C8A25A]/45 bg-[#23150F] p-6 text-[#FAF8F5] sm:p-8"
         >
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C8A25A]/60 px-3 py-1 text-xs font-bold text-[#C8A25A]">
+              <span className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#C8A25A]/60 px-3 py-1 text-xs font-bold text-[#C8A25A]">
                 <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
                 {isHindi ? "संपूर्ण ट्रैक पर ₹16,000 की बचत" : "Save ₹16,000 on Complete Track"}
               </span>
@@ -118,7 +118,7 @@ export function AcademyClient() {
               <button
                 type="button"
                 onClick={() => handleSeatReserve("Complete Bundle (Parts 1 + 2 + 3)", 99000)}
-                className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#C8A25A] px-6 text-sm font-bold text-[#23150F] transition-colors hover:bg-[#D6B36E] cursor-pointer"
+                className="inline-flex min-h-12 items-center justify-center rounded-[4px] bg-[#C8A25A] px-6 text-sm font-bold text-[#23150F] transition-colors hover:bg-[#D6B36E] cursor-pointer"
               >
                 {isHindi ? "बंडल सीट बुक करें (₹4,500 जमा)" : "Book Bundle Seat (₹4,500 Deposit)"}
               </button>

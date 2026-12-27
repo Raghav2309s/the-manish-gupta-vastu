@@ -81,7 +81,7 @@ export function ToolsPageClient({
         <aside
           data-testid="tools-general-disclaimer"
           aria-label={isHindi ? "गणना पद्धति एवं सीमाएं" : "Methodology and scope limitations"}
-          className="rounded-2xl border border-[#C8A25A]/55 bg-[#FFFFFF] p-5"
+          className="rounded-[4px] border border-[#C8A25A]/55 bg-[#FFFFFF] p-5"
         >
           <div className="flex items-start gap-3">
             <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#6E1D1B]" aria-hidden="true" />
@@ -120,7 +120,7 @@ export function ToolsPageClient({
             <a
               key={item.href}
               href={item.href}
-              className="inline-flex min-h-11 items-center rounded-xl border border-[#E6DFD3] bg-[#FFFFFF] px-3.5 text-xs font-bold text-[#23150F] transition-colors hover:border-[#6E1D1B]"
+              className="inline-flex min-h-11 items-center rounded-[4px] border border-[#E6DFD3] bg-[#FFFFFF] px-3.5 text-xs font-bold text-[#23150F] transition-colors hover:border-[#6E1D1B]"
             >
               {isHindi ? item.labelHi : item.labelEn}
             </a>
@@ -129,7 +129,7 @@ export function ToolsPageClient({
 
         <section
           id="devta-mandala"
-          className="editorial-surface mt-8 rounded-2xl p-5 sm:p-8"
+          className="editorial-surface scroll-mt-[calc(var(--site-header-h)+1.5rem)] mt-8 rounded-[4px] p-5 sm:p-8"
         >
           <div className="mb-5">
             <h2 className="font-display text-2xl font-bold text-[#23150F]">
@@ -148,7 +148,7 @@ export function ToolsPageClient({
 
           <div
             data-testid="disclaimer-devta-mandala"
-            className="mt-5 rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-4 text-xs leading-relaxed text-[#55443B]"
+            className="mt-5 rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-4 text-xs leading-relaxed text-[#55443B]"
           >
             <p>
               <strong className="text-[#23150F]">

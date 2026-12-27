@@ -77,7 +77,7 @@ export function ContactClient() {
         <div className="grid gap-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]">
           {/* Studio Location & Direct Contact Panel */}
           <div className="space-y-5">
-            <div className="editorial-surface rounded-2xl p-6">
+            <div className="editorial-surface rounded-[4px] p-6">
               <h2 className="font-display text-xl font-bold text-[#23150F]">
                 {isHindi
                   ? `स्टूडियो संपर्क विवरण (${siteConfig.city})`
@@ -180,7 +180,7 @@ export function ContactClient() {
               </dl>
             </div>
 
-            <div className="rounded-2xl border border-[#C8A25A]/45 bg-[#23150F] p-6 text-[#FAF8F5]">
+            <div className="rounded-[4px] border border-[#C8A25A]/45 bg-[#23150F] p-6 text-[#FAF8F5]">
               <div className="flex items-center gap-2 text-sm font-bold text-[#C8A25A]">
                 <ShieldCheck className="h-5 w-5" aria-hidden="true" />
                 <span>{isHindi ? "नैतिक परामर्श संकल्प" : "Ethical Commitment"}</span>
@@ -200,7 +200,7 @@ export function ContactClient() {
           </div>
 
           {/* Direct Inquiry Form */}
-          <div className="editorial-surface rounded-2xl p-6 sm:p-8">
+          <div className="editorial-surface rounded-[4px] p-6 sm:p-8">
             <h2 className="font-display text-2xl font-bold text-[#23150F]">
               {isHindi ? "परामर्श पूछताछ संदेश भेजें" : "Send a Consultation Inquiry"}
             </h2>
@@ -222,7 +222,7 @@ export function ContactClient() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder={isHindi ? "अपना नाम लिखें" : "Enter your name"}
-                  className="mt-1.5 min-h-11 w-full rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] px-3.5 text-sm text-[#23150F]"
+                  className="mt-1.5 min-h-11 w-full rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] px-3.5 text-sm text-[#23150F]"
                 />
               </div>
 
@@ -234,7 +234,7 @@ export function ContactClient() {
                   id="contact-topic"
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
-                  className="mt-1.5 min-h-11 w-full rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] px-3.5 text-sm text-[#23150F]"
+                  className="mt-1.5 min-h-11 w-full rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] px-3.5 text-sm text-[#23150F]"
                 >
                   <option value="Residential Vastu">
                     {isHindi ? "आवासीय वास्तु (Residential)" : "Residential Vastu"}
@@ -272,7 +272,7 @@ export function ContactClient() {
                       ? "अपनी संपत्ति का शहर, मुख्य समस्या या पसंदीदा परामर्श माध्यम लिखें।"
                       : "Describe your property location, layout concerns, or preferred consultation format."
                   }
-                  className="mt-1.5 w-full rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-3.5 text-sm text-[#23150F]"
+                  className="mt-1.5 w-full rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-3.5 text-sm text-[#23150F]"
                 />
               </div>
 
@@ -284,7 +284,7 @@ export function ContactClient() {
 
               <button
                 type="submit"
-                className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#6E1D1B] px-6 text-sm font-bold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D] cursor-pointer"
+                className="inline-flex min-h-12 items-center justify-center rounded-[4px] bg-[#6E1D1B] px-6 text-sm font-bold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D] cursor-pointer"
               >
                 {isHindi ? "पूछताछ संदेश भेजें" : "Send Inquiry Brief"}
               </button>

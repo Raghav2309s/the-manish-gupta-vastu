@@ -117,14 +117,14 @@ export function AboutClient() {
           <>
             <Link
               href="/consultation"
-              className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#C8A25A] px-6 text-sm font-bold text-[#23150F] transition-colors hover:bg-[#D6B36E]"
+              className="inline-flex min-h-12 items-center gap-2 rounded-[4px] bg-[#C8A25A] px-6 text-sm font-bold text-[#23150F] transition-colors hover:bg-[#D6B36E]"
             >
               <span>{isHindi ? "परामर्श बुक करें" : "Book Consultation"}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               href="/contact"
-              className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-[#C8A25A]/55 px-5 text-sm font-semibold text-[#FAF8F5] transition-colors hover:bg-[#FAF8F5]/10"
+              className="inline-flex min-h-12 items-center gap-2 rounded-[4px] border border-[#C8A25A]/55 px-5 text-sm font-semibold text-[#FAF8F5] transition-colors hover:bg-[#FAF8F5]/10"
             >
               <MapPin className="h-4 w-4 text-[#C8A25A]" aria-hidden="true" />
               <span>{isHindi ? "जोधपुर स्टूडियो संपर्क" : "Jodhpur Studio Desk"}</span>
@@ -132,10 +132,14 @@ export function AboutClient() {
           </>
         }
         asideSlot={
-          <div className="rounded-2xl border border-[#C8A25A]/35 bg-[#311E16] p-6 text-[#FAF8F5]">
+          <div className="rounded-[4px] border border-[#C8A25A]/35 bg-[#311E16] p-6 text-[#FAF8F5]">
             <div className="flex items-center gap-4 border-b border-[#C8A25A]/20 pb-4">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#C8A25A] bg-[#23150F] font-display text-2xl font-bold text-[#C8A25A]">
-                MG
+              <div className="h-14 w-14 shrink-0 overflow-hidden rounded-[4px] border border-[#C8A25A] bg-[#23150F]">
+                <img
+                  src="/images/manish-gupta-portrait.webp"
+                  alt={isHindi ? "मनीष गुप्ता" : "Manish Gupta"}
+                  className="h-full w-full object-cover object-top"
+                />
               </div>
               <div>
                 <h2 className="font-display text-xl font-bold text-[#FAF8F5]">
@@ -156,7 +160,7 @@ export function AboutClient() {
               ].map((stat) => (
                 <div
                   key={stat.labelEn}
-                  className="rounded-xl border border-[#C8A25A]/20 bg-[#23150F] p-3.5"
+                  className="rounded-[4px] border border-[#C8A25A]/20 bg-[#23150F] p-3.5"
                 >
                   <p className="tabular-nums font-display text-xl font-bold text-[#C8A25A]">
                     {stat.val}
@@ -189,7 +193,7 @@ export function AboutClient() {
             {fourPillars.map((p) => (
               <article
                 key={p.titleEn}
-                className="editorial-surface rounded-2xl p-6"
+                className="editorial-surface rounded-[4px] p-6"
               >
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-[#6E1D1B]" aria-hidden="true" />
@@ -226,10 +230,10 @@ export function AboutClient() {
             {methodologySteps.map((step) => (
               <article
                 key={step.num}
-                className="rounded-2xl border border-[#E6DFD3] bg-[#FAF8F5] p-6"
+                className="rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-6"
               >
                 <div className="flex items-center justify-between">
-                  <span className="tabular-nums inline-flex h-8 min-w-8 items-center justify-center rounded-lg bg-[#6E1D1B] px-2 font-display text-xs font-bold text-[#FAF8F5]">
+                  <span className="tabular-nums inline-flex h-8 min-w-8 items-center justify-center rounded-[4px] bg-[#6E1D1B] px-2 font-display text-xs font-bold text-[#FAF8F5]">
                     {step.num}
                   </span>
                   <Compass className="h-4 w-4 text-[#C8A25A]" aria-hidden="true" />
@@ -274,7 +278,7 @@ export function AboutClient() {
               <Link
                 key={v.id}
                 href={v.href}
-                className="editorial-surface group flex flex-col justify-between rounded-2xl p-5 transition-colors hover:border-[#6E1D1B]"
+                className="editorial-surface group flex flex-col justify-between rounded-[4px] p-5 transition-colors hover:border-[#6E1D1B]"
               >
                 <div>
                   <span className="text-[11px] font-bold text-[#6E1D1B]">

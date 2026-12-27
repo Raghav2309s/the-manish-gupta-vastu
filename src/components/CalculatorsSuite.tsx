@@ -159,7 +159,7 @@ function CalculatorMethodologyNote({
   return (
     <div
       data-testid={testId}
-      className="mt-6 rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-4 text-xs leading-relaxed text-[#55443B]"
+      className="mt-6 rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-4 text-xs leading-relaxed text-[#55443B]"
     >
       <div className="flex items-start gap-2.5">
         <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#6E1D1B]" aria-hidden="true" />
@@ -196,7 +196,7 @@ function ShowResultActionBar({
       <button
         type="button"
         onClick={onTrigger}
-        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#6E1D1B] px-5 text-sm font-bold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D] cursor-pointer"
+        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[4px] bg-[#6E1D1B] px-5 text-sm font-bold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D] cursor-pointer"
       >
         <span>{isHindi ? "परिणाम देखें" : "Show result"}</span>
         <ArrowRight className="h-4 w-4 text-[#C8A25A]" aria-hidden="true" />
@@ -295,7 +295,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
       <section
         id="zone-color"
         data-testid="calc-zone-color"
-        className="editorial-surface rounded-2xl p-6 sm:p-8"
+        className="editorial-surface rounded-[4px] p-6 sm:p-8"
       >
         <div className="flex flex-wrap items-center gap-2.5">
           <Compass className="h-5 w-5 text-[#6E1D1B]" aria-hidden="true" />
@@ -313,7 +313,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
           {/* Left: Inputs + Maroon Show Result */}
-          <div className="flex flex-col justify-between space-y-5 rounded-2xl border border-[#E6DFD3] bg-[#FAF8F5] p-5">
+          <div className="flex flex-col justify-between space-y-5 rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-5">
             <div className="space-y-5">
               <div>
                 <label className="block text-sm font-semibold text-[#23150F]">
@@ -327,7 +327,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
                       onClick={() => setRoom(r)}
                       data-testid={`zone-room-${r}`}
                       aria-pressed={room === r}
-                      className={`min-h-11 rounded-xl border px-3.5 text-sm font-semibold cursor-pointer ${
+                      className={`min-h-11 rounded-[4px] border px-3.5 text-sm font-semibold cursor-pointer ${
                         room === r
                           ? "border-[#6E1D1B] bg-[#6E1D1B] text-[#FAF8F5]"
                           : "border-[#E6DFD3] bg-[#FFFFFF] text-[#23150F] hover:border-[#6E1D1B]"
@@ -350,7 +350,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
                         ? "16 वास्तु ज़ोन चुनें"
                         : "16 Vastu Compass Zone"}
                   </span>
-                  <div className="inline-flex rounded-lg border border-[#E6DFD3] bg-[#FFFFFF] p-0.5 text-xs font-bold">
+                  <div className="inline-flex rounded-[4px] border border-[#E6DFD3] bg-[#FFFFFF] p-0.5 text-xs font-bold">
                     <button
                       type="button"
                       onClick={() => setZoneGridMode("8")}
@@ -385,7 +385,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
                         onClick={() => setZone(card.dir)}
                         data-testid={`zone-dir-${card.dir}`}
                         aria-pressed={zone === card.dir}
-                        className={`min-h-11 rounded-xl border px-2.5 py-2 text-left text-xs font-bold cursor-pointer ${
+                        className={`min-h-11 rounded-[4px] border px-2.5 py-2 text-left text-xs font-bold cursor-pointer ${
                           zone === card.dir
                             ? "border-[#6E1D1B] bg-[#6E1D1B] text-[#FAF8F5]"
                             : "border-[#E6DFD3] bg-[#FFFFFF] text-[#23150F] hover:border-[#6E1D1B]"
@@ -407,7 +407,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
                         onClick={() => setZone(z)}
                         data-testid={`zone-dir-${z}`}
                         aria-pressed={zone === z}
-                        className={`min-h-11 rounded-lg border text-xs font-bold cursor-pointer ${
+                        className={`min-h-11 rounded-[4px] border text-xs font-bold cursor-pointer ${
                           zone === z
                             ? "border-[#6E1D1B] bg-[#6E1D1B] text-[#FAF8F5]"
                             : "border-[#E6DFD3] bg-[#FFFFFF] text-[#23150F] hover:border-[#6E1D1B]"
@@ -433,7 +433,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
             ref={zoneResultRef}
             aria-live="polite"
             data-testid="zone-color-result"
-            className="flex flex-col justify-between rounded-2xl border border-[#C8A25A]/55 bg-[#FFFFFF] p-5 sm:p-6"
+            className="flex flex-col justify-between rounded-[4px] border border-[#C8A25A]/55 bg-[#FFFFFF] p-5 sm:p-6"
           >
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -441,7 +441,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
                   {isHindi ? zoneResult.elementHi : `${zoneResult.element} Element (${zone})`}
                 </span>
                 <span
-                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold ${
+                  className={`inline-flex items-center gap-1 rounded-[4px] px-2.5 py-1 text-xs font-bold ${
                     zoneResult.status === "ideal"
                       ? "bg-[#23150F] text-[#C8A25A]"
                       : zoneResult.status === "conflict"
@@ -476,7 +476,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
               </p>
 
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                <div className="rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-3.5">
+                <div className="rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-3.5">
                   <p className="text-xs font-bold text-[#23150F]">
                     {isHindi ? "संतुलित रंग" : "Balanced Colors"}
                   </p>
@@ -484,7 +484,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
                     {(isHindi ? zoneResult.balancedColorsHi : zoneResult.balancedColors).join(", ")}
                   </p>
                 </div>
-                <div className="rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-3.5">
+                <div className="rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-3.5">
                   <p className="text-xs font-bold text-[#6E1D1B]">
                     {isHindi ? "वर्जित रंग" : "Avoid Colors"}
                   </p>
@@ -502,7 +502,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
                     key={pid}
                     type="button"
                     onClick={() => addToCart(pid, true)}
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[#23150F] px-3.5 text-xs font-semibold text-[#FAF8F5] transition-colors hover:bg-[#311E16] cursor-pointer"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-[4px] bg-[#23150F] px-3.5 text-xs font-semibold text-[#FAF8F5] transition-colors hover:bg-[#311E16] cursor-pointer"
                   >
                     <Plus className="h-3.5 w-3.5 text-[#C8A25A]" />
                     <span>
@@ -526,7 +526,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
       <section
         id="ayadi"
         data-testid="calc-ayadi"
-        className="editorial-surface rounded-2xl p-6 sm:p-8"
+        className="editorial-surface rounded-[4px] p-6 sm:p-8"
       >
         <div className="flex flex-wrap items-center gap-2.5">
           <Ruler className="h-5 w-5 text-[#6E1D1B]" aria-hidden="true" />
@@ -544,7 +544,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]">
           {/* Left: Inputs + Maroon Show Result */}
-          <div className="flex flex-col justify-between space-y-4 rounded-2xl border border-[#E6DFD3] bg-[#FAF8F5] p-5">
+          <div className="flex flex-col justify-between space-y-4 rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-5">
             <div className="space-y-4">
               <div>
                 <label htmlFor="ayadi-unit" className="block text-sm font-semibold text-[#23150F]">
@@ -554,7 +554,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
                   id="ayadi-unit"
                   value={unit}
                   onChange={(e) => setUnit(e.target.value as DimensionUnit)}
-                  className="mt-1.5 min-h-11 w-full rounded-xl border border-[#E6DFD3] bg-[#FFFFFF] px-3 text-sm font-medium text-[#23150F]"
+                  className="mt-1.5 min-h-11 w-full rounded-[4px] border border-[#E6DFD3] bg-[#FFFFFF] px-3 text-sm font-medium text-[#23150F]"
                 >
                   <option value="feet">
                     {isHindi ? "फीट (1 हस्त = 1.5 फीट)" : "Feet (ft · 1 Hasta = 1.5 ft)"}
@@ -581,7 +581,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
                     step="any"
                     value={lengthInput}
                     onChange={(e) => setLengthInput(e.target.value)}
-                    className="tabular-nums mt-1.5 min-h-11 w-full rounded-xl border border-[#E6DFD3] bg-[#FFFFFF] px-3 text-sm text-[#23150F]"
+                    className="tabular-nums mt-1.5 min-h-11 w-full rounded-[4px] border border-[#E6DFD3] bg-[#FFFFFF] px-3 text-sm text-[#23150F]"
                   />
                 </div>
                 <div>
@@ -596,7 +596,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
                     step="any"
                     value={widthInput}
                     onChange={(e) => setWidthInput(e.target.value)}
-                    className="tabular-nums mt-1.5 min-h-11 w-full rounded-xl border border-[#E6DFD3] bg-[#FFFFFF] px-3 text-sm text-[#23150F]"
+                    className="tabular-nums mt-1.5 min-h-11 w-full rounded-[4px] border border-[#E6DFD3] bg-[#FFFFFF] px-3 text-sm text-[#23150F]"
                   />
                 </div>
               </div>
@@ -610,7 +610,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
                     setLengthInput("15");
                     setWidthInput("12");
                   }}
-                  className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[#C8A25A]/60 bg-[#FFFFFF] px-3 text-xs font-bold text-[#23150F] hover:border-[#6E1D1B] cursor-pointer"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-[4px] border border-[#C8A25A]/60 bg-[#FFFFFF] px-3 text-xs font-bold text-[#23150F] hover:border-[#6E1D1B] cursor-pointer"
                 >
                   <Sparkles className="h-3.5 w-3.5 text-[#6E1D1B]" aria-hidden="true" />
                   <span>{isHindi ? "उदाहरण (15×12 ft)" : "Load Example (15×12 ft)"}</span>
@@ -622,7 +622,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
                     setLengthInput("9");
                     setWidthInput("7");
                   }}
-                  className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[#E6DFD3] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#23150F] hover:border-[#6E1D1B] cursor-pointer"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-[4px] border border-[#E6DFD3] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#23150F] hover:border-[#6E1D1B] cursor-pointer"
                 >
                   <span>{isHindi ? "शुभ हस्त (9×7)" : "Auspicious (9×7 Hastas)"}</span>
                 </button>
@@ -639,14 +639,14 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
           {/* Right: Live Computed Result Panel */}
           <div
             ref={ayadiResultRef}
-            className="rounded-2xl border border-[#C8A25A]/55 bg-[#FFFFFF] p-5 sm:p-6"
+            className="rounded-[4px] border border-[#C8A25A]/55 bg-[#FFFFFF] p-5 sm:p-6"
           >
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#E6DFD3] pb-3 text-xs">
               <span className="tabular-nums font-bold text-[#23150F]">
                 {ayadiResult.lengthHastas} × {ayadiResult.widthHastas} Hastas (Area A = {ayadiResult.areaSqHastas} sq. Hastas)
               </span>
               <span
-                className={`rounded-full px-2.5 py-0.5 font-bold ${
+                className={`rounded-[4px] px-2.5 py-0.5 font-bold ${
                   ayadiResult.overallStatus === "auspicious"
                     ? "bg-[#23150F] text-[#C8A25A]"
                     : ayadiResult.overallStatus === "mixed"
@@ -673,7 +673,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
               data-testid="ayadi-results"
               className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
             >
-              <div className="rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-4">
+              <div className="rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-4">
                 <p className="text-xs font-semibold text-[#6E5B50]">Aya (Income · mod 12)</p>
                 <p data-testid="ayadi-aya" className="tabular-nums mt-1 font-display text-2xl font-bold text-[#23150F]">
                   {ayadiResult.aya}
@@ -683,7 +683,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-4">
+              <div className="rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-4">
                 <p className="text-xs font-semibold text-[#6E5B50]">Vyaya (Expenditure · mod 10)</p>
                 <p data-testid="ayadi-vyaya" className="tabular-nums mt-1 font-display text-2xl font-bold text-[#6E1D1B]">
                   {ayadiResult.vyaya}
@@ -691,7 +691,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
                 <p className="mt-1 text-xs text-[#55443B]">Optimal when Aya exceeds Vyaya</p>
               </div>
 
-              <div className="rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-4">
+              <div className="rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-4">
                 <p className="text-xs font-semibold text-[#6E5B50]">Yoni (Orientation · mod 8)</p>
                 <p data-testid="ayadi-yoni" className="tabular-nums mt-1 font-display text-2xl font-bold text-[#23150F]">
                   {ayadiResult.yoni}
@@ -701,21 +701,21 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-4">
+              <div className="rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-4">
                 <p className="text-xs font-semibold text-[#6E5B50]">Riksh / Nakshatra (mod 27)</p>
                 <p className="tabular-nums mt-1 font-display text-xl font-bold text-[#23150F]">
                   {ayadiResult.riksh} · {ayadiResult.nakshatraName}
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-4">
+              <div className="rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-4">
                 <p className="text-xs font-semibold text-[#6E5B50]">Vara (Weekday · mod 7)</p>
                 <p className="tabular-nums mt-1 font-display text-xl font-bold text-[#23150F]">
                   {ayadiResult.vara} · {ayadiResult.varaName}
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-4">
+              <div className="rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-4">
                 <p className="text-xs font-semibold text-[#6E5B50]">Tithi (Lunar Day · mod 30)</p>
                 <p className="tabular-nums mt-1 font-display text-xl font-bold text-[#23150F]">
                   {ayadiResult.tithi}
@@ -736,7 +736,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
       <section
         id="home-scorer"
         data-testid="calc-home-scorer"
-        className="editorial-surface rounded-2xl p-6 sm:p-8"
+        className="editorial-surface rounded-[4px] p-6 sm:p-8"
       >
         <div className="flex flex-wrap items-center gap-2.5">
           <BarChart3 className="h-5 w-5 text-[#6E1D1B]" aria-hidden="true" />
@@ -775,7 +775,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
                     setProjectType(pt.id);
                     setAnswers(pt.presetAnswers);
                   }}
-                  className={`inline-flex min-h-11 items-center gap-1.5 rounded-xl border px-3.5 text-xs font-bold cursor-pointer ${
+                  className={`inline-flex min-h-11 items-center gap-1.5 rounded-[4px] border px-3.5 text-xs font-bold cursor-pointer ${
                     active
                       ? "border-[#6E1D1B] bg-[#6E1D1B] text-[#FAF8F5]"
                       : "border-[#E6DFD3] bg-[#FAF8F5] text-[#23150F] hover:border-[#6E1D1B]"
@@ -793,7 +793,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
               type="button"
               data-testid="scorer-load-example"
               onClick={() => setAnswers(SEVERE_EXAMPLE_ANSWERS)}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[#C8A25A]/60 bg-[#FAF8F5] px-3 text-xs font-bold text-[#23150F] hover:border-[#6E1D1B] cursor-pointer"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-[4px] border border-[#C8A25A]/60 bg-[#FAF8F5] px-3 text-xs font-bold text-[#23150F] hover:border-[#6E1D1B] cursor-pointer"
             >
               <Sparkles className="h-3.5 w-3.5 text-[#6E1D1B]" aria-hidden="true" />
               <span>{isHindi ? "दोष उदाहरण लोड करें" : "Load Example (Defects)"}</span>
@@ -804,7 +804,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
                 const activeChip = PROJECT_TYPE_CHIPS.find((p) => p.id === projectType);
                 setAnswers(activeChip ? activeChip.presetAnswers : DEFAULT_ANSWERS);
               }}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[#E6DFD3] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#6E5B50] hover:text-[#23150F] cursor-pointer"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-[4px] border border-[#E6DFD3] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#6E5B50] hover:text-[#23150F] cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{isHindi ? "रीसेट" : "Reset"}</span>
@@ -814,12 +814,12 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)]">
           {/* Left: 8 Room Inputs + Maroon Show Result */}
-          <div className="flex flex-col justify-between space-y-5 rounded-2xl border border-[#E6DFD3] bg-[#FAF8F5] p-5">
+          <div className="flex flex-col justify-between space-y-5 rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-5">
             <div className="grid gap-3 sm:grid-cols-2">
               {HOME_CHECKLIST_QUESTIONS.map((q) => {
                 const qResult = homeScoreResult.questionScores.find((r) => r.key === q.key)!;
                 return (
-                  <div key={q.key} className="rounded-xl border border-[#E6DFD3] bg-[#FFFFFF] p-3.5">
+                  <div key={q.key} className="rounded-[4px] border border-[#E6DFD3] bg-[#FFFFFF] p-3.5">
                     <div className="flex items-center justify-between gap-2">
                       <label htmlFor={`scorer-${q.key}`} className="text-sm font-bold text-[#23150F]">
                         {isHindi ? q.labelHi : q.labelEn}
@@ -846,7 +846,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
                           [q.key]: e.target.value as (typeof VASTU_8_DIRECTIONS)[number],
                         }))
                       }
-                      className="mt-2 min-h-11 w-full rounded-lg border border-[#E6DFD3] bg-[#FAF8F5] px-3 text-sm font-medium text-[#23150F]"
+                      className="mt-2 min-h-11 w-full rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] px-3 text-sm font-medium text-[#23150F]"
                     >
                       {VASTU_8_DIRECTIONS.map((dir) => (
                         <option key={dir} value={dir}>
@@ -871,7 +871,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
             ref={scorerResultRef}
             aria-live="polite"
             data-testid="home-scorer-output"
-            className="flex flex-col justify-between rounded-2xl border border-[#C8A25A]/55 bg-[#FFFFFF] p-5 sm:p-6"
+            className="flex flex-col justify-between rounded-[4px] border border-[#C8A25A]/55 bg-[#FFFFFF] p-5 sm:p-6"
           >
             <div>
               <div className="flex flex-wrap items-baseline justify-between gap-3">
@@ -883,7 +883,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
                     {homeScoreResult.totalScore} / 100
                   </p>
                 </div>
-                <span className="rounded-lg bg-[#23150F] px-3 py-1 text-xs font-bold text-[#C8A25A]">
+                <span className="rounded-[4px] bg-[#23150F] px-3 py-1 text-xs font-bold text-[#C8A25A]">
                   {isHindi ? homeScoreResult.gradeHi : homeScoreResult.grade}
                 </span>
               </div>
@@ -902,9 +902,9 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
                         <span>{isHindi ? meta.elementHi : el}</span>
                         <span className="tabular-nums">{pct}%</span>
                       </div>
-                      <div className="h-3 w-full overflow-hidden rounded-full border border-[#E6DFD3] bg-[#FAF8F5]">
+                      <div className="h-3 w-full overflow-hidden rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5]">
                         <div
-                          className="h-full rounded-full transition-all duration-300"
+                          className="h-full rounded-[4px] transition-all duration-300"
                           style={{ width: `${pct}%`, backgroundColor: meta.colorSwatchHex }}
                         />
                       </div>
@@ -941,7 +941,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
                     ].join("\n"),
                   )
                 }
-                className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-[#6E1D1B] px-4 text-sm font-bold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D] cursor-pointer"
+                className="inline-flex min-h-11 w-full items-center justify-center rounded-[4px] bg-[#6E1D1B] px-4 text-sm font-bold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D] cursor-pointer"
               >
                 {isHindi
                   ? "रिपोर्ट सारांश व परामर्श सलाह प्राप्त करें"
@@ -962,7 +962,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
       <section
         id="numerology"
         data-testid="calc-numerology"
-        className="editorial-surface rounded-2xl p-6 sm:p-8"
+        className="editorial-surface rounded-[4px] p-6 sm:p-8"
       >
         <div className="flex flex-wrap items-center gap-2.5">
           <Sparkles className="h-5 w-5 text-[#6E1D1B]" aria-hidden="true" />
@@ -980,7 +980,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
           {/* Left: DOB Input + Universal Year Summary + Maroon Show Result */}
-          <div className="flex flex-col justify-between space-y-4 rounded-2xl border border-[#E6DFD3] bg-[#FAF8F5] p-5">
+          <div className="flex flex-col justify-between space-y-4 rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-5">
             <div>
               <label htmlFor="numerology-dob" className="block text-sm font-semibold text-[#23150F]">
                 {isHindi ? "जन्मतिथि (DD / MM / YYYY)" : "Date of Birth (DD / MM / YYYY)"}
@@ -991,9 +991,9 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
                 type="date"
                 value={dob}
                 onChange={(e) => setDob(e.target.value)}
-                className="tabular-nums mt-2 min-h-11 w-full rounded-xl border border-[#E6DFD3] bg-[#FFFFFF] px-3 text-sm font-medium text-[#23150F]"
+                className="tabular-nums mt-2 min-h-11 w-full rounded-[4px] border border-[#E6DFD3] bg-[#FFFFFF] px-3 text-sm font-medium text-[#23150F]"
               />
-              <div className="mt-3.5 rounded-xl border border-[#E6DFD3] bg-[#FFFFFF] p-3.5 text-xs text-[#55443B]">
+              <div className="mt-3.5 rounded-[4px] border border-[#E6DFD3] bg-[#FFFFFF] p-3.5 text-xs text-[#55443B]">
                 <p className="font-bold text-[#23150F]">
                   {isHindi
                     ? `सार्वभौमिक वर्ष ${universalCycle.referenceYear}: अंक ${universalCycle.universalYear} · व्यक्तिगत वर्ष: ${universalCycle.personalYear}`
@@ -1017,11 +1017,11 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
           {/* Right: Live Computed Moolank & Bhagyank Result Panel */}
           <div
             ref={numResultRef}
-            className="grid gap-4 rounded-2xl border border-[#C8A25A]/55 bg-[#FFFFFF] p-5 sm:grid-cols-2 sm:p-6"
+            className="grid gap-4 rounded-[4px] border border-[#C8A25A]/55 bg-[#FFFFFF] p-5 sm:grid-cols-2 sm:p-6"
           >
             <div
               data-testid="numerology-moolank-card"
-              className="rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-5"
+              className="rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-5"
             >
               <div className="flex items-baseline justify-between">
                 <span className="text-xs font-bold text-[#6E5B50]">
@@ -1070,7 +1070,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
 
             <div
               data-testid="numerology-bhagyank-card"
-              className="flex flex-col justify-between rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-5"
+              className="flex flex-col justify-between rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-5"
             >
               <div>
                 <div className="flex items-baseline justify-between">
@@ -1121,7 +1121,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
                       key={pid}
                       type="button"
                       onClick={() => addToCart(pid, true)}
-                      className="inline-flex min-h-11 items-center gap-1 rounded-lg bg-[#23150F] px-3 text-xs font-semibold text-[#FAF8F5] transition-colors hover:bg-[#311E16] cursor-pointer"
+                      className="inline-flex min-h-11 items-center gap-1 rounded-[4px] bg-[#23150F] px-3 text-xs font-semibold text-[#FAF8F5] transition-colors hover:bg-[#311E16] cursor-pointer"
                     >
                       <Plus className="h-3 w-3 text-[#C8A25A]" />
                       <span>{isHindi ? prod.nameHi : prod.nameEn}</span>
@@ -1144,7 +1144,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
       <section
         id="panch-tatva"
         data-testid="calc-universal-facing"
-        className="editorial-surface rounded-2xl p-6 sm:p-8"
+        className="editorial-surface rounded-[4px] p-6 sm:p-8"
       >
         <h2 className="font-display text-2xl font-bold text-[#23150F]">
           {isHindi
@@ -1159,13 +1159,13 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
 
         {/* 2-Column Split Card: Inputs + Show Result on Left, Live Result on Right */}
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
-          <div className="flex flex-col justify-between space-y-4 rounded-2xl border border-[#E6DFD3] bg-[#FAF8F5] p-5">
+          <div className="flex flex-col justify-between space-y-4 rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-5">
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-sm font-bold text-[#23150F]">
                   {isHindi ? "मुख्य द्वार की मुखी दिशा चुनें" : "Select Main Entrance Facing"}
                 </span>
-                <div className="inline-flex rounded-lg border border-[#E6DFD3] bg-[#FFFFFF] p-0.5 text-xs font-bold">
+                <div className="inline-flex rounded-[4px] border border-[#E6DFD3] bg-[#FFFFFF] p-0.5 text-xs font-bold">
                   <button
                     type="button"
                     onClick={() => setFacingOverlayDob(false)}
@@ -1198,7 +1198,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
                     type="button"
                     onClick={() => setEntranceFacing(card.dir)}
                     aria-pressed={entranceFacing === card.dir}
-                    className={`min-h-11 rounded-xl border px-2.5 py-2 text-left text-xs font-bold cursor-pointer ${
+                    className={`min-h-11 rounded-[4px] border px-2.5 py-2 text-left text-xs font-bold cursor-pointer ${
                       entranceFacing === card.dir
                         ? "border-[#6E1D1B] bg-[#6E1D1B] text-[#FAF8F5]"
                         : "border-[#E6DFD3] bg-[#FFFFFF] text-[#23150F] hover:border-[#6E1D1B]"
@@ -1223,7 +1223,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
           <div
             ref={facingResultRef}
             aria-live="polite"
-            className="flex flex-col justify-between rounded-2xl border border-[#C8A25A]/55 bg-[#FFFFFF] p-5 sm:p-6"
+            className="flex flex-col justify-between rounded-[4px] border border-[#C8A25A]/55 bg-[#FFFFFF] p-5 sm:p-6"
           >
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1231,7 +1231,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
                   {isHindi ? "32-पद प्रवेश मूल्यांकन" : "32-Pada Entrance Evaluation"}
                 </span>
                 <span
-                  className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                  className={`rounded-[4px] px-2.5 py-0.5 text-xs font-bold ${
                     facingEval.universalVerdict === "auspicious"
                       ? "bg-[#23150F] text-[#C8A25A]"
                       : facingEval.universalVerdict === "pada_selective"
@@ -1261,7 +1261,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
               </p>
 
               <div className="mt-3.5 grid gap-2.5 text-xs sm:grid-cols-2">
-                <div className="rounded-lg border border-[#E6DFD3] bg-[#FAF8F5] p-3">
+                <div className="rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-3">
                   <p className="font-bold text-[#23150F]">
                     {isHindi ? "शुभ प्रवेश पद" : "Auspicious Padas"}
                   </p>
@@ -1273,7 +1273,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
                         : "None (avoid main entrance here)"}
                   </p>
                 </div>
-                <div className="rounded-lg border border-[#E6DFD3] bg-[#FAF8F5] p-3">
+                <div className="rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-3">
                   <p className="font-bold text-[#6E1D1B]">
                     {isHindi ? "सावधानी / सीलिंग पद" : "Caution / Seal Padas"}
                   </p>
@@ -1295,7 +1295,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
                     key={`facing-prod-${pid}`}
                     type="button"
                     onClick={() => addToCart(pid, true)}
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[#23150F] px-3 text-xs font-semibold text-[#FAF8F5] transition-colors hover:bg-[#311E16] cursor-pointer"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-[4px] bg-[#23150F] px-3 text-xs font-semibold text-[#FAF8F5] transition-colors hover:bg-[#311E16] cursor-pointer"
                   >
                     <Plus className="h-3.5 w-3.5 text-[#C8A25A]" aria-hidden="true" />
                     <span>{isHindi ? prod.nameHi : prod.nameEn}</span>
@@ -1325,7 +1325,7 @@ export function CalculatorsSuite({ initialZone = "NE" }: { initialZone?: VastuZo
                     <td className="py-3.5 pr-4 font-bold text-[#23150F]">
                       <span className="inline-flex items-center gap-2">
                         <span
-                          className="h-3 w-3 rounded-full"
+                          className="h-3 w-3 rounded-[4px]"
                           style={{ backgroundColor: meta.colorSwatchHex }}
                           aria-hidden="true"
                         />

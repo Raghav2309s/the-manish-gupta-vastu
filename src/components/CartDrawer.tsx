@@ -158,7 +158,7 @@ export function CartDrawer() {
                 type="button"
                 onClick={() => setIsCartOpen(false)}
                 aria-label="Close cart drawer"
-                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-[#E6DFD3] text-[#23150F] hover:border-[#6E1D1B] cursor-pointer"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[4px] border border-[#E6DFD3] text-[#23150F] hover:border-[#6E1D1B] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -169,7 +169,7 @@ export function CartDrawer() {
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span
                   data-testid="cart-bundle-milestone"
-                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold ${
+                  className={`inline-flex items-center gap-1 rounded-[4px] px-2.5 py-0.5 font-bold ${
                     itemCount >= 2
                       ? "bg-[#6E1D1B] text-[#FAF8F5]"
                       : "border border-[#E6DFD3] bg-[#FAF8F5] text-[#55443B]"
@@ -188,7 +188,7 @@ export function CartDrawer() {
                 </span>
                 <span
                   data-testid="cart-shipping-milestone"
-                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold ${
+                  className={`inline-flex items-center gap-1 rounded-[4px] px-2.5 py-0.5 font-bold ${
                     remainingForFreeShippingInr === 0
                       ? "bg-[#6E1D1B] text-[#FAF8F5]"
                       : "border border-[#E6DFD3] bg-[#FAF8F5] text-[#6E1D1B]"
@@ -226,10 +226,10 @@ export function CartDrawer() {
                 aria-valuenow={freeShippingProgressPct}
                 aria-valuemin={0}
                 aria-valuemax={100}
-                className="h-2.5 w-full overflow-hidden rounded-full border border-[#E6DFD3] bg-[#FAF8F5]"
+                className="h-2.5 w-full overflow-hidden rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5]"
               >
                 <div
-                  className="h-full rounded-full bg-[#6E1D1B] transition-all duration-300"
+                  className="h-full rounded-[4px] bg-[#6E1D1B] transition-all duration-300"
                   style={{ width: `${freeShippingProgressPct}%` }}
                 />
               </div>
@@ -238,7 +238,7 @@ export function CartDrawer() {
             {/* Items */}
             <div className="flex-1 overflow-y-auto px-5 py-4">
               {items.length === 0 ? (
-                <div className="rounded-xl border border-[#E6DFD3] bg-[#FFFFFF] p-6 text-center">
+                <div className="rounded-[4px] border border-[#E6DFD3] bg-[#FFFFFF] p-6 text-center">
                   <p className="font-display text-base font-semibold text-[#23150F]">
                     {locale === "hi" ? "आपका कार्ट खाली है" : "Your remedy cart is empty"}
                   </p>
@@ -250,7 +250,7 @@ export function CartDrawer() {
                   <Link
                     href="/shop/all"
                     onClick={() => setIsCartOpen(false)}
-                    className="mt-4 inline-flex min-h-11 items-center justify-center rounded-xl bg-[#6E1D1B] px-4 text-sm font-semibold text-[#FAF8F5]"
+                    className="mt-4 inline-flex min-h-11 items-center justify-center rounded-[4px] bg-[#6E1D1B] px-4 text-sm font-semibold text-[#FAF8F5]"
                   >
                     {locale === "hi" ? "उपाय स्टोर देखें" : "Explore Remedy Store"}
                   </Link>
@@ -260,7 +260,7 @@ export function CartDrawer() {
                   {items.map(({ product, quantity }) => (
                     <li
                       key={product.id}
-                      className="rounded-xl border border-[#E6DFD3] bg-[#FFFFFF] p-4"
+                      className="rounded-[4px] border border-[#E6DFD3] bg-[#FFFFFF] p-4"
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div>
@@ -284,14 +284,14 @@ export function CartDrawer() {
                           type="button"
                           onClick={() => removeFromCart(product.id)}
                           aria-label={`Remove ${product.nameEn}`}
-                          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-[#E6DFD3] text-[#6E5B50] hover:border-[#6E1D1B] hover:text-[#6E1D1B] cursor-pointer"
+                          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[4px] border border-[#E6DFD3] text-[#6E5B50] hover:border-[#6E1D1B] hover:text-[#6E1D1B] cursor-pointer"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
                       </div>
 
                       <div className="mt-3 flex items-center justify-between">
-                        <div className="inline-flex items-center rounded-lg border border-[#E6DFD3]">
+                        <div className="inline-flex items-center rounded-[4px] border border-[#E6DFD3]">
                           <button
                             type="button"
                             onClick={() => updateQuantity(product.id, -1)}
@@ -351,7 +351,7 @@ export function CartDrawer() {
                       href={whatsappCartUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-[#6E1D1B] px-4 text-sm font-bold text-[#FAF8F5] hover:bg-[#7A1F1D]"
+                      className="inline-flex min-h-11 w-full items-center justify-center rounded-[4px] bg-[#6E1D1B] px-4 text-sm font-bold text-[#FAF8F5] hover:bg-[#7A1F1D]"
                     >
                       {locale === "hi" ? "WhatsApp द्वारा ऑर्डर करें" : "Proceed via WhatsApp Order"}
                     </a>
@@ -359,7 +359,7 @@ export function CartDrawer() {
                     <button
                       type="button"
                       onClick={() => handleCopyText(cartSummaryText)}
-                      className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#6E1D1B] px-4 text-sm font-bold text-[#FAF8F5] hover:bg-[#7A1F1D] cursor-pointer"
+                      className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[4px] bg-[#6E1D1B] px-4 text-sm font-bold text-[#FAF8F5] hover:bg-[#7A1F1D] cursor-pointer"
                     >
                       {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                       <span>
@@ -378,14 +378,14 @@ export function CartDrawer() {
                     <Link
                       href="/consultation"
                       onClick={() => setIsCartOpen(false)}
-                      className="inline-flex min-h-11 flex-1 items-center justify-center rounded-xl border border-[#6E1D1B] px-3 text-sm font-semibold text-[#6E1D1B] hover:bg-[#FAF8F5]"
+                      className="inline-flex min-h-11 flex-1 items-center justify-center rounded-[4px] border border-[#6E1D1B] px-3 text-sm font-semibold text-[#6E1D1B] hover:bg-[#FAF8F5]"
                     >
                       {locale === "hi" ? "परामर्श के साथ जोड़ें" : "Pair with Consultation"}
                     </Link>
                     <button
                       type="button"
                       onClick={clearCart}
-                      className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[#E6DFD3] px-3 text-xs font-semibold text-[#6E5B50] hover:border-[#6E1D1B] cursor-pointer"
+                      className="inline-flex min-h-11 items-center justify-center rounded-[4px] border border-[#E6DFD3] px-3 text-xs font-semibold text-[#6E5B50] hover:border-[#6E1D1B] cursor-pointer"
                     >
                       {locale === "hi" ? "खाली करें" : "Clear"}
                     </button>
@@ -406,7 +406,7 @@ export function CartDrawer() {
             role="dialog"
             aria-modal="true"
             aria-label={inquiry.subject}
-            className="w-full max-w-lg rounded-2xl border border-[#E6DFD3] bg-[#FFFFFF] p-6"
+            className="w-full max-w-lg rounded-[4px] border border-[#E6DFD3] bg-[#FFFFFF] p-6"
           >
             <div className="flex items-start justify-between gap-3">
               <div>
@@ -425,13 +425,13 @@ export function CartDrawer() {
                 type="button"
                 onClick={closeInquiry}
                 aria-label="Close inquiry modal"
-                className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-xl border border-[#E6DFD3] text-[#23150F] cursor-pointer"
+                className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-[4px] border border-[#E6DFD3] text-[#23150F] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <pre className="mt-4 max-h-48 overflow-auto whitespace-pre-wrap rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-3.5 text-xs text-[#23150F]">
+            <pre className="mt-4 max-h-48 overflow-auto whitespace-pre-wrap rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-3.5 text-xs text-[#23150F]">
               {inquiry.summary}
             </pre>
 
@@ -441,7 +441,7 @@ export function CartDrawer() {
                   href={buildWhatsAppUrl(inquiry.summary) ?? "#"}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#6E1D1B] px-4 text-sm font-bold text-[#FAF8F5]"
+                  className="inline-flex min-h-11 items-center justify-center rounded-[4px] bg-[#6E1D1B] px-4 text-sm font-bold text-[#FAF8F5]"
                 >
                   Open WhatsApp
                 </a>
@@ -449,7 +449,7 @@ export function CartDrawer() {
               <button
                 type="button"
                 onClick={() => handleCopyText(inquiry.summary)}
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#23150F] px-4 text-sm font-semibold text-[#FAF8F5] cursor-pointer"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[4px] bg-[#23150F] px-4 text-sm font-semibold text-[#FAF8F5] cursor-pointer"
               >
                 {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                 <span>{copied ? "Copied" : "Copy Inquiry Brief"}</span>
@@ -457,14 +457,14 @@ export function CartDrawer() {
               <Link
                 href="/contact"
                 onClick={closeInquiry}
-                className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[#E6DFD3] px-4 text-sm font-semibold text-[#23150F] hover:border-[#6E1D1B]"
+                className="inline-flex min-h-11 items-center justify-center rounded-[4px] border border-[#E6DFD3] px-4 text-sm font-semibold text-[#23150F] hover:border-[#6E1D1B]"
               >
                 {locale === "hi" ? "स्टूडियो संपर्क फॉर्म" : "Contact Studio"}
               </Link>
               <Link
                 href="/consultation"
                 onClick={closeInquiry}
-                className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[#E6DFD3] px-4 text-sm font-semibold text-[#23150F] hover:border-[#6E1D1B]"
+                className="inline-flex min-h-11 items-center justify-center rounded-[4px] border border-[#E6DFD3] px-4 text-sm font-semibold text-[#23150F] hover:border-[#6E1D1B]"
               >
                 {locale === "hi" ? "परामर्श बुकिंग फॉर्म" : "Go to Booking Form"}
               </Link>

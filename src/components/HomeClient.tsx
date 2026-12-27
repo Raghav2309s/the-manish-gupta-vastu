@@ -4,8 +4,10 @@ import React from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  ArrowUpRight,
   BookOpen,
   Building2,
+  Check,
   CheckCircle2,
   Compass,
   Factory,
@@ -17,8 +19,9 @@ import {
 } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { CompassWatermark } from "@/components/CompassWatermark";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { DEVTAS_45 } from "@/data/devtas";
-import { getStudioLocationLabel, siteConfig } from "@/config/site";
+import { siteConfig } from "@/config/site";
 import { polarToCartesian, wedgePath } from "@/lib/svg-geometry";
 
 const INNER_PREVIEW_CELLS = DEVTAS_45.filter((d) => d.ring === "inner");
@@ -122,8 +125,6 @@ function CompactMandalaMedallion({ isHindi }: { isHindi: boolean }) {
 export function HomeClient() {
   const { locale } = useApp();
   const isHindi = locale === "hi";
-  const studioLocation = getStudioLocationLabel();
-
   const headingSpacing = isHindi
     ? "leading-[1.35] tracking-normal"
     : "leading-[1.13] tracking-tight";
@@ -225,6 +226,29 @@ export function HomeClient() {
     },
   ];
 
+  const aboutHighlights = [
+    {
+      en: "12+ years of residential, commercial, and industrial Vastu practice",
+      hi: "आवासीय, व्यावसायिक व औद्योगिक वास्तु में 12+ वर्षों का अभ्यास",
+    },
+    {
+      en: "Civil Engineering experience grounded in real structural constraints",
+      hi: "वास्तविक संरचनात्मक सीमाओं की समझ के साथ सिविल इंजीनियरिंग अनुभव",
+    },
+    {
+      en: "45-Devta, 16-zone, and Universal 32-Pada spatial analysis",
+      hi: "45-देवता, 16-ज़ोन और यूनिवर्सल 32-पद स्थानिक विश्लेषण",
+    },
+    {
+      en: "Practical remedies without demolition or fear-based predictions",
+      hi: "बिना तोड़फोड़ या भय-आधारित भविष्यवाणी के व्यावहारिक उपाय",
+    },
+    {
+      en: "On-site guidance from Jodhpur and online consultations across India",
+      hi: "जोधपुर से ऑन-साइट मार्गदर्शन व पूरे भारत में ऑनलाइन परामर्श",
+    },
+  ];
+
   const freeToolsCards = [
     {
       icon: Home,
@@ -306,7 +330,7 @@ export function HomeClient() {
         data-testid="home-band-hero"
         className="relative overflow-hidden border-b border-[#C8A25A]/25 bg-[#23150F] text-[#FAF8F5]"
       >
-        <CompassWatermark className="absolute -right-24 -top-20 h-[360px] w-[360px] opacity-[0.10] sm:-right-16 sm:-top-12 sm:h-[520px] sm:w-[520px] sm:opacity-[0.22]" />
+        <CompassWatermark className="absolute -right-48 -top-28 h-[46rem] w-[46rem] opacity-[0.10] sm:-right-28 sm:-top-24 sm:opacity-[0.25]" />
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 pt-12 pb-12 sm:px-6 sm:pt-16 sm:pb-16 lg:px-8 lg:pt-20">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1.18fr)_minmax(0,0.82fr)] lg:items-center lg:gap-12">
@@ -338,7 +362,7 @@ export function HomeClient() {
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <Link
                   href="/consultation"
-                  className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#C8A25A] px-6 text-sm font-bold text-[#23150F] transition-colors hover:bg-[#D6B36E]"
+                  className="inline-flex min-h-12 items-center gap-2 rounded-[4px] bg-[#C8A25A] px-6 text-sm font-bold text-[#23150F] transition-colors hover:bg-[#D6B36E]"
                 >
                   <span>{isHindi ? "परामर्श बुक करें" : "Book Consultation"}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -346,7 +370,7 @@ export function HomeClient() {
 
                 <Link
                   href="/tools"
-                  className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-[#C8A25A]/60 px-5 text-sm font-semibold text-[#FAF8F5] transition-colors hover:bg-[#FAF8F5]/10"
+                  className="inline-flex min-h-12 items-center gap-2 rounded-[4px] border border-[#C8A25A]/60 px-5 text-sm font-semibold text-[#FAF8F5] transition-colors hover:bg-[#FAF8F5]/10"
                 >
                   <span>{isHindi ? "निःशुल्क टूल आज़माएं" : "Try a free tool"}</span>
                 </Link>
@@ -358,19 +382,13 @@ export function HomeClient() {
               aria-label={isHindi ? "मनीष गुप्ता परामर्श प्रोफ़ाइल" : "Manish Gupta consultant portrait frame"}
               className="mx-auto w-full max-w-sm lg:ml-auto lg:mr-0"
             >
-              <div className="relative overflow-hidden rounded-2xl border border-[#C8A25A]/40 bg-[#311E16] p-5">
-                <div className="relative aspect-[4/4.4] overflow-hidden rounded-xl border border-[#C8A25A]/30 bg-[#23150F]">
+              <div className="relative overflow-hidden rounded-[4px] border border-[#C8A25A]/40 bg-[#311E16] p-0.5">
+                <div className="relative aspect-[4/4.4] overflow-hidden rounded-[4px] border border-[#C8A25A]/65 bg-[#23150F]">
                   <img
                     src="/images/manish-gupta-portrait.webp"
                     alt={isHindi ? "मनीष गुप्ता — वास्तु एवं अंक ज्योतिष परामर्शदाता, जोधपुर" : "Manish Gupta — Vastu and Numerology consultant, Jodhpur"}
                     className="h-full w-full object-cover object-top"
                   />
-                  <div className="absolute inset-x-0 bottom-0 border-t border-[#C8A25A]/25 bg-[#23150F]/92 px-5 py-3.5 text-center">
-                    <p className="font-display text-xl font-bold text-[#FAF8F5]">
-                      {siteConfig.practitionerName}
-                    </p>
-                    <p className="mt-0.5 text-xs text-[#E5DBC9]">{studioLocation}</p>
-                  </div>
                 </div>
               </div>
             </aside>
@@ -382,7 +400,7 @@ export function HomeClient() {
           <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-3 px-4 py-4 sm:px-6 md:grid-cols-4 lg:px-8">
             {heroCredentials.map((cred) => (
               <div key={cred.en} className="flex items-center gap-2 text-xs font-semibold text-[#FAF8F5] sm:text-sm">
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#C8A25A]" aria-hidden="true" />
+                <span className="h-1.5 w-1.5 shrink-0 rounded-[4px] bg-[#C8A25A]" aria-hidden="true" />
                 <span>{isHindi ? cred.hi : cred.en}</span>
               </div>
             ))}
@@ -395,7 +413,7 @@ export function HomeClient() {
         data-testid="home-band-paths"
         className="border-b border-[#E6DFD3] bg-[#FAF8F5]"
       >
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <ScrollReveal delay={70} className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
           <div className="flex flex-col justify-between gap-3 border-b border-[#E6DFD3] pb-6 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
               <h2
@@ -425,21 +443,21 @@ export function HomeClient() {
                 <Link
                   key={path.num}
                   href={path.href}
-                  className="editorial-surface group flex flex-col justify-between overflow-hidden rounded-2xl p-6 transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-[#6E1D1B] sm:p-7"
+                  className="group flex flex-col justify-between overflow-hidden rounded-[4px] border border-[#E6DFD3] bg-white p-6 shadow-[var(--shadow-editorial)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-[#6E1D1B] hover:shadow-[var(--shadow-card-hover)] sm:p-7"
                 >
                   <div>
                     <div className="-mx-6 -mt-6 mb-5 overflow-hidden sm:-mx-7 sm:-mt-7">
                       <img
                         src={path.image}
                         alt={isHindi ? `${path.titleHi} वास्तु परामर्श` : `${path.titleEn} Vastu consultation`}
-                        className="aspect-[16/10] h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                        className="aspect-[4/3] h-full w-full bg-[#F3EFE8] object-contain transition-transform duration-500 group-hover:scale-[1.03]"
                       />
                     </div>
                     <div className="flex items-center justify-between border-b border-[#E6DFD3] pb-3.5">
                       <span className="tabular-nums font-display text-lg font-bold text-[#6E1D1B]">
                         {path.num}
                       </span>
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#C8A25A]/45 bg-[#FAF8F5] text-[#6E1D1B]">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-[4px] border border-[#C8A25A]/45 bg-[#FAF8F5] text-[#6E1D1B]">
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </span>
                     </div>
@@ -459,16 +477,18 @@ export function HomeClient() {
 
                   <span className="mt-6 inline-flex items-center justify-between border-t border-[#E6DFD3] pt-4 text-xs font-bold text-[#6E1D1B] sm:text-sm">
                     <span>{isHindi ? path.ctaHi : path.ctaEn}</span>
-                    <ArrowRight
-                      className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#6E1D1B]/45 text-[#6E1D1B] transition-colors group-hover:border-[#6E1D1B] group-hover:bg-[#6E1D1B] group-hover:text-white">
+                      <ArrowUpRight
+                        className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden="true"
+                      />
+                    </span>
                   </span>
                 </Link>
               );
             })}
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* Band 3: About Manish Gupta + 4-Pillar Approach */}
@@ -476,10 +496,10 @@ export function HomeClient() {
         data-testid="home-band-about"
         className="border-b border-[#E6DFD3] bg-[#FFFFFF]"
       >
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-start">
+        <ScrollReveal delay={100} className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-center">
             <div>
-              <p className="text-xs font-bold text-[#6E1D1B]">
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#6E1D1B]">
                 {isHindi ? "परामर्शदाता परिचय एवं दृष्टिकोण" : "About the Consultant"}
               </p>
               <h2
@@ -498,42 +518,74 @@ export function HomeClient() {
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <Link
                   href="/about"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#6E1D1B] px-5 text-sm font-bold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D]"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-[4px] bg-[#6E1D1B] px-5 text-sm font-bold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D]"
                 >
-                  <span>{isHindi ? "पूर्ण परिचय व कार्यप्रणाली पढ़ें" : "Read full profile & methodology"}</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <span>{isHindi ? "मनीष के बारे में अधिक" : "More about Manish"}</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              {approachPillars.map((pillar) => (
-                <article
-                  key={pillar.titleEn}
-                  className="editorial-surface rounded-2xl border-t-2 border-t-[#C8A25A] bg-[#FAF8F5] p-5"
+            <ul className="grid gap-3">
+              {aboutHighlights.map((highlight) => (
+                <li
+                  key={highlight.en}
+                  className="flex items-center gap-3 rounded-[4px] border border-[#E6DFD3] bg-white px-4 py-3.5 shadow-[var(--shadow-editorial)] sm:px-5"
                 >
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#6E1D1B]" aria-hidden="true" />
-                    <h3 className={`font-display text-lg font-bold text-[#23150F] ${subheadingSpacing}`}>
-                      {isHindi ? pillar.titleHi : pillar.titleEn}
-                    </h3>
-                  </div>
-                  <p className={`mt-2 text-xs text-[#55443B] sm:text-sm ${bodySpacing}`}>
-                    {isHindi ? pillar.detailHi : pillar.detailEn}
-                  </p>
-                </article>
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#6E1D1B] text-white">
+                    <Check className="h-4 w-4" strokeWidth={3} aria-hidden="true" />
+                  </span>
+                  <span className={`text-sm font-medium text-[#23150F] ${bodySpacing}`}>
+                    {isHindi ? highlight.hi : highlight.en}
+                  </span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
-      {/* Band 4: Numerology Consultations (Personal vs. Business 2-card split -> /numerology) */}
+      {/* Band 4: How Manish Works */}
+      <section
+        data-testid="home-band-approach"
+        className="border-b border-[#E6DFD3] bg-[#FAF8F5]"
+      >
+        <ScrollReveal delay={130} className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+          <div className="flex flex-col justify-between gap-3 border-b border-[#E6DFD3] pb-6 sm:flex-row sm:items-end">
+            <div className="max-w-2xl">
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#6E1D1B]">
+                {isHindi ? "कार्यप्रणाली" : "The approach"}
+              </p>
+              <h2 className={`mt-1 font-display text-2xl font-bold text-[#23150F] sm:text-3xl ${subheadingSpacing}`}>
+                {isHindi ? "मनीष कैसे काम करते हैं" : "How Manish works"}
+              </h2>
+            </div>
+            <Link href="/about" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-[#6E1D1B] hover:underline">
+              <span>{isHindi ? "कार्यप्रणाली देखें" : "Read the methodology"}</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="mt-7 grid gap-7 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+            {approachPillars.map((pillar) => (
+              <article key={pillar.titleEn} className="py-2">
+                <h3 className={`font-display text-xl font-bold text-[#23150F] ${subheadingSpacing}`}>
+                  {isHindi ? pillar.titleHi : pillar.titleEn}
+                </h3>
+                <p className={`mt-2 text-sm text-[#55443B] ${bodySpacing}`}>
+                  {isHindi ? pillar.detailHi : pillar.detailEn}
+                </p>
+              </article>
+            ))}
+          </div>
+        </ScrollReveal>
+      </section>
+
+      {/* Numerology Consultations (Personal vs. Business 2-card split -> /numerology) */}
       <section
         data-testid="home-band-numerology"
         className="border-b border-[#E6DFD3] bg-[#FAF8F5]"
       >
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <ScrollReveal delay={160} className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
           <div className="flex flex-col justify-between gap-3 border-b border-[#E6DFD3] pb-6 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
               <h2
@@ -558,110 +610,112 @@ export function HomeClient() {
 
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             {/* Personal Numerology */}
-            <article className="editorial-surface flex flex-col justify-between rounded-2xl p-6 transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-[#C8A25A] sm:p-8">
-              <div>
-                <div className="-mx-6 -mt-6 mb-5 overflow-hidden rounded-t-xl sm:-mx-8 sm:-mt-8">
+            <article className="group flex flex-col overflow-hidden rounded-[4px] border border-[#E6DFD3] bg-white shadow-[var(--shadow-editorial)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-[#C8A25A] hover:shadow-[var(--shadow-card-hover)] sm:flex-row">
+              <div className="aspect-square overflow-hidden bg-[#F3EFE8] sm:aspect-auto sm:w-[42%] sm:shrink-0">
                   <img
                     src="/images/personal-numerology.webp"
                     alt={isHindi ? "व्यक्तिगत अंक ज्योतिष परामर्श" : "Personal Numerology consultation"}
-                    className="aspect-[16/8] h-full w-full object-cover"
+                    className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
                   />
-                </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C8A25A]/55 bg-[#FAF8F5] px-3 py-1 text-xs font-bold text-[#6E1D1B]">
-                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                  {isHindi ? "व्यक्तिगत मार्गदर्शन" : "Personal"}
-                </span>
-                <h3 className={`mt-4 font-display text-2xl font-bold text-[#23150F] ${subheadingSpacing}`}>
-                  {isHindi ? "व्यक्तिगत अंक ज्योतिष" : "Personal Numerology"}
-                </h3>
-                <p className={`mt-2.5 text-sm text-[#55443B] ${bodySpacing}`}>
-                  {isHindi
-                    ? "मूलांक व भाग्यांक विश्लेषण, नाम संतुलन, व्यक्तिगत वर्ष चक्र और आपके घर/फ्लैट नंबर व मुख्य द्वार दिशा का समन्वय।"
-                    : "In-depth Moolank & Bhagyank reading, personal year timing, name spelling balance, and compatibility with your home or flat number."}
-                </p>
-                <ul className="mt-4 space-y-2 text-xs text-[#23150F] sm:text-sm">
-                  {[
-                    {
-                      en: "Birth-chart driver & destiny planetary mapping",
-                      hi: "जन्मतिथि से मूलांक-भाग्यांक एवं स्वामी ग्रह विश्लेषण",
-                    },
-                    {
-                      en: "House/flat number & Universal 32-Pada entrance check",
-                      hi: "मकान/फ्लैट नंबर एवं 32-पद मुख्य द्वार सामंजस्य",
-                    },
-                  ].map((pt) => (
-                    <li key={pt.en} className="flex items-start gap-2">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#6E1D1B]" aria-hidden="true" />
-                      <span>{isHindi ? pt.hi : pt.en}</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
-
-              <div className="mt-6 border-t border-[#E6DFD3] pt-4">
-                <Link
-                  href="/numerology#personal-numerology"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#6E1D1B] px-5 text-sm font-bold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D]"
-                >
-                  <span>{isHindi ? "व्यक्तिगत अंक परामर्श देखें" : "Explore Personal Numerology"}</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+              <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#C8A25A]/55 bg-[#FAF8F5] px-3 py-1 text-xs font-bold text-[#6E1D1B]">
+                    <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                    {isHindi ? "व्यक्तिगत मार्गदर्शन" : "Personal"}
+                  </span>
+                  <h3 className={`mt-4 font-display text-2xl font-bold text-[#23150F] ${subheadingSpacing}`}>
+                    {isHindi ? "व्यक्तिगत अंक ज्योतिष" : "Personal Numerology"}
+                  </h3>
+                  <p className={`mt-2.5 text-sm text-[#55443B] ${bodySpacing}`}>
+                    {isHindi
+                      ? "मूलांक व भाग्यांक विश्लेषण, नाम संतुलन, व्यक्तिगत वर्ष चक्र और आपके घर/फ्लैट नंबर व मुख्य द्वार दिशा का समन्वय।"
+                      : "In-depth Moolank & Bhagyank reading, personal year timing, name spelling balance, and compatibility with your home or flat number."}
+                  </p>
+                  <ul className="mt-4 space-y-2 text-xs text-[#23150F] sm:text-sm">
+                    {[
+                      {
+                        en: "Birth-chart driver & destiny planetary mapping",
+                        hi: "जन्मतिथि से मूलांक-भाग्यांक एवं स्वामी ग्रह विश्लेषण",
+                      },
+                      {
+                        en: "House/flat number & Universal 32-Pada entrance check",
+                        hi: "मकान/फ्लैट नंबर एवं 32-पद मुख्य द्वार सामंजस्य",
+                      },
+                    ].map((pt) => (
+                      <li key={pt.en} className="flex items-start gap-2">
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#6E1D1B]" aria-hidden="true" />
+                        <span>{isHindi ? pt.hi : pt.en}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="mt-5 border-t border-[#E6DFD3] pt-3">
+                  <Link
+                    href="/numerology#personal-numerology"
+                    className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[#6E1D1B] transition-colors group-hover:text-[#7A1F1D]"
+                  >
+                    <span>{isHindi ? "व्यक्तिगत सेवा देखें" : "View service"}</span>
+                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
             </article>
 
             {/* Business Numerology */}
-            <article className="editorial-surface flex flex-col justify-between rounded-2xl p-6 transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-[#C8A25A] sm:p-8">
-              <div>
-                <div className="-mx-6 -mt-6 mb-5 overflow-hidden rounded-t-xl sm:-mx-8 sm:-mt-8">
+            <article className="group flex flex-col overflow-hidden rounded-[4px] border border-[#E6DFD3] bg-white shadow-[var(--shadow-editorial)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-[#C8A25A] hover:shadow-[var(--shadow-card-hover)] sm:flex-row">
+              <div className="aspect-square overflow-hidden bg-[#F3EFE8] sm:aspect-auto sm:w-[42%] sm:shrink-0">
                   <img
                     src="/images/business-numerology.webp"
                     alt={isHindi ? "व्यावसायिक अंक ज्योतिष परामर्श" : "Business Numerology consultation"}
-                    className="aspect-[16/8] h-full w-full object-cover"
+                    className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
                   />
-                </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C8A25A]/55 bg-[#FAF8F5] px-3 py-1 text-xs font-bold text-[#6E1D1B]">
-                  <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  {isHindi ? "व्यावसायिक मार्गदर्शन" : "Business"}
-                </span>
-                <h3 className={`mt-4 font-display text-2xl font-bold text-[#23150F] ${subheadingSpacing}`}>
-                  {isHindi ? "व्यावसायिक अंक ज्योतिष" : "Business Numerology"}
-                </h3>
-                <p className={`mt-2.5 text-sm text-[#55443B] ${bodySpacing}`}>
-                  {isHindi
-                    ? "कंपनी या ब्रांड नामकरण, साझेदारों के अंकों का मिलान, ऑफिस/दुकान नंबर और संस्थापक के कार्य-केबिन दिशा का निर्धारण।"
-                    : "Company and brand naming alignment, co-founder number synergy, commercial unit compatibility, and founder cabin zoning."}
-                </p>
-                <ul className="mt-4 space-y-2 text-xs text-[#23150F] sm:text-sm">
-                  {[
-                    {
-                      en: "Brand & trade-name Chaldean resonance with founder DOB",
-                      hi: "संस्थापक जन्मतिथि के साथ ब्रांड व फर्म नाम का समन्वय",
-                    },
-                    {
-                      en: "Office/shop number tuning without changing address",
-                      hi: "पता बदले बिना ऑफिस/दुकान अंक एवं प्रवेश संतुलन",
-                    },
-                  ].map((pt) => (
-                    <li key={pt.en} className="flex items-start gap-2">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#6E1D1B]" aria-hidden="true" />
-                      <span>{isHindi ? pt.hi : pt.en}</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
-
-              <div className="mt-6 border-t border-[#E6DFD3] pt-4">
-                <Link
-                  href="/numerology#business-numerology"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#6E1D1B] bg-[#FFFFFF] px-5 text-sm font-bold text-[#6E1D1B] transition-colors hover:bg-[#6E1D1B] hover:text-[#FAF8F5]"
-                >
-                  <span>{isHindi ? "व्यावसायिक अंक परामर्श देखें" : "Explore Business Numerology"}</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+              <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#C8A25A]/55 bg-[#FAF8F5] px-3 py-1 text-xs font-bold text-[#6E1D1B]">
+                    <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    {isHindi ? "व्यावसायिक मार्गदर्शन" : "Business"}
+                  </span>
+                  <h3 className={`mt-4 font-display text-2xl font-bold text-[#23150F] ${subheadingSpacing}`}>
+                    {isHindi ? "व्यावसायिक अंक ज्योतिष" : "Business Numerology"}
+                  </h3>
+                  <p className={`mt-2.5 text-sm text-[#55443B] ${bodySpacing}`}>
+                    {isHindi
+                      ? "कंपनी या ब्रांड नामकरण, साझेदारों के अंकों का मिलान, ऑफिस/दुकान नंबर और संस्थापक के कार्य-केबिन दिशा का निर्धारण।"
+                      : "Company and brand naming alignment, co-founder number synergy, commercial unit compatibility, and founder cabin zoning."}
+                  </p>
+                  <ul className="mt-4 space-y-2 text-xs text-[#23150F] sm:text-sm">
+                    {[
+                      {
+                        en: "Brand & trade-name Chaldean resonance with founder DOB",
+                        hi: "संस्थापक जन्मतिथि के साथ ब्रांड व फर्म नाम का समन्वय",
+                      },
+                      {
+                        en: "Office/shop number tuning without changing address",
+                        hi: "पता बदले बिना ऑफिस/दुकान अंक एवं प्रवेश संतुलन",
+                      },
+                    ].map((pt) => (
+                      <li key={pt.en} className="flex items-start gap-2">
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#6E1D1B]" aria-hidden="true" />
+                        <span>{isHindi ? pt.hi : pt.en}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="mt-5 border-t border-[#E6DFD3] pt-3">
+                  <Link
+                    href="/numerology#business-numerology"
+                    className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[#6E1D1B] transition-colors group-hover:text-[#7A1F1D]"
+                  >
+                    <span>{isHindi ? "व्यावसायिक सेवा देखें" : "View service"}</span>
+                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
             </article>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* Band 5: Free Tools Preview (Home Vastu Score, 45-Devta Compass Finder, Ayadi Calculator, Moolank & Bhagyank -> /tools) */}
@@ -669,7 +723,7 @@ export function HomeClient() {
         data-testid="home-band-tools"
         className="border-b border-[#E6DFD3] bg-[#FFFFFF]"
       >
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <ScrollReveal delay={190} className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,250px)_minmax(0,1fr)] lg:items-center">
             <Link
               href="/tools#devta-mandala"
@@ -678,7 +732,7 @@ export function HomeClient() {
                   ? "इंटरैक्टिव 45-देवता कम्पास टूल खोलें"
                   : "Open interactive 45-Devta Compass Finder"
               }
-              className="devta-grid-bg mx-auto block w-full max-w-[230px] rounded-2xl border border-[#E6DFD3] bg-[#FAF8F5] p-4 transition-colors hover:border-[#C8A25A]"
+              className="devta-grid-bg mx-auto block w-full max-w-[230px] rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-4 transition-colors hover:border-[#C8A25A]"
             >
               <CompactMandalaMedallion isHindi={isHindi} />
             </Link>
@@ -686,7 +740,7 @@ export function HomeClient() {
             <div>
               <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
                 <div>
-                  <p className="text-xs font-bold text-[#6E1D1B]">
+                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#6E1D1B]">
                     {isHindi ? "निःशुल्क स्व-जांच उपकरण" : "Free Self-Check Utilities"}
                   </p>
                   <h2
@@ -713,11 +767,11 @@ export function HomeClient() {
                     <Link
                       key={tool.href}
                       href={tool.href}
-                      className="group flex flex-col justify-between rounded-2xl border border-[#E6DFD3] bg-[#FAF8F5] p-5 transition-colors hover:border-[#6E1D1B]"
+                      className="group flex flex-col justify-between rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-5 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-[#6E1D1B] hover:shadow-[var(--shadow-card-hover)]"
                     >
                       <div>
                         <div className="flex items-center justify-between">
-                          <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#C8A25A]/50 bg-[#FFFFFF] text-[#6E1D1B]">
+                          <span className="flex h-9 w-9 items-center justify-center rounded-[4px] border border-[#C8A25A]/50 bg-[#F3EFE8] text-[#6E1D1B] transition-colors group-hover:border-[#6E1D1B] group-hover:bg-[#6E1D1B] group-hover:text-white">
                             <Icon className="h-4 w-4" aria-hidden="true" />
                           </span>
                           <ArrowRight
@@ -738,7 +792,7 @@ export function HomeClient() {
               </div>
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* Band 6: Quiet 2-Card Editorial Strip for Remedies & Learning (Shop & Academy — no product grids or pricing walls) */}
@@ -746,11 +800,11 @@ export function HomeClient() {
         data-testid="home-band-remedies-learning"
         className="border-b border-[#E6DFD3] bg-[#FAF8F5]"
       >
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+        <ScrollReveal delay={220} className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
           <div className="grid gap-6 md:grid-cols-2">
             <Link
               href="/shop/all"
-              className="editorial-surface group flex flex-col justify-between rounded-2xl p-6 transition-colors hover:border-[#6E1D1B] sm:p-7"
+              className="editorial-surface group flex flex-col justify-between rounded-[4px] p-6 transition-colors hover:border-[#6E1D1B] sm:p-7"
             >
               <div>
                 <div className="flex items-center gap-2 text-xs font-bold text-[#6E1D1B]">
@@ -774,7 +828,7 @@ export function HomeClient() {
 
             <Link
               href="/academy"
-              className="editorial-surface group flex flex-col justify-between rounded-2xl p-6 transition-colors hover:border-[#6E1D1B] sm:p-7"
+              className="editorial-surface group flex flex-col justify-between rounded-[4px] p-6 transition-colors hover:border-[#6E1D1B] sm:p-7"
             >
               <div>
                 <div className="flex items-center gap-2 text-xs font-bold text-[#6E1D1B]">
@@ -796,7 +850,7 @@ export function HomeClient() {
               </span>
             </Link>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* Band 7: 01–04 Process Stepper */}
@@ -804,7 +858,7 @@ export function HomeClient() {
         data-testid="home-band-process"
         className="border-b border-[#E6DFD3] bg-[#FFFFFF]"
       >
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <ScrollReveal delay={250} className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
           <div className="flex flex-col justify-between gap-3 border-b border-[#E6DFD3] pb-6 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
               <h2
@@ -831,10 +885,10 @@ export function HomeClient() {
             {processSteps.map((step) => (
               <li
                 key={step.num}
-                className="flex flex-col justify-between rounded-2xl border border-[#E6DFD3] bg-[#FAF8F5] p-6"
+                className="group flex flex-col justify-between rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-6 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-[#6E1D1B] hover:shadow-[var(--shadow-card-hover)]"
               >
                 <div>
-                  <span className="tabular-nums inline-flex h-9 min-w-9 items-center justify-center rounded-lg bg-[#6E1D1B] px-2.5 font-display text-sm font-bold text-[#FAF8F5]">
+                  <span className="tabular-nums font-display text-5xl font-semibold leading-none text-[#D8CABC] transition-colors group-hover:text-[#6E1D1B]">
                     {step.num}
                   </span>
                   <h3 className={`mt-4 font-display text-lg font-bold text-[#23150F] ${subheadingSpacing}`}>
@@ -847,7 +901,7 @@ export function HomeClient() {
               </li>
             ))}
           </ol>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* Band 8: Client Reviews (flows directly into Band 9 Deep Maroon Booking CTA + Dark Espresso Footer) */}
@@ -855,7 +909,7 @@ export function HomeClient() {
         data-testid="home-band-reviews"
         className="bg-[#FAF8F5]"
       >
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <ScrollReveal delay={280} className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
           <div className="flex flex-col justify-between gap-2 border-b border-[#E6DFD3] pb-6 sm:flex-row sm:items-end">
             <div>
               <h2
@@ -876,11 +930,11 @@ export function HomeClient() {
             </p>
           </div>
 
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {Array.from({ length: 4 }, (_, index) => (
               <figure
                 key={index}
-                className="editorial-surface overflow-hidden rounded-2xl"
+                className="editorial-surface overflow-hidden rounded-[4px]"
               >
                 <img
                   src={`/images/review-${index + 1}.webp`}
@@ -891,7 +945,7 @@ export function HomeClient() {
               </figure>
             ))}
           </div>
-        </div>
+        </ScrollReveal>
       </section>
     </div>
   );

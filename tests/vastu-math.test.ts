@@ -800,11 +800,12 @@ test("HomeClient follows the luxury consultancy band flow and delegates heavy wi
     "utf8",
   );
 
-  // Exact 8 bands in HomeClient + Band 9 pre-footer maroon booking CTA in Footer
+  // Homepage bands lead into the pre-footer maroon booking CTA in Footer.
   const expectedMarkers = [
     "home-band-hero",
     "home-band-paths",
     "home-band-about",
+    "home-band-approach",
     "home-band-numerology",
     "home-band-tools",
     "home-band-remedies-learning",
@@ -819,8 +820,16 @@ test("HomeClient follows the luxury consultancy band flow and delegates heavy wi
   }
 
   assert.ok(homeSource.includes("CompassWatermark"), "Expected rotating CompassWatermark in Home hero");
+  assert.ok(homeSource.includes("More about Manish"), "Expected a direct link to the consultant profile");
+  assert.ok(homeSource.includes("object-contain"), "Expected uncropped homepage image framing");
   assert.ok(footerSource.includes("prefooter-booking-cta"), "Expected deep maroon booking CTA band above Footer");
   assert.ok(footerSource.includes("CompassWatermark"), "Expected rotating CompassWatermark in Footer");
+
+  const aboutSource = readFileSync(
+    join(process.cwd(), "src", "components", "AboutClient.tsx"),
+    "utf8",
+  );
+  assert.ok(aboutSource.includes("/images/manish-gupta-portrait.webp"));
 
   // Must link Free Tools preview to /tools#devta-mandala and Hero CTA to /consultation
   assert.ok(homeSource.includes("/tools#devta-mandala"));
@@ -1022,6 +1031,33 @@ test("[P1-01] PDP sticky tab bar follows the measured header height via --site-h
   assert.ok(css.includes("--site-header-h"), "globals.css must declare a --site-header-h fallback");
   assert.ok(pdp.includes("top-[var(--site-header-h)]"), "PDP tab bar must use the measured offset");
   assert.equal(pdp.includes("top-[8.5rem]"), false, "Hardcoded 8.5rem offset must be gone");
+});
+
+test("Utility strip scrolls outside the measured sticky navbar", () => {
+  const header = readComponent("Header.tsx");
+  const utilityStart = header.indexOf('data-testid="header-utility-strip"');
+  const refStart = header.indexOf("ref={headerRef}");
+  const stickyStart = header.lastIndexOf("<header", refStart);
+
+  assert.ok(utilityStart >= 0 && utilityStart < stickyStart);
+  assert.ok(header.slice(stickyStart).includes("md:h-[4.5rem]"));
+});
+
+test("Anchored consultation, numerology, and Devta sections clear the sticky navbar", () => {
+  const offset = "scroll-mt-[calc(var(--site-header-h)+1.5rem)]";
+
+  assert.ok(readComponent("ConsultationClient.tsx").includes(offset));
+  assert.ok(readComponent("NumerologyClient.tsx").includes(offset));
+  assert.ok(readComponent("ToolsPageClient.tsx").includes(offset));
+});
+
+test("Floating and mobile quick actions stay breakpoint-specific and hide over modals", () => {
+  const dock = readComponent("StickyActionDock.tsx");
+
+  assert.ok(dock.includes("isPdpStickyActive || isCartOpen || inquiry.open"));
+  assert.ok(dock.includes("md:hidden"));
+  assert.ok(dock.includes("fixed bottom-5 right-5"));
+  assert.match(dock, /hidden h-14 w-14[^"]*md:flex/);
 });
 
 test("[P1-02] Header brand wordmark never truncates and scales with viewport below 375px", () => {

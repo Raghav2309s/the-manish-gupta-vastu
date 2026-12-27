@@ -20,7 +20,7 @@ export function GuideLanguageNotice({ summaryHi }: { summaryHi: string }) {
       </Link>
 
       {isHindi && (
-        <aside className="rounded-xl border border-[#C8A25A]/60 bg-[#FFFFFF] p-4 text-xs leading-relaxed text-[#55443B]">
+        <aside className="rounded-[4px] border border-[#C8A25A]/60 bg-[#FFFFFF] p-4 text-xs leading-relaxed text-[#55443B]">
           <div className="flex items-start gap-2.5">
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#6E1D1B]" aria-hidden="true" />
             <div>

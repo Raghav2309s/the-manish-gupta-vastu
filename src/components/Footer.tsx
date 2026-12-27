@@ -51,7 +51,7 @@ export function Footer() {
         data-testid="prefooter-booking-cta"
         className="relative overflow-hidden border-t border-[#C8A25A]/30 bg-[#6E1D1B] text-[#FAF8F5]"
       >
-        <CompassWatermark className="absolute -left-28 top-1/2 h-[280px] w-[280px] -translate-y-1/2 opacity-[0.18] sm:-left-20 sm:h-[340px] sm:w-[340px]" />
+        <CompassWatermark className="absolute -left-28 top-1/2 h-96 w-96 -translate-y-1/2 opacity-[0.28] sm:-left-20" />
         <div className="relative z-10 mx-auto flex max-w-7xl flex-col justify-between gap-6 px-4 py-16 sm:px-6 md:py-20 lg:flex-row lg:items-center lg:px-8">
           <div className="max-w-2xl">
             <h2 className={`font-display text-2xl font-bold text-[#FAF8F5] sm:text-3xl ${headingSpacing}`}>
@@ -67,7 +67,7 @@ export function Footer() {
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/consultation"
-              className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#C8A25A] px-6 text-sm font-bold text-[#23150F] transition-colors hover:bg-[#D6B36E]"
+              className="inline-flex min-h-12 items-center gap-2 rounded-[4px] bg-[#C8A25A] px-6 text-sm font-bold text-[#23150F] transition-colors hover:bg-[#D6B36E]"
             >
               <span>{isHindi ? "परामर्श बुक करें" : "Book Consultation"}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -78,7 +78,7 @@ export function Footer() {
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-[#FAF8F5]/60 px-5 text-sm font-semibold text-[#FAF8F5] transition-colors hover:bg-[#FAF8F5]/10"
+                className="inline-flex min-h-12 items-center gap-2 rounded-[4px] border border-[#FAF8F5]/60 px-5 text-sm font-semibold text-[#FAF8F5] transition-colors hover:bg-[#FAF8F5]/10"
               >
                 <MessageCircle className="h-4 w-4 text-[#C8A25A]" aria-hidden="true" />
                 <span>WhatsApp</span>
@@ -92,7 +92,7 @@ export function Footer() {
                     waMessage,
                   )
                 }
-                className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-[#FAF8F5]/60 px-5 text-sm font-semibold text-[#FAF8F5] transition-colors hover:bg-[#FAF8F5]/10 cursor-pointer"
+                className="inline-flex min-h-12 items-center gap-2 rounded-[4px] border border-[#FAF8F5]/60 px-5 text-sm font-semibold text-[#FAF8F5] transition-colors hover:bg-[#FAF8F5]/10 cursor-pointer"
               >
                 <MessageCircle className="h-4 w-4 text-[#C8A25A]" aria-hidden="true" />
                 <span>WhatsApp</span>
@@ -104,16 +104,16 @@ export function Footer() {
 
       {/* 4-Column Dark Espresso Footer with Rotating Compass Watermark */}
       <footer className="relative overflow-hidden border-t border-[#C8A25A]/20 bg-[#23150F] pb-28 pt-14 text-[#FAF8F5] sm:pt-16">
-        <CompassWatermark className="absolute -bottom-24 -right-20 h-[320px] w-[320px] opacity-[0.15] sm:h-[420px] sm:w-[420px]" />
+        <CompassWatermark className="absolute -bottom-24 -right-20 h-[34rem] w-[34rem] opacity-[0.15]" />
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 pb-12 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
             {/* Column 1: Practice Identity & Credentials */}
             <div>
-              <span className="font-display text-xl font-bold tracking-tight text-[#FAF8F5]">
+              <span className="inline-flex rounded-[4px] bg-[#FAF8F5] px-3 py-2 font-display text-lg font-bold tracking-tight text-[#23150F]">
                 {siteConfig.brandName}
               </span>
-              <p className="mt-1 text-xs font-semibold text-[#C8A25A]">
+              <p className="mt-2 text-xs font-semibold text-[#C8A25A]">
                 {isHindi
                   ? `${siteConfig.taglineHi} · ${siteConfig.city}`
                   : `${siteConfig.taglineEn} · ${siteConfig.city}`}
@@ -123,7 +123,14 @@ export function Footer() {
                   ? "सिविल इंजीनियरिंग पृष्ठभूमि, 12+ वर्षों का अभ्यास और प्रमाणित NLP कोचिंग के साथ बिना भय व बिना तोड़फोड़ के व्यावहारिक स्थानिक समाधान।"
                   : "Practical spatial alignment grounded in a Civil Engineering background, 12+ years of consulting practice, and Certified NLP Coaching—with zero structural demolition."}
               </p>
-              <p className="mt-4 inline-block rounded-lg border border-[#C8A25A]/30 bg-[#311E16] px-3 py-1.5 text-xs font-medium text-[#E5DBC9]">
+              <Link
+                href="/consultation"
+                className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-[4px] bg-[#C8A25A] px-4 text-sm font-bold text-[#23150F] transition-colors hover:bg-[#D6B36E]"
+              >
+                <span>{isHindi ? "परामर्श बुक करें" : "Book Consultation"}</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <p className="mt-4 inline-block rounded-[4px] border border-[#C8A25A]/30 bg-[#311E16] px-3 py-1.5 text-xs font-medium text-[#E5DBC9]">
                 {isHindi
                   ? "न भय-आधारित सलाह · न किसी दीवार की तोड़फोड़"
                   : "No fear-selling · No structural demolition"}
@@ -215,7 +222,7 @@ export function Footer() {
                 <div className="pt-2">
                   <Link
                     href="/contact"
-                    className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-[#C8A25A]/45 px-3.5 text-xs font-semibold text-[#C8A25A] transition-colors hover:bg-[#311E16]"
+                    className="inline-flex min-h-10 items-center gap-1.5 rounded-[4px] border border-[#C8A25A]/45 px-3.5 text-xs font-semibold text-[#C8A25A] transition-colors hover:bg-[#311E16]"
                   >
                     <span>{isHindi ? "संपर्क पृष्ठ खोलें" : "Visit Contact Desk"}</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

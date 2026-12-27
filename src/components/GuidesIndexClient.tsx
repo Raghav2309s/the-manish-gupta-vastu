@@ -42,7 +42,7 @@ export function GuidesIndexClient({ guides }: { guides: VastuGuide[] }) {
       />
 
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        <aside className="flex items-start gap-2.5 rounded-2xl border border-[#E6DFD3] bg-[#FFFFFF] p-4 text-xs leading-relaxed text-[#55443B]">
+        <aside className="flex items-start gap-2.5 rounded-[4px] border border-[#E6DFD3] bg-[#FFFFFF] p-4 text-xs leading-relaxed text-[#55443B]">
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#6E1D1B]" aria-hidden="true" />
           <p>{feedStatus.publicNote}</p>
         </aside>
@@ -51,7 +51,7 @@ export function GuidesIndexClient({ guides }: { guides: VastuGuide[] }) {
           {guides.map((guide) => (
             <article
               key={guide.slug}
-              className="editorial-surface flex flex-col justify-between rounded-2xl p-6 transition-colors hover:border-[#6E1D1B]"
+              className="editorial-surface flex flex-col justify-between rounded-[4px] p-6 transition-colors hover:border-[#6E1D1B]"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 text-xs font-semibold text-[#6E5B50]">

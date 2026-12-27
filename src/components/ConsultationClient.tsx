@@ -194,13 +194,13 @@ export function ConsultationClient({ initialPackage }: { initialPackage?: string
               <article
                 key={svc.id}
                 id={svc.id}
-                className={`editorial-surface flex flex-col justify-between rounded-2xl p-6 transition-colors ${
+                className={`editorial-surface scroll-mt-[calc(var(--site-header-h)+1.5rem)] flex flex-col justify-between rounded-[4px] p-6 transition-colors ${
                   active ? "border-[#6E1D1B] ring-1 ring-[#6E1D1B]" : "border-[#E6DFD3]"
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#C8A25A]/55 bg-[#FAF8F5] text-[#6E1D1B]">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-[4px] border border-[#C8A25A]/55 bg-[#FAF8F5] text-[#6E1D1B]">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <span className="tabular-nums font-display text-2xl font-bold text-[#6E1D1B]">
@@ -226,7 +226,7 @@ export function ConsultationClient({ initialPackage }: { initialPackage?: string
                 <button
                   type="button"
                   onClick={() => setSelectedId(svc.id)}
-                  className={`mt-6 min-h-11 w-full rounded-xl px-4 text-sm font-bold transition-colors cursor-pointer ${
+                  className={`mt-6 min-h-11 w-full rounded-[4px] px-4 text-sm font-bold transition-colors cursor-pointer ${
                     active
                       ? "bg-[#6E1D1B] text-[#FAF8F5] hover:bg-[#7A1F1D]"
                       : "border border-[#6E1D1B] bg-[#FAF8F5] text-[#6E1D1B] hover:bg-[#6E1D1B] hover:text-[#FAF8F5]"
@@ -258,7 +258,7 @@ export function ConsultationClient({ initialPackage }: { initialPackage?: string
         {/* Pre-Booking Preparation & Deliverable Completeness Checklist */}
         <section
           data-testid="booking-completeness-checklist"
-          className="mt-14 rounded-2xl border border-[#C8A25A]/55 bg-[#FFFFFF] p-6 sm:p-8"
+          className="mt-14 rounded-[4px] border border-[#C8A25A]/55 bg-[#FFFFFF] p-6 sm:p-8"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -273,7 +273,7 @@ export function ConsultationClient({ initialPackage }: { initialPackage?: string
                   : "Tick the inputs you have ready—your selection is included in the booking brief so Manish Gupta can review your layout without delays."}
               </p>
             </div>
-            <span className="rounded-full border border-[#C8A25A] bg-[#FAF8F5] px-3.5 py-1.5 text-xs font-bold text-[#6E1D1B]">
+            <span className="rounded-[4px] border border-[#C8A25A] bg-[#FAF8F5] px-3.5 py-1.5 text-xs font-bold text-[#6E1D1B]">
               {isHindi
                 ? `${checkedPrepIds.length} / ${BOOKING_PREP_CHECKLIST.length} तैयार`
                 : `${checkedPrepIds.length} of ${BOOKING_PREP_CHECKLIST.length} ready`}
@@ -286,7 +286,7 @@ export function ConsultationClient({ initialPackage }: { initialPackage?: string
               return (
                 <label
                   key={item.id}
-                  className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors ${
+                  className={`flex cursor-pointer items-start gap-3 rounded-[4px] border p-4 transition-colors ${
                     isChecked
                       ? "border-[#6E1D1B] bg-[#FAF4EC]"
                       : "border-[#E6DFD3] bg-[#FAF8F5] hover:border-[#6E1D1B]"
@@ -313,7 +313,7 @@ export function ConsultationClient({ initialPackage }: { initialPackage?: string
         </section>
 
         {/* Booking Brief & Floor-Plan Reference Intake */}
-        <div className="editorial-surface mt-14 rounded-2xl p-6 sm:p-8">
+        <div className="editorial-surface mt-14 rounded-[4px] p-6 sm:p-8">
           <h2 className="font-display text-2xl font-bold text-[#23150F]">
             {isHindi
               ? "सत्र शेड्यूल करें एवं बुकिंग विवरण तैयार करें"
@@ -339,7 +339,7 @@ export function ConsultationClient({ initialPackage }: { initialPackage?: string
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder={isHindi ? "उदाहरण: राजेश शर्मा" : "e.g., Rajesh Sharma"}
-                className="mt-1.5 min-h-11 w-full rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] px-3.5 text-sm text-[#23150F]"
+                className="mt-1.5 min-h-11 w-full rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] px-3.5 text-sm text-[#23150F]"
               />
             </div>
 
@@ -354,7 +354,7 @@ export function ConsultationClient({ initialPackage }: { initialPackage?: string
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
                 placeholder={isHindi ? "उदाहरण: जोधपुर · पाल रोड" : "e.g., Jodhpur · Pal Road"}
-                className="mt-1.5 min-h-11 w-full rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] px-3.5 text-sm text-[#23150F]"
+                className="mt-1.5 min-h-11 w-full rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] px-3.5 text-sm text-[#23150F]"
               />
             </div>
 
@@ -366,7 +366,7 @@ export function ConsultationClient({ initialPackage }: { initialPackage?: string
                 id="consult-mode"
                 value={mode}
                 onChange={(e) => setMode(e.target.value as "online" | "jodhpur")}
-                className="mt-1.5 min-h-11 w-full max-w-full rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] px-3.5 text-sm text-[#23150F]"
+                className="mt-1.5 min-h-11 w-full max-w-full rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] px-3.5 text-sm text-[#23150F]"
               >
                 <option value="online">
                   {isHindi
@@ -389,7 +389,7 @@ export function ConsultationClient({ initialPackage }: { initialPackage?: string
               </label>
               <label
                 htmlFor="consult-plan"
-                className="mt-1.5 flex min-h-11 min-w-0 cursor-pointer items-center gap-2 overflow-hidden rounded-xl border border-dashed border-[#C8A25A] bg-[#FAF8F5] px-3.5 text-sm text-[#55443B] hover:border-[#6E1D1B]"
+                className="mt-1.5 flex min-h-11 min-w-0 cursor-pointer items-center gap-2 overflow-hidden rounded-[4px] border border-dashed border-[#C8A25A] bg-[#FAF8F5] px-3.5 text-sm text-[#55443B] hover:border-[#6E1D1B]"
               >
                 <FileUp className="h-4 w-4 shrink-0 text-[#6E1D1B]" aria-hidden="true" />
                 <span className="truncate">
@@ -430,7 +430,7 @@ export function ConsultationClient({ initialPackage }: { initialPackage?: string
                     ? "मुख्य द्वार की दिशा, ईशान शौचालय/रसोई समस्या, फैक्ट्री मशीनरी लेआउट या जन्मतिथि साझा करें।"
                     : "Share facing direction, North-East toilet/kitchen issues, factory machinery layout, or birth dates for numerology sync."
                 }
-                className="mt-1.5 w-full rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-3.5 text-sm text-[#23150F]"
+                className="mt-1.5 w-full rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-3.5 text-sm text-[#23150F]"
               />
             </div>
 
@@ -448,7 +448,7 @@ export function ConsultationClient({ initialPackage }: { initialPackage?: string
             <div className="sm:col-span-2">
               <button
                 type="submit"
-                className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#6E1D1B] px-6 text-sm font-bold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D] cursor-pointer"
+                className="inline-flex min-h-12 items-center justify-center rounded-[4px] bg-[#6E1D1B] px-6 text-sm font-bold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D] cursor-pointer"
               >
                 {isHindi
                   ? `बुकिंग विवरण तैयार करें (₹${selectedService.priceInr.toLocaleString("en-IN")})`
@@ -461,7 +461,7 @@ export function ConsultationClient({ initialPackage }: { initialPackage?: string
         {/* Clean Consultation FAQ Accordions (>=44px min-h-11 summary rows) */}
         <section
           aria-label={isHindi ? "परामर्श संबंधी सामान्य प्रश्न" : "Consultation FAQs"}
-          className="editorial-surface mt-14 rounded-2xl p-6 sm:p-8"
+          className="editorial-surface mt-14 rounded-[4px] p-6 sm:p-8"
         >
           <h2 className="font-display text-2xl font-bold text-[#23150F]">
             {isHindi ? "परामर्श से जुड़े सामान्य प्रश्न" : "Frequently Asked Questions"}
@@ -476,7 +476,7 @@ export function ConsultationClient({ initialPackage }: { initialPackage?: string
             {CONSULTATION_FAQS.map((faq) => (
               <details
                 key={faq.qEn}
-                className="group rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-4"
+                className="group rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-4"
               >
                 <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold text-[#23150F]">
                   <span>{isHindi ? faq.qHi : faq.qEn}</span>

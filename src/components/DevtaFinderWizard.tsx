@@ -184,7 +184,7 @@ export function DevtaFinderWizard({
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E6DFD3] pb-3">
         <div className="min-w-0">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#C8A25A] bg-[#FAF8F5] px-2.5 py-0.5 text-[11px] font-bold text-[#23150F]">
+          <div className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#C8A25A] bg-[#FAF8F5] px-2.5 py-0.5 text-[11px] font-bold text-[#23150F]">
             <Sparkles className="h-3.5 w-3.5 text-[#6E1D1B]" aria-hidden="true" />
             <span>
               {locale === "hi"
@@ -212,7 +212,7 @@ export function DevtaFinderWizard({
               type="button"
               onClick={handleReset}
               data-testid="wizard-reset"
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] px-3 text-xs font-semibold text-[#23150F] transition-colors hover:border-[#6E1D1B] cursor-pointer"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] px-3 text-xs font-semibold text-[#23150F] transition-colors hover:border-[#6E1D1B] cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5 text-[#6E1D1B]" aria-hidden="true" />
               <span>{locale === "hi" ? "रीसेट करें" : "Reset"}</span>
@@ -225,7 +225,7 @@ export function DevtaFinderWizard({
               onClick={onClose}
               aria-label={locale === "hi" ? "विज़ार्ड बंद करें" : "Close Devta finder"}
               data-testid="wizard-close"
-              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-[#E6DFD3] bg-[#FFFFFF] text-[#23150F] transition-colors hover:border-[#23150F] cursor-pointer"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[4px] border border-[#E6DFD3] bg-[#FFFFFF] text-[#23150F] transition-colors hover:border-[#23150F] cursor-pointer"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -251,9 +251,9 @@ export function DevtaFinderWizard({
                   type="button"
                   onClick={() => handleSelectGoal(goal.id)}
                   data-testid={`wizard-goal-${goal.id}`}
-                  className="flex min-h-11 w-full items-start gap-3 rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-3 text-left transition-colors hover:border-[#6E1D1B] hover:bg-[#FFFFFF] cursor-pointer"
+                  className="flex min-h-11 w-full items-start gap-3 rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-3 text-left transition-colors hover:border-[#6E1D1B] hover:bg-[#FFFFFF] cursor-pointer"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#C8A25A] bg-[#FFFFFF] text-[#23150F]">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] border border-[#C8A25A] bg-[#FFFFFF] text-[#23150F]">
                     <Icon className="h-4 w-4 text-[#6E1D1B]" aria-hidden="true" />
                   </span>
                   <span className="min-w-0 flex-1">
@@ -273,7 +273,7 @@ export function DevtaFinderWizard({
         /* Step 2: Direction Filter Chips + Matching Devtas + Deduplicated Remedies */
         <div className="space-y-4">
           {selectedGoalMeta && (
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] px-3.5 py-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] px-3.5 py-2.5">
               <div className="min-w-0">
                 <span className="text-[11px] font-bold uppercase tracking-wide text-[#6E5B50]">
                   {locale === "hi" ? "चयनित लक्ष्य" : "Selected Goal"}
@@ -282,7 +282,7 @@ export function DevtaFinderWizard({
                   {locale === "hi" ? selectedGoalMeta.labelHi : selectedGoalMeta.labelEn}
                 </p>
               </div>
-              <span className="rounded-full bg-[#23150F] px-3 py-1 text-xs font-bold text-[#FAF8F5]">
+              <span className="rounded-[4px] bg-[#23150F] px-3 py-1 text-xs font-bold text-[#FAF8F5]">
                 {locale === "hi"
                   ? `${filteredDevtas.length} देव मिले`
                   : `${filteredDevtas.length} ${filteredDevtas.length === 1 ? "Devta" : "Devtas"}`}
@@ -321,7 +321,7 @@ export function DevtaFinderWizard({
                     onClick={() => setDirectionFilter(chip.id)}
                     aria-pressed={isActive}
                     data-testid={`wizard-dir-${chip.id}`}
-                    className={`inline-flex min-h-11 items-center justify-center rounded-xl border px-3 text-xs font-semibold transition-colors cursor-pointer ${
+                    className={`inline-flex min-h-11 items-center justify-center rounded-[4px] border px-3 text-xs font-semibold transition-colors cursor-pointer ${
                       isActive
                         ? "border-[#23150F] bg-[#23150F] text-[#FAF8F5]"
                         : "border-[#E6DFD3] bg-[#FFFFFF] text-[#23150F] hover:border-[#6E1D1B]"
@@ -335,7 +335,7 @@ export function DevtaFinderWizard({
           </div>
 
           {filteredDevtas.length === 0 ? (
-            <div className="rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-4 text-center">
+            <div className="rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-4 text-center">
               <p className="text-sm font-medium text-[#55443B]">
                 {locale === "hi"
                   ? "इस दिशा में चयनित लक्ष्य के लिए सीधे पद नहीं हैं। सभी सुझावित दिशाएँ देखें।"
@@ -344,7 +344,7 @@ export function DevtaFinderWizard({
               <button
                 type="button"
                 onClick={() => setDirectionFilter("ALL")}
-                className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[#23150F] px-4 text-xs font-bold text-[#FAF8F5] hover:bg-[#311E16] cursor-pointer"
+                className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-[4px] bg-[#23150F] px-4 text-xs font-bold text-[#FAF8F5] hover:bg-[#311E16] cursor-pointer"
               >
                 <Compass className="h-4 w-4 text-[#C8A25A]" aria-hidden="true" />
                 <span>{locale === "hi" ? "सभी सुझावित दिशाएँ दिखाएं" : "Show All Recommended"}</span>
@@ -364,7 +364,7 @@ export function DevtaFinderWizard({
                       <article
                         key={devta.code}
                         data-testid={`wizard-devta-${devta.code}`}
-                        className="flex flex-col justify-between rounded-xl border border-[#E6DFD3] bg-[#FFFFFF] p-3.5"
+                        className="flex flex-col justify-between rounded-[4px] border border-[#E6DFD3] bg-[#FFFFFF] p-3.5"
                       >
                         <div>
                           <div className="flex flex-wrap items-center justify-between gap-1.5">
@@ -377,7 +377,7 @@ export function DevtaFinderWizard({
                               </span>
                             </span>
                             <span
-                              className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${valence.badgeClass}`}
+                              className={`rounded-[4px] border px-2 py-0.5 text-[10px] font-bold ${valence.badgeClass}`}
                             >
                               {locale === "hi" ? valence.labelHi : valence.labelEn}
                             </span>
@@ -395,7 +395,7 @@ export function DevtaFinderWizard({
                           type="button"
                           onClick={() => handleHighlightDevta(devta.code)}
                           data-testid={`wizard-highlight-${devta.code}`}
-                          className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-[#C8A25A] bg-[#FAF8F5] px-3 text-xs font-bold text-[#23150F] transition-colors hover:bg-[#23150F] hover:text-[#FAF8F5] cursor-pointer"
+                          className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-[4px] border border-[#C8A25A] bg-[#FAF8F5] px-3 text-xs font-bold text-[#23150F] transition-colors hover:bg-[#23150F] hover:text-[#FAF8F5] cursor-pointer"
                         >
                           <Compass className="h-3.5 w-3.5 text-[#6E1D1B]" aria-hidden="true" />
                           <span>
@@ -421,7 +421,7 @@ export function DevtaFinderWizard({
                       <article
                         key={product.id}
                         data-testid={`wizard-remedy-${product.id}`}
-                        className="flex flex-col justify-between rounded-xl border border-[#C8A25A]/70 bg-[#FAF8F5] p-3.5"
+                        className="flex flex-col justify-between rounded-[4px] border border-[#C8A25A]/70 bg-[#FAF8F5] p-3.5"
                       >
                         <div>
                           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -445,7 +445,7 @@ export function DevtaFinderWizard({
                             type="button"
                             onClick={() => handleAddProduct(product.id)}
                             data-testid={`wizard-add-${product.id}`}
-                            className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#23150F] px-3 text-xs font-bold text-[#FAF8F5] transition-colors hover:bg-[#311E16] cursor-pointer"
+                            className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-[4px] bg-[#23150F] px-3 text-xs font-bold text-[#FAF8F5] transition-colors hover:bg-[#311E16] cursor-pointer"
                           >
                             <Plus className="h-3.5 w-3.5 text-[#C8A25A]" aria-hidden="true" />
                             <span>{locale === "hi" ? "कार्ट में जोड़ें" : "Add to Cart"}</span>
@@ -456,7 +456,7 @@ export function DevtaFinderWizard({
                               if (mode === "modal") onClose?.();
                             }}
                             data-testid={`wizard-view-${product.id}`}
-                            className="inline-flex min-h-11 items-center justify-center gap-1 rounded-xl border border-[#E6DFD3] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#23150F] transition-colors hover:border-[#6E1D1B]"
+                            className="inline-flex min-h-11 items-center justify-center gap-1 rounded-[4px] border border-[#E6DFD3] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#23150F] transition-colors hover:border-[#6E1D1B]"
                           >
                             <span>{locale === "hi" ? "विवरण देखें" : "View Details"}</span>
                             <ArrowRight className="h-3.5 w-3.5 text-[#6E1D1B]" aria-hidden="true" />
@@ -491,7 +491,7 @@ export function DevtaFinderWizard({
           aria-modal="true"
           aria-labelledby="devta-wizard-heading"
           data-testid="devta-wizard-modal"
-          className="max-h-[90dvh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[#C8A25A] bg-[#FFFFFF] p-4 shadow-xl focus:outline-none sm:p-6"
+          className="max-h-[90dvh] w-full max-w-3xl overflow-y-auto rounded-[4px] border border-[#C8A25A] bg-[#FFFFFF] p-4 shadow-xl focus:outline-none sm:p-6"
         >
           {wizardBody}
         </div>
@@ -500,7 +500,7 @@ export function DevtaFinderWizard({
   }
 
   return (
-    <div className="min-w-0 max-w-full rounded-xl border border-[#E6DFD3] bg-[#FFFFFF] p-3.5 sm:p-5">
+    <div className="min-w-0 max-w-full rounded-[4px] border border-[#E6DFD3] bg-[#FFFFFF] p-3.5 sm:p-5">
       {wizardBody}
     </div>
   );

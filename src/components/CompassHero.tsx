@@ -69,13 +69,13 @@ export function CompassHero() {
   return (
     <div
       data-testid="compass-hero"
-      className="min-w-0 rounded-2xl border border-[#E5DEC9] bg-[#FFFFFF] p-4 sm:p-6"
+      className="min-w-0 rounded-[4px] border border-[#E5DEC9] bg-[#FFFFFF] p-4 sm:p-6"
     >
       {/* Architectural View-Switcher Tab Bar */}
       <div
         role="tablist"
         aria-label={locale === "hi" ? "वास्तु चक्र दृश्य चुनें" : "Select Vastu Chakra explorer view"}
-        className="mb-5 flex flex-wrap gap-1.5 rounded-xl border border-[#E5DEC9] bg-[#FAF7F2] p-1.5"
+        className="mb-5 flex flex-wrap gap-1.5 rounded-[4px] border border-[#E5DEC9] bg-[#FAF7F2] p-1.5"
       >
         {HERO_TABS.map((tab, index) => {
           const Icon = tab.icon;
@@ -95,7 +95,7 @@ export function CompassHero() {
               data-testid={`hero-tab-${tab.id}`}
               onClick={() => setActiveTab(tab.id)}
               onKeyDown={(e) => handleTabKeyDown(e, index)}
-              className={`inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-center text-xs font-bold leading-tight transition-colors cursor-pointer ${
+              className={`inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-[4px] px-2.5 py-1.5 text-center text-xs font-bold leading-tight transition-colors cursor-pointer ${
                 isActive
                   ? "bg-[#13382C] text-[#FAF7F2]"
                   : "text-[#13382C] hover:bg-[#FFFFFF]"
@@ -209,11 +209,11 @@ export function CompassHero() {
             <div
               aria-live="polite"
               data-testid="compass-readout"
-              className="flex flex-col justify-between rounded-xl border border-[#E5DEC9] bg-[#FAF7F2] p-4 sm:p-5"
+              className="flex flex-col justify-between rounded-[4px] border border-[#E5DEC9] bg-[#FAF7F2] p-4 sm:p-5"
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4A84B] bg-[#FFFFFF] px-3 py-1 text-xs font-bold text-[#13382C]">
+                  <span className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#D4A84B] bg-[#FFFFFF] px-3 py-1 text-xs font-bold text-[#13382C]">
                     <Sparkles className="h-3.5 w-3.5 text-[#C26D2D]" aria-hidden="true" />
                     {locale === "hi" ? selected.elementHi : `${selected.element} Tatva`}
                   </span>
@@ -248,14 +248,14 @@ export function CompassHero() {
                 <button
                   type="button"
                   onClick={() => addToCart(selected.productSlug, true)}
-                  className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[#13382C] px-3.5 text-xs font-semibold text-[#FAF7F2] hover:bg-[#1E4D3E] cursor-pointer"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-[4px] bg-[#13382C] px-3.5 text-xs font-semibold text-[#FAF7F2] hover:bg-[#1E4D3E] cursor-pointer"
                 >
                   <Plus className="h-3.5 w-3.5 text-[#D4A84B]" aria-hidden="true" />
                   <span>{locale === "hi" ? "उपाय कार्ट में जोड़ें" : "Add Zone Remedy"}</span>
                 </button>
                 <Link
                   href={`/tools?direction=${selected.direction}#zone-color`}
-                  className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[#E5DEC9] bg-[#FFFFFF] px-3.5 text-xs font-semibold text-[#13382C] hover:border-[#C26D2D]"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-[4px] border border-[#E5DEC9] bg-[#FFFFFF] px-3.5 text-xs font-semibold text-[#13382C] hover:border-[#C26D2D]"
                 >
                   <span>{locale === "hi" ? "रंग कैलकुलेटर खोलें" : "Check Zone Colors"}</span>
                   <ArrowRight className="h-3.5 w-3.5 text-[#C26D2D]" aria-hidden="true" />

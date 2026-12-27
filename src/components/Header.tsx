@@ -130,12 +130,12 @@ export function Header() {
   const studioLocation = getStudioLocationLabel();
 
   return (
-    <header
-      ref={headerRef}
-      className="sticky top-0 z-40 border-b border-[#E6DFD3] bg-[#FFFFFF]/98 backdrop-blur-sm"
-    >
+    <>
       {/* Slim Dark Espresso Top Utility Bar */}
-      <div className="border-b border-[#C8A25A]/20 bg-[#23150F] text-[#E5DBC9] md:h-10">
+      <div
+        data-testid="header-utility-strip"
+        className="border-b border-[#C8A25A]/20 bg-[#23150F] text-[#E5DBC9] md:h-10"
+      >
         <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-3 py-1.5 text-[11px] font-medium sm:px-6 sm:text-xs lg:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <span className="inline-flex min-w-0 items-center gap-1.5">
@@ -178,6 +178,10 @@ export function Header() {
         </div>
       </div>
 
+      <header
+        ref={headerRef}
+        className="sticky top-0 z-40 border-b border-[#E6DFD3] bg-[#FFFFFF]/98 backdrop-blur-sm"
+      >
       {/* Main White Single-Row Navbar */}
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-6 xl:px-8">
         <div className="flex min-h-16 items-center justify-between gap-1.5 py-2 sm:gap-3 md:h-[4.5rem] md:py-0">
@@ -189,7 +193,7 @@ export function Header() {
               aria-expanded={menuOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-              className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] text-[#23150F] transition-colors hover:border-[#6E1D1B] lg:hidden cursor-pointer"
+              className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] text-[#23150F] transition-colors hover:border-[#6E1D1B] lg:hidden cursor-pointer"
             >
               {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -212,7 +216,7 @@ export function Header() {
           >
             <Link
               href="/about"
-              className={`whitespace-nowrap rounded-lg px-2 py-2 text-xs font-semibold transition-colors xl:px-2.5 xl:text-[13px] ${
+              className={`whitespace-nowrap rounded-[4px] px-2 py-2 text-xs font-semibold transition-colors xl:px-2.5 xl:text-[13px] ${
                 isNavItemActive("/about")
                   ? "bg-[#6E1D1B] text-[#FAF8F5]"
                   : "text-[#23150F] hover:bg-[#FAF8F5] hover:text-[#6E1D1B]"
@@ -232,7 +236,7 @@ export function Header() {
                 aria-expanded={openDropdown === "vastu"}
                 aria-haspopup="menu"
                 onClick={() => setOpenDropdown((cur) => (cur === "vastu" ? null : "vastu"))}
-                className={`inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 text-xs font-semibold transition-colors xl:px-2.5 xl:text-[13px] cursor-pointer ${
+                className={`inline-flex items-center gap-1 whitespace-nowrap rounded-[4px] px-2 py-2 text-xs font-semibold transition-colors xl:px-2.5 xl:text-[13px] cursor-pointer ${
                   isNavItemActive("/consultation")
                     ? "bg-[#6E1D1B] text-[#FAF8F5]"
                     : "text-[#23150F] hover:bg-[#FAF8F5] hover:text-[#6E1D1B]"
@@ -249,16 +253,16 @@ export function Header() {
                 <div
                   role="menu"
                   aria-label="Vastu consultations"
-                  className="absolute left-0 top-full z-50 w-64 pt-1.5"
+                  className="dropdown-menu-reveal absolute left-0 top-full z-50 w-64 pt-1.5"
                 >
-                  <div className="rounded-xl border border-[#E6DFD3] bg-[#FFFFFF] p-1.5 shadow-lg">
+                  <div className="rounded-[4px] border border-[#E6DFD3] bg-[#FFFFFF] p-1.5 shadow-lg">
                     {VASTU_DROPDOWN_ITEMS.map((sub) => (
                       <Link
                         key={sub.href}
                         href={sub.href}
                         role="menuitem"
                         onClick={() => setOpenDropdown(null)}
-                        className="block rounded-lg px-3 py-2 transition-colors hover:bg-[#FAF8F5]"
+                        className="block rounded-[4px] px-3 py-2 transition-colors hover:bg-[#FAF8F5]"
                       >
                         <span className="block text-xs font-bold text-[#23150F]">
                           {isHindi ? sub.labelHi : sub.labelEn}
@@ -286,7 +290,7 @@ export function Header() {
                 onClick={() =>
                   setOpenDropdown((cur) => (cur === "numerology" ? null : "numerology"))
                 }
-                className={`inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 text-xs font-semibold transition-colors xl:px-2.5 xl:text-[13px] cursor-pointer ${
+                className={`inline-flex items-center gap-1 whitespace-nowrap rounded-[4px] px-2 py-2 text-xs font-semibold transition-colors xl:px-2.5 xl:text-[13px] cursor-pointer ${
                   isNavItemActive("/numerology")
                     ? "bg-[#6E1D1B] text-[#FAF8F5]"
                     : "text-[#23150F] hover:bg-[#FAF8F5] hover:text-[#6E1D1B]"
@@ -303,16 +307,16 @@ export function Header() {
                 <div
                   role="menu"
                   aria-label="Numerology consultations"
-                  className="absolute left-0 top-full z-50 w-64 pt-1.5"
+                  className="dropdown-menu-reveal absolute left-0 top-full z-50 w-64 pt-1.5"
                 >
-                  <div className="rounded-xl border border-[#E6DFD3] bg-[#FFFFFF] p-1.5 shadow-lg">
+                  <div className="rounded-[4px] border border-[#E6DFD3] bg-[#FFFFFF] p-1.5 shadow-lg">
                     {NUMEROLOGY_DROPDOWN_ITEMS.map((sub) => (
                       <Link
                         key={sub.href}
                         href={sub.href}
                         role="menuitem"
                         onClick={() => setOpenDropdown(null)}
-                        className="block rounded-lg px-3 py-2 transition-colors hover:bg-[#FAF8F5]"
+                        className="block rounded-[4px] px-3 py-2 transition-colors hover:bg-[#FAF8F5]"
                       >
                         <span className="block text-xs font-bold text-[#23150F]">
                           {isHindi ? sub.labelHi : sub.labelEn}
@@ -329,7 +333,7 @@ export function Header() {
 
             <Link
               href="/tools"
-              className={`whitespace-nowrap rounded-lg px-2 py-2 text-xs font-semibold transition-colors xl:px-2.5 xl:text-[13px] ${
+              className={`whitespace-nowrap rounded-[4px] px-2 py-2 text-xs font-semibold transition-colors xl:px-2.5 xl:text-[13px] ${
                 isNavItemActive("/tools")
                   ? "bg-[#6E1D1B] text-[#FAF8F5]"
                   : "text-[#23150F] hover:bg-[#FAF8F5] hover:text-[#6E1D1B]"
@@ -340,7 +344,7 @@ export function Header() {
 
             <Link
               href="/shop/all"
-              className={`whitespace-nowrap rounded-lg px-2 py-2 text-xs font-semibold transition-colors xl:px-2.5 xl:text-[13px] ${
+              className={`whitespace-nowrap rounded-[4px] px-2 py-2 text-xs font-semibold transition-colors xl:px-2.5 xl:text-[13px] ${
                 isNavItemActive("/shop/all")
                   ? "bg-[#6E1D1B] text-[#FAF8F5]"
                   : "text-[#23150F] hover:bg-[#FAF8F5] hover:text-[#6E1D1B]"
@@ -351,7 +355,7 @@ export function Header() {
 
             <Link
               href="/academy"
-              className={`whitespace-nowrap rounded-lg px-2 py-2 text-xs font-semibold transition-colors xl:px-2.5 xl:text-[13px] ${
+              className={`whitespace-nowrap rounded-[4px] px-2 py-2 text-xs font-semibold transition-colors xl:px-2.5 xl:text-[13px] ${
                 isNavItemActive("/academy")
                   ? "bg-[#6E1D1B] text-[#FAF8F5]"
                   : "text-[#23150F] hover:bg-[#FAF8F5] hover:text-[#6E1D1B]"
@@ -362,7 +366,7 @@ export function Header() {
 
             <Link
               href="/guides"
-              className={`whitespace-nowrap rounded-lg px-2 py-2 text-xs font-semibold transition-colors xl:px-2.5 xl:text-[13px] ${
+              className={`whitespace-nowrap rounded-[4px] px-2 py-2 text-xs font-semibold transition-colors xl:px-2.5 xl:text-[13px] ${
                 isNavItemActive("/guides")
                   ? "bg-[#6E1D1B] text-[#FAF8F5]"
                   : "text-[#23150F] hover:bg-[#FAF8F5] hover:text-[#6E1D1B]"
@@ -373,7 +377,7 @@ export function Header() {
 
             <Link
               href="/contact"
-              className={`whitespace-nowrap rounded-lg px-2 py-2 text-xs font-semibold transition-colors xl:px-2.5 xl:text-[13px] ${
+              className={`whitespace-nowrap rounded-[4px] px-2 py-2 text-xs font-semibold transition-colors xl:px-2.5 xl:text-[13px] ${
                 isNavItemActive("/contact")
                   ? "bg-[#6E1D1B] text-[#FAF8F5]"
                   : "text-[#23150F] hover:bg-[#FAF8F5] hover:text-[#6E1D1B]"
@@ -390,7 +394,7 @@ export function Header() {
               onClick={toggleLocale}
               aria-label={locale === "en" ? "Switch language to Hindi" : "Switch language to English"}
               data-testid="locale-toggle"
-              className="inline-flex min-h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] px-2 text-xs font-semibold text-[#23150F] transition-colors hover:border-[#6E1D1B] sm:px-2.5 cursor-pointer"
+              className="inline-flex min-h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] px-2 text-xs font-semibold text-[#23150F] transition-colors hover:border-[#6E1D1B] sm:px-2.5 cursor-pointer"
             >
               <span className="sm:hidden">{locale === "en" ? "EN | हिं" : "हिं | EN"}</span>
               <span className="hidden sm:inline">
@@ -403,12 +407,12 @@ export function Header() {
               onClick={() => setIsCartOpen(true)}
               aria-label={`Open remedy cart (${itemCount} items)`}
               data-testid="cart-open-button"
-              className="relative inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] px-2.5 text-sm font-semibold text-[#23150F] transition-colors hover:border-[#6E1D1B] cursor-pointer"
+              className="relative inline-flex min-h-11 min-w-11 items-center justify-center rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] px-2.5 text-sm font-semibold text-[#23150F] transition-colors hover:border-[#6E1D1B] cursor-pointer"
             >
               <ShoppingBag className="h-4 w-4 text-[#6E1D1B]" aria-hidden="true" />
               <span
                 data-testid="cart-count-badge"
-                className="tabular-nums absolute -right-1.5 -top-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#6E1D1B] px-1.5 text-[11px] font-bold text-[#FAF8F5] ring-2 ring-[#FFFFFF]"
+                className="tabular-nums absolute -right-1.5 -top-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-[4px] bg-[#6E1D1B] px-1.5 text-[11px] font-bold text-[#FAF8F5] ring-2 ring-[#FFFFFF]"
               >
                 {itemCount}
               </span>
@@ -416,7 +420,7 @@ export function Header() {
 
             <Link
               href="/consultation"
-              className="hidden min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-xl bg-[#6E1D1B] px-3.5 text-xs font-bold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D] md:inline-flex xl:px-4 xl:text-[13px]"
+              className="hidden min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-[4px] bg-[#6E1D1B] px-3.5 text-xs font-bold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D] md:inline-flex xl:px-4 xl:text-[13px]"
             >
               {isHindi ? "परामर्श बुक करें" : "Book Consultation"}
             </Link>
@@ -425,16 +429,17 @@ export function Header() {
       </div>
 
       {/* Mobile Navigation Drawer (<1024px) */}
+      </header>
       {menuOpen && (
         <div
           id="mobile-nav-drawer"
-          className="border-t border-[#E6DFD3] bg-[#FFFFFF] px-4 py-4 lg:hidden"
+          className="fixed inset-x-0 top-[var(--site-header-h)] z-30 max-h-[calc(100dvh-var(--site-header-h))] overflow-y-auto border-t border-[#E6DFD3] bg-[#FFFFFF] px-4 py-4 shadow-lg lg:hidden"
         >
           <nav aria-label="Mobile Navigation" className="space-y-4">
             <Link
               href="/consultation"
               onClick={() => setMenuOpen(false)}
-              className="flex min-h-11 w-full items-center justify-center rounded-xl bg-[#6E1D1B] px-4 text-sm font-bold text-[#FAF8F5] hover:bg-[#7A1F1D]"
+              className="flex min-h-11 w-full items-center justify-center rounded-[4px] bg-[#6E1D1B] px-4 text-sm font-bold text-[#FAF8F5] hover:bg-[#7A1F1D]"
             >
               {isHindi ? "परामर्श बुक करें" : "Book Consultation"}
             </Link>
@@ -443,12 +448,12 @@ export function Header() {
               <Link
                 href="/about"
                 onClick={() => setMenuOpen(false)}
-                className="flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-[#23150F] hover:bg-[#FAF8F5]"
+                className="flex min-h-11 items-center rounded-[4px] px-3 text-sm font-semibold text-[#23150F] hover:bg-[#FAF8F5]"
               >
                 {isHindi ? "मनीष गुप्ता परिचय" : "About Manish Gupta"}
               </Link>
 
-              <div className="rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-2.5">
+              <div className="rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-2.5">
                 <p className="px-1 text-[11px] font-bold text-[#6E1D1B]">
                   {isHindi ? "वास्तु परामर्श" : "Vastu Consultations"}
                 </p>
@@ -458,7 +463,7 @@ export function Header() {
                       key={sub.href}
                       href={sub.href}
                       onClick={() => setMenuOpen(false)}
-                      className="flex min-h-11 items-center justify-between rounded-lg px-2.5 text-sm font-medium text-[#23150F] hover:bg-[#FFFFFF]"
+                      className="flex min-h-11 items-center justify-between rounded-[4px] px-2.5 text-sm font-medium text-[#23150F] hover:bg-[#FFFFFF]"
                     >
                       <span>{isHindi ? sub.labelHi : sub.labelEn}</span>
                     </Link>
@@ -466,7 +471,7 @@ export function Header() {
                 </div>
               </div>
 
-              <div className="rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-2.5">
+              <div className="rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-2.5">
                 <p className="px-1 text-[11px] font-bold text-[#6E1D1B]">
                   {isHindi ? "अंक ज्योतिष" : "Numerology Consultations"}
                 </p>
@@ -476,7 +481,7 @@ export function Header() {
                       key={sub.href}
                       href={sub.href}
                       onClick={() => setMenuOpen(false)}
-                      className="flex min-h-11 items-center justify-between rounded-lg px-2.5 text-sm font-medium text-[#23150F] hover:bg-[#FFFFFF]"
+                      className="flex min-h-11 items-center justify-between rounded-[4px] px-2.5 text-sm font-medium text-[#23150F] hover:bg-[#FFFFFF]"
                     >
                       <span>{isHindi ? sub.labelHi : sub.labelEn}</span>
                     </Link>
@@ -495,7 +500,7 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
-                  className={`flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold ${
+                  className={`flex min-h-11 items-center rounded-[4px] px-3 text-sm font-semibold ${
                     isNavItemActive(item.href)
                       ? "bg-[#6E1D1B] text-[#FAF8F5]"
                       : "text-[#23150F] hover:bg-[#FAF8F5]"
@@ -508,6 +513,6 @@ export function Header() {
           </nav>
         </div>
       )}
-    </header>
+    </>
   );
 }

@@ -61,7 +61,7 @@ export function GuidedSelector() {
   return (
     <div
       data-testid="guided-selector"
-      className="editorial-surface rounded-2xl p-6 sm:p-8"
+      className="editorial-surface rounded-[4px] p-6 sm:p-8"
     >
       <div className="grid gap-8 lg:grid-cols-3">
         {/* Step 1 */}
@@ -83,7 +83,7 @@ export function GuidedSelector() {
                   onClick={() => setProperty(opt.id)}
                   data-testid={`selector-prop-${opt.id}`}
                   aria-pressed={active}
-                  className={`flex min-h-11 w-full items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-left text-sm font-semibold transition-colors cursor-pointer ${
+                  className={`flex min-h-11 w-full items-center gap-2.5 rounded-[4px] border px-3.5 py-2.5 text-left text-sm font-semibold transition-colors cursor-pointer ${
                     active
                       ? "border-[#6E1D1B] bg-[#6E1D1B] text-[#FAF8F5]"
                       : "border-[#E6DFD3] bg-[#FAF8F5] text-[#23150F] hover:border-[#6E1D1B]"
@@ -115,7 +115,7 @@ export function GuidedSelector() {
                   onClick={() => setConcern(opt.id)}
                   data-testid={`selector-concern-${opt.id}`}
                   aria-pressed={active}
-                  className={`flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left text-sm font-medium transition-colors cursor-pointer ${
+                  className={`flex min-h-11 w-full items-center justify-between gap-2 rounded-[4px] border px-3.5 py-2.5 text-left text-sm font-medium transition-colors cursor-pointer ${
                     active
                       ? "border-[#6E1D1B] bg-[#FAF4EC] font-semibold text-[#23150F]"
                       : "border-[#E6DFD3] bg-[#FFFFFF] text-[#55443B] hover:border-[#6E1D1B]"
@@ -130,7 +130,7 @@ export function GuidedSelector() {
         </div>
 
         {/* Step 3 */}
-        <div className="flex flex-col justify-between rounded-xl border border-[#C8A25A]/55 bg-[#FAF8F5] p-5">
+        <div className="flex flex-col justify-between rounded-[4px] border border-[#C8A25A]/55 bg-[#FAF8F5] p-5">
           <div>
             <span className="inline-block rounded-md bg-[#23150F] px-2.5 py-0.5 text-xs font-bold text-[#C8A25A]">
               {isHindi ? "चरण 03 · अनुशंसित पैकेज" : "Step 03 · Recommended Package"}
@@ -160,7 +160,7 @@ export function GuidedSelector() {
           <div className="mt-5 flex flex-col gap-2">
             <Link
               href={`/consultation?package=${recommended.id}`}
-              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#6E1D1B] px-4 text-sm font-bold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D]"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[4px] bg-[#6E1D1B] px-4 text-sm font-bold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D]"
             >
               <span>{isHindi ? "यह पैकेज चुनें" : "Book Recommended Session"}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -171,7 +171,7 @@ export function GuidedSelector() {
                 href={waUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-[#6E1D1B] bg-[#FFFFFF] px-4 text-xs font-bold text-[#6E1D1B] transition-colors hover:bg-[#FAF8F5]"
+                className="inline-flex min-h-11 w-full items-center justify-center rounded-[4px] border border-[#6E1D1B] bg-[#FFFFFF] px-4 text-xs font-bold text-[#6E1D1B] transition-colors hover:bg-[#FAF8F5]"
               >
                 {isHindi ? "WhatsApp पर पूछें" : "Inquire on WhatsApp"}
               </a>
@@ -179,7 +179,7 @@ export function GuidedSelector() {
               <button
                 type="button"
                 onClick={() => openInquiry(recommended.titleEn, brief)}
-                className="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-[#6E1D1B] bg-[#FFFFFF] px-4 text-xs font-bold text-[#6E1D1B] cursor-pointer"
+                className="inline-flex min-h-11 w-full items-center justify-center rounded-[4px] border border-[#6E1D1B] bg-[#FFFFFF] px-4 text-xs font-bold text-[#6E1D1B] cursor-pointer"
               >
                 {isHindi ? "परामर्श सारांश तैयार करें" : "Prepare Inquiry Summary"}
               </button>

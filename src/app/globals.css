@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-display: var(--font-eczar), Georgia, serif;
-  --font-sans: var(--font-manrope), var(--font-devanagari), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-source-serif-4), var(--font-devanagari), Georgia, serif;
+  --font-sans: var(--font-source-sans-3), var(--font-devanagari), system-ui, -apple-system, sans-serif;
 
   --color-espresso: #23150F;
   --color-espresso-soft: #311E16;
@@ -39,7 +39,8 @@
   --accent-gold: #C8A25A;
   --accent-brass: #C8A25A;
   --shadow-editorial: 0 1px 2px rgba(35, 21, 15, 0.05);
-  --site-header-h: 8.75rem;
+  --shadow-card-hover: 0 24px 48px -28px rgba(35, 21, 15, 0.55);
+  --site-header-h: 4.5rem;
 }
 
 html {
@@ -52,9 +53,35 @@ body {
   background-color: var(--bg-canvas);
   color: var(--brand-espresso);
   font-family: var(--font-sans);
-  line-height: 1.62;
+  line-height: 1.65;
   accent-color: var(--accent-maroon);
   overflow-x: hidden;
+}
+
+.prose {
+  font-size: 1rem;
+}
+
+@media (min-width: 1024px) {
+  .prose {
+    font-size: 1.0625rem;
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+:is(h1, h2, h3, h4, h5, h6):where([class~="leading-[1.35]"][class~="tracking-normal"]) {
+  line-height: 1.35;
+  letter-spacing: normal;
 }
 
 ::selection {
@@ -67,7 +94,7 @@ body {
   outline-offset: 2px;
 }
 
-/* Continuous 110s architectural compass watermark rotation */
+/* Continuous 120s architectural compass watermark rotation */
 @keyframes compass-watermark-spin {
   from {
     transform: rotate(0deg);
@@ -78,9 +105,37 @@ body {
 }
 
 .compass-watermark-rotate {
-  animation: compass-watermark-spin 110s linear infinite;
+  animation: compass-watermark-spin 120s linear infinite;
   transform-origin: center;
   will-change: transform;
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes dropdown-menu-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropdown-menu-reveal {
+  animation: dropdown-menu-reveal 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Subtle 45-Devta architectural grid for diagram/blueprint canvases */
@@ -108,6 +163,11 @@ body {
   }
   .compass-watermark-rotate {
     animation: none !important;
+  }
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
   *,
   *::before,

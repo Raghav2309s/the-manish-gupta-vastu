@@ -17,7 +17,7 @@ export function GuideQuiz({ quiz }: { quiz: QuizQuestion[] }) {
   return (
     <section
       data-testid="guide-quiz"
-      className="mt-10 rounded-2xl border border-[#C8A25A]/55 bg-[#FFFFFF] p-6 sm:p-8"
+      className="mt-10 rounded-[4px] border border-[#C8A25A]/55 bg-[#FFFFFF] p-6 sm:p-8"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -31,7 +31,7 @@ export function GuideQuiz({ quiz }: { quiz: QuizQuestion[] }) {
           </p>
         </div>
 
-        <div className="inline-flex items-center gap-2 rounded-xl bg-[#23150F] px-4 py-2 text-sm font-bold text-[#C8A25A]">
+        <div className="inline-flex items-center gap-2 rounded-[4px] bg-[#23150F] px-4 py-2 text-sm font-bold text-[#C8A25A]">
           <Award className="h-4 w-4" aria-hidden="true" />
           <span className="tabular-nums" data-testid="quiz-score">
             Score: {totalPoints} / {quiz.length * 10} pts
@@ -46,7 +46,7 @@ export function GuideQuiz({ quiz }: { quiz: QuizQuestion[] }) {
           const correct = picked === q.correctIndex;
 
           return (
-            <div key={q.id} className="rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-5">
+            <div key={q.id} className="rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-5">
               <p className="font-display text-base font-bold text-[#23150F]">
                 Q{idx + 1}. {locale === "hi" ? q.questionHi : q.questionEn}
               </p>
@@ -59,7 +59,7 @@ export function GuideQuiz({ quiz }: { quiz: QuizQuestion[] }) {
                       key={opt}
                       type="button"
                       onClick={() => setSelected((prev) => ({ ...prev, [q.id]: optIdx }))}
-                      className={`flex min-h-11 items-center justify-between gap-2 rounded-xl border px-3.5 py-2 text-left text-sm font-medium transition-colors cursor-pointer ${
+                      className={`flex min-h-11 items-center justify-between gap-2 rounded-[4px] border px-3.5 py-2 text-left text-sm font-medium transition-colors cursor-pointer ${
                         isRight
                           ? "border-[#23150F] bg-[#23150F] text-[#FAF8F5]"
                           : isPicked

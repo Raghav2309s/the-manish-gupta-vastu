@@ -462,7 +462,7 @@ function ParamasayikaGrid({
         aria-label={
           locale === "hi" ? "9×9 परमशायिका वास्तु ग्रिड" : "9 by 9 Paramasayika Vastu Grid"
         }
-        className="grid aspect-square w-full grid-cols-9 grid-rows-9 gap-0.5 rounded-xl border border-[#C8A25A] bg-[#E6DFD3] p-1"
+        className="grid aspect-square w-full grid-cols-9 grid-rows-9 gap-0.5 rounded-[4px] border border-[#C8A25A] bg-[#E6DFD3] p-1"
       >
         {DEVTAS_45.map((cell) => {
           const isSelected = cell.code === activeCell.code;
@@ -561,7 +561,7 @@ function DevtaInspector({
     <aside
       aria-live="polite"
       data-testid="devta-inspector"
-      className="min-w-0 rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-4 sm:p-5"
+      className="min-w-0 rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-4 sm:p-5"
     >
       {/* Badges Row */}
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -570,14 +570,14 @@ function DevtaInspector({
             {activeCell.code}
           </span>
           <span
-            className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-bold ${activeValence.badgeClass}`}
+            className={`inline-flex items-center gap-1 rounded-[4px] border px-2.5 py-0.5 text-xs font-bold ${activeValence.badgeClass}`}
           >
             <ValenceIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>{locale === "hi" ? activeValence.labelHi : activeValence.labelEn}</span>
           </span>
         </div>
 
-        <span className="inline-flex items-center gap-1 rounded-full border border-[#C8A25A] bg-[#FFFFFF] px-2.5 py-0.5 text-xs font-semibold text-[#23150F]">
+        <span className="inline-flex items-center gap-1 rounded-[4px] border border-[#C8A25A] bg-[#FFFFFF] px-2.5 py-0.5 text-xs font-semibold text-[#23150F]">
           {activeCell.direction} · {locale === "hi" ? activeCell.elementHi : activeCell.elementEn}
         </span>
       </div>
@@ -651,7 +651,7 @@ function DevtaInspector({
 
       {/* Linked Modular Remedy Card */}
       {linkedProduct ? (
-        <div className="mt-3 rounded-xl border border-[#C8A25A] bg-[#FFFFFF] p-3.5">
+        <div className="mt-3 rounded-[4px] border border-[#C8A25A] bg-[#FFFFFF] p-3.5">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div className="min-w-0 flex-1">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#6E1D1B]">
@@ -687,7 +687,7 @@ function DevtaInspector({
               type="button"
               onClick={() => onAddToCart(linkedProduct.id, true)}
               data-testid="inspector-add-remedy"
-              className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#23150F] px-3.5 text-xs font-bold text-[#FAF8F5] transition-colors hover:bg-[#311E16] cursor-pointer"
+              className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-[4px] bg-[#23150F] px-3.5 text-xs font-bold text-[#FAF8F5] transition-colors hover:bg-[#311E16] cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5 text-[#C8A25A]" aria-hidden="true" />
               <span>{locale === "hi" ? "उपाय जोड़ें" : "Add Remedy"}</span>
@@ -695,7 +695,7 @@ function DevtaInspector({
             <Link
               href={`/shop/product/${linkedProduct.slug}`}
               data-testid="inspector-view-product"
-              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] px-3.5 text-xs font-semibold text-[#23150F] transition-colors hover:border-[#6E1D1B]"
+              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] px-3.5 text-xs font-semibold text-[#23150F] transition-colors hover:border-[#6E1D1B]"
             >
               <span>{locale === "hi" ? "उत्पाद देखें" : "View Product"}</span>
               <ArrowRight className="h-3.5 w-3.5 text-[#6E1D1B]" aria-hidden="true" />
@@ -703,7 +703,7 @@ function DevtaInspector({
           </div>
         </div>
       ) : (
-        <div className="mt-3 rounded-xl border border-[#E6DFD3] bg-[#FFFFFF] p-3.5">
+        <div className="mt-3 rounded-[4px] border border-[#E6DFD3] bg-[#FFFFFF] p-3.5">
           <p className="text-xs text-[#55443B]">
             {locale === "hi"
               ? `${practitionerHi} (${cityHi}) से सटीक डिग्री व बिना तोड़फोड़ स्थापना जांच के लिए नक्शा समीक्षा का अनुरोध करें।`
@@ -721,7 +721,7 @@ function DevtaInspector({
                   : `Requesting placement review for ${activeCell.code} (${activeCell.nameEn}) in ${activeCell.direction} with ${siteConfig.practitionerName} (${siteConfig.city}).`,
               )
             }
-            className="mt-2.5 inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[#23150F] px-4 text-xs font-bold text-[#FAF8F5] hover:bg-[#311E16] cursor-pointer"
+            className="mt-2.5 inline-flex min-h-11 items-center gap-1.5 rounded-[4px] bg-[#23150F] px-4 text-xs font-bold text-[#FAF8F5] hover:bg-[#311E16] cursor-pointer"
           >
             <span>{locale === "hi" ? "परामर्श पूछें" : "Ask Practitioner"}</span>
             <ArrowRight className="h-3.5 w-3.5 text-[#C8A25A]" aria-hidden="true" />
@@ -798,14 +798,14 @@ export function MandalaChakra45({
           <div
             role="group"
             aria-label={locale === "hi" ? "मंडल दृश्य बदलें" : "Mandala view mode"}
-            className="inline-flex max-w-full flex-wrap gap-1.5 rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-1"
+            className="inline-flex max-w-full flex-wrap gap-1.5 rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-1"
           >
             <button
               type="button"
               onClick={() => setViewMode("radial")}
               aria-pressed={viewMode === "radial"}
               data-testid="mandala-view-radial"
-              className={`inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-xs font-bold transition-colors cursor-pointer ${
+              className={`inline-flex min-h-11 items-center gap-1.5 rounded-[4px] px-3 text-xs font-bold transition-colors cursor-pointer ${
                 viewMode === "radial"
                   ? "bg-[#23150F] text-[#FAF8F5]"
                   : "text-[#23150F] hover:bg-[#FFFFFF]"
@@ -820,7 +820,7 @@ export function MandalaChakra45({
               onClick={() => setViewMode("grid")}
               aria-pressed={viewMode === "grid"}
               data-testid="mandala-view-grid"
-              className={`inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-xs font-bold transition-colors cursor-pointer ${
+              className={`inline-flex min-h-11 items-center gap-1.5 rounded-[4px] px-3 text-xs font-bold transition-colors cursor-pointer ${
                 viewMode === "grid"
                   ? "bg-[#23150F] text-[#FAF8F5]"
                   : "text-[#23150F] hover:bg-[#FFFFFF]"
@@ -835,7 +835,7 @@ export function MandalaChakra45({
             type="button"
             onClick={() => setWizardOpen(true)}
             data-testid="open-devta-wizard"
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[#C8A25A] bg-[#FAF4E4] px-3.5 text-xs font-bold text-[#23150F] transition-colors hover:bg-[#23150F] hover:text-[#FAF8F5] cursor-pointer"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-[4px] border border-[#C8A25A] bg-[#FAF4E4] px-3.5 text-xs font-bold text-[#23150F] transition-colors hover:bg-[#23150F] hover:text-[#FAF8F5] cursor-pointer"
           >
             <Sparkles className="h-3.5 w-3.5 text-[#6E1D1B]" aria-hidden="true" />
             <span>{locale === "hi" ? "30 सेकंड में देव चुनें" : "30s Help Me Choose"}</span>
@@ -857,7 +857,7 @@ export function MandalaChakra45({
                 onClick={() => handleFilterClick(chip.id)}
                 aria-pressed={isActive}
                 data-testid={`mandala-filter-${chip.id}`}
-                className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border px-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+                className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-[4px] border px-2.5 text-xs font-semibold transition-colors cursor-pointer ${
                   isActive
                     ? "border-[#23150F] bg-[#23150F] text-[#FAF8F5]"
                     : "border-[#E6DFD3] bg-[#FFFFFF] text-[#23150F] hover:border-[#6E1D1B]"
@@ -900,15 +900,15 @@ export function MandalaChakra45({
 
           {/* Semantic Valence Legend */}
           <div className="flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#23150F]/35 bg-[#F5EFE4] px-2.5 py-1 text-[#23150F]">
+            <span className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#23150F]/35 bg-[#F5EFE4] px-2.5 py-1 text-[#23150F]">
               <CheckCircle2 className="h-3.5 w-3.5 text-[#23150F]" aria-hidden="true" />
               <span>{locale === "hi" ? "शुभ प्रवेश पद" : "Auspicious Entrance"}</span>
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#6E1D1B]/45 bg-[#FAF0EE] px-2.5 py-1 text-[#6E1D1B]">
+            <span className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#6E1D1B]/45 bg-[#FAF0EE] px-2.5 py-1 text-[#6E1D1B]">
               <AlertTriangle className="h-3.5 w-3.5 text-[#6E1D1B]" aria-hidden="true" />
               <span>{locale === "hi" ? "सावधानी पद" : "Caution Pada"}</span>
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C8A25A] bg-[#FAF4E4] px-2.5 py-1 text-[#23150F]">
+            <span className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#C8A25A] bg-[#FAF4E4] px-2.5 py-1 text-[#23150F]">
               <Compass className="h-3.5 w-3.5 text-[#6E1D1B]" aria-hidden="true" />
               <span>{locale === "hi" ? "आंतरिक मंडल" : "Mandala Core"}</span>
             </span>

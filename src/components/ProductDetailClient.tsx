@@ -149,15 +149,15 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-start">
           {/* Left: Sacred Geometric Visual Frame & Linked 45-Devta Cells */}
-          <div className="editorial-surface rounded-2xl p-5 sm:p-6">
-            <div className="devta-grid-bg relative flex min-h-[280px] flex-col justify-between rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-5 sm:min-h-[340px]">
+          <div className="editorial-surface rounded-[4px] p-5 sm:p-6">
+            <div className="devta-grid-bg relative flex min-h-[280px] flex-col justify-between rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-5 sm:min-h-[340px]">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C8A25A]/60 bg-[#FFFFFF] px-3 py-1 text-xs font-bold text-[#23150F]">
+                <span className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#C8A25A]/60 bg-[#FFFFFF] px-3 py-1 text-xs font-bold text-[#23150F]">
                   <Compass className="h-3.5 w-3.5 text-[#6E1D1B]" aria-hidden="true" />
                   {isHindi ? product.zoneBadgeHi : product.zoneBadgeEn}
                 </span>
                 {savingsPct > 0 && (
-                  <span className="rounded-full bg-[#23150F] px-3 py-1 text-xs font-bold text-[#C8A25A]">
+                  <span className="rounded-[4px] bg-[#23150F] px-3 py-1 text-xs font-bold text-[#C8A25A]">
                     {isHindi ? `${savingsPct}% बचत` : `Save ${savingsPct}%`}
                   </span>
                 )}
@@ -188,7 +188,7 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
                       <Link
                         key={cell.code}
                         href={`/tools?direction=${cell.direction === "C" ? "NE" : cell.direction}&devta=${cell.code}#devta-mandala`}
-                        className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-[#E6DFD3] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#23150F] transition-colors hover:border-[#6E1D1B]"
+                        className="inline-flex min-h-11 items-center gap-1.5 rounded-[4px] border border-[#E6DFD3] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#23150F] transition-colors hover:border-[#6E1D1B]"
                       >
                         <span className="font-bold text-[#6E1D1B]">{cell.code}</span>
                         <span>{isHindi ? cell.nameHi : cell.nameEn}</span>
@@ -201,20 +201,20 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
           </div>
 
           {/* Right: Specs, Pricing, Practitioner Card, CTAs & Trust Strip */}
-          <div className="editorial-surface rounded-2xl p-5 sm:p-7">
+          <div className="editorial-surface rounded-[4px] p-5 sm:p-7">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full border border-[#C8A25A]/60 bg-[#FAF8F5] px-3 py-1 text-xs font-bold text-[#23150F]">
+              <span className="rounded-[4px] border border-[#C8A25A]/60 bg-[#FAF8F5] px-3 py-1 text-xs font-bold text-[#23150F]">
                 {isHindi ? product.categoryLabelHi : product.categoryLabelEn}
               </span>
               {product.bundleEligible && (
-                <span className="rounded-full bg-[#FAF4EC] px-3 py-1 text-xs font-bold text-[#6E1D1B]">
+                <span className="rounded-[4px] bg-[#FAF4EC] px-3 py-1 text-xs font-bold text-[#6E1D1B]">
                   {isHindi ? "10% बंडल योग्य" : "10% Multi-Item Bundle Eligible"}
                 </span>
               )}
             </div>
 
             {/* Bordered Price Box */}
-            <div className="mt-4 rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-4">
+            <div className="mt-4 rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-4">
               <div className="flex flex-wrap items-baseline gap-3">
                 <span
                   data-testid="pdp-price"
@@ -240,21 +240,21 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
 
             {/* 3 Spec Pills */}
             <div className="mt-4 grid gap-2.5 sm:grid-cols-3">
-              <div className="rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] px-3 py-2.5">
+              <div className="rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] px-3 py-2.5">
                 <span className="flex items-center gap-1 text-[11px] font-bold text-[#6E5B50]">
                   <Shield className="h-3.5 w-3.5 text-[#6E1D1B]" aria-hidden="true" />
                   {isHindi ? "शुद्धता" : "Material"}
                 </span>
                 <p className="mt-0.5 text-xs font-bold text-[#23150F]">{product.puritySpec}</p>
               </div>
-              <div className="rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] px-3 py-2.5">
+              <div className="rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] px-3 py-2.5">
                 <span className="flex items-center gap-1 text-[11px] font-bold text-[#6E5B50]">
                   <Layers className="h-3.5 w-3.5 text-[#C8A25A]" aria-hidden="true" />
                   {isHindi ? "आयाम" : "Dimensions"}
                 </span>
                 <p className="mt-0.5 text-xs font-bold text-[#23150F]">{product.dimensions}</p>
               </div>
-              <div className="rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] px-3 py-2.5">
+              <div className="rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] px-3 py-2.5">
                 <span className="flex items-center gap-1 text-[11px] font-bold text-[#6E5B50]">
                   <Scale className="h-3.5 w-3.5 text-[#6E1D1B]" aria-hidden="true" />
                   {isHindi ? "वज़न / सेट" : "Weight / Set"}
@@ -264,9 +264,9 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
             </div>
 
             {/* Practitioner Authority Card */}
-            <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-[#C8A25A]/55 bg-[#FAF8F5] px-4 py-3">
+            <div className="mt-4 flex items-center justify-between gap-3 rounded-[4px] border border-[#C8A25A]/55 bg-[#FAF8F5] px-4 py-3">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#23150F] font-display text-sm font-bold text-[#C8A25A]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] bg-[#23150F] font-display text-sm font-bold text-[#C8A25A]">
                   MG
                 </div>
                 <div>
@@ -285,7 +285,7 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
 
             {/* Quantity Stepper + Primary CTAs */}
             <div className="mt-5 flex flex-wrap items-center gap-3">
-              <div className="inline-flex min-h-12 items-center rounded-xl border border-[#E6DFD3] bg-[#FAF8F5]">
+              <div className="inline-flex min-h-12 items-center rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5]">
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
@@ -311,7 +311,7 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
                 type="button"
                 data-testid="pdp-add-to-cart"
                 onClick={handleAddQuantityToCart}
-                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-[#6E1D1B] px-5 text-sm font-bold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D] cursor-pointer"
+                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-[4px] bg-[#6E1D1B] px-5 text-sm font-bold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D] cursor-pointer"
               >
                 <Plus className="h-4 w-4 text-[#C8A25A]" aria-hidden="true" />
                 <span>{isHindi ? "कार्ट में जोड़ें" : "Add to Cart"}</span>
@@ -322,7 +322,7 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
                   href={waProductUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-[#6E1D1B] bg-[#FFFFFF] px-5 text-sm font-bold text-[#6E1D1B] transition-colors hover:bg-[#FAF8F5]"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[4px] border border-[#6E1D1B] bg-[#FFFFFF] px-5 text-sm font-bold text-[#6E1D1B] transition-colors hover:bg-[#FAF8F5]"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   <span>{isHindi ? "WhatsApp पूछें" : "Ask Expert"}</span>
@@ -336,7 +336,7 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
                       waProductMessage,
                     )
                   }
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-[#6E1D1B] bg-[#FFFFFF] px-5 text-sm font-bold text-[#6E1D1B] cursor-pointer"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[4px] border border-[#6E1D1B] bg-[#FFFFFF] px-5 text-sm font-bold text-[#6E1D1B] cursor-pointer"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   <span>{isHindi ? "विशेषज्ञ से पूछें" : "Ask Expert"}</span>
@@ -378,7 +378,7 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
             <a
               key={tab.href}
               href={tab.href}
-              className="inline-flex min-h-11 shrink-0 items-center rounded-xl border border-[#E6DFD3] bg-[#FFFFFF] px-3.5 text-xs font-bold text-[#23150F] transition-colors hover:border-[#6E1D1B]"
+              className="inline-flex min-h-11 shrink-0 items-center rounded-[4px] border border-[#E6DFD3] bg-[#FFFFFF] px-3.5 text-xs font-bold text-[#23150F] transition-colors hover:border-[#6E1D1B]"
             >
               {isHindi ? tab.hi : tab.en}
             </a>
@@ -388,7 +388,7 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
 
       <div className="mx-auto max-w-7xl space-y-12 px-4 pt-10 sm:px-6 lg:px-8">
         {/* 3. Interactive Symptom Self-Check (#why) */}
-        <section id="why" className="editorial-surface rounded-2xl p-6 sm:p-8">
+        <section id="why" className="editorial-surface rounded-[4px] p-6 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="font-display text-2xl font-bold text-[#23150F]">
@@ -402,7 +402,7 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
             </div>
             <span
               data-testid="symptom-match-count"
-              className={`rounded-full px-3.5 py-1.5 text-xs font-bold ${
+              className={`rounded-[4px] px-3.5 py-1.5 text-xs font-bold ${
                 checkedSymptoms.length >= 2
                   ? "bg-[#6E1D1B] text-[#FAF8F5]"
                   : "border border-[#E6DFD3] bg-[#FAF8F5] text-[#23150F]"
@@ -420,7 +420,7 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
               return (
                 <label
                   key={symptom}
-                  className={`flex min-h-12 cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors ${
+                  className={`flex min-h-12 cursor-pointer items-start gap-3 rounded-[4px] border p-4 transition-colors ${
                     checked
                       ? "border-[#6E1D1B] bg-[#FAF4EC]"
                       : "border-[#E6DFD3] bg-[#FAF8F5] hover:border-[#6E1D1B]"
@@ -442,7 +442,7 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
 
         {/* 4. Placement, Astrology Kosht & Scriptural Anchor Triad (#placement) */}
         <section id="placement" className="grid gap-5 lg:grid-cols-3">
-          <div className="editorial-surface rounded-2xl p-6">
+          <div className="editorial-surface rounded-[4px] p-6">
             <Compass className="h-5 w-5 text-[#6E1D1B]" aria-hidden="true" />
             <h2 className="mt-3 font-display text-lg font-bold text-[#23150F]">
               {isHindi ? "ज्योतिषीय और दिशा कोष्ठ" : "Astrology & Zone Alignment"}
@@ -459,7 +459,7 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
             </Link>
           </div>
 
-          <div className="editorial-surface rounded-2xl p-6">
+          <div className="editorial-surface rounded-[4px] p-6">
             <BookOpen className="h-5 w-5 text-[#23150F]" aria-hidden="true" />
             <h2 className="mt-3 font-display text-lg font-bold text-[#23150F]">
               {isHindi ? "शास्त्रीय और वैदिक आधार" : "Classical Scriptural Anchor"}
@@ -469,7 +469,7 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#C8A25A]/55 bg-[#FAF8F5] p-6">
+          <div className="rounded-[4px] border border-[#C8A25A]/55 bg-[#FAF8F5] p-6">
             <Sparkles className="h-5 w-5 text-[#6E1D1B]" aria-hidden="true" />
             <h2 className="mt-3 font-display text-lg font-bold text-[#23150F]">
               {isHindi ? "पूर्ण 45-देवता या नक्शा सलाह" : "Need CAD / Blueprint Check?"}
@@ -481,7 +481,7 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
             </p>
             <Link
               href="/consultation"
-              className="mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[#6E1D1B] px-4 text-xs font-bold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D]"
+              className="mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-[4px] bg-[#6E1D1B] px-4 text-xs font-bold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D]"
             >
               <span>{isHindi ? "परामर्श देखें" : "Explore Consultations"}</span>
               <ArrowRight className="h-3.5 w-3.5 text-[#C8A25A]" aria-hidden="true" />
@@ -490,7 +490,7 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
         </section>
 
         {/* 5. 5-Step Installation Protocol (#install) */}
-        <section id="install" className="editorial-surface rounded-2xl p-6 sm:p-8">
+        <section id="install" className="editorial-surface rounded-[4px] p-6 sm:p-8">
           <h2 className="font-display text-2xl font-bold text-[#23150F]">
             {isHindi ? "5-चरणीय स्थापना और शुद्धि विधि" : "5-Step Installation & Placement Protocol"}
           </h2>
@@ -504,9 +504,9 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
             {installSteps.map((step, index) => (
               <li
                 key={step.title}
-                className="flex flex-col rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-4"
+                className="flex flex-col rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-4"
               >
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#6E1D1B] text-xs font-bold text-[#FAF8F5]">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-[4px] bg-[#6E1D1B] text-xs font-bold text-[#FAF8F5]">
                   {index + 1}
                 </span>
                 <h3 className="mt-3 font-display text-base font-bold text-[#23150F]">{step.title}</h3>
@@ -520,7 +520,7 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
         <section
           id="checklist"
           data-testid="pdp-completeness-checklist"
-          className="rounded-2xl border border-[#C8A25A]/55 bg-[#FFFFFF] p-6 sm:p-8"
+          className="rounded-[4px] border border-[#C8A25A]/55 bg-[#FFFFFF] p-6 sm:p-8"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -535,7 +535,7 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
                   : "Verify directional degree readiness, physical clearances, and included guidelines before ordering."}
               </p>
             </div>
-            <span className="rounded-full border border-[#C8A25A] bg-[#FAF8F5] px-3.5 py-1.5 text-xs font-bold text-[#6E1D1B]">
+            <span className="rounded-[4px] border border-[#C8A25A] bg-[#FAF8F5] px-3.5 py-1.5 text-xs font-bold text-[#6E1D1B]">
               {isHindi
                 ? `${checkedReadiness.length} / ${orderChecklist.length} जांचा गया`
                 : `${checkedReadiness.length} of ${orderChecklist.length} verified`}
@@ -548,7 +548,7 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
               return (
                 <label
                   key={item.id}
-                  className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors ${
+                  className={`flex cursor-pointer items-start gap-3 rounded-[4px] border p-4 transition-colors ${
                     isChecked
                       ? "border-[#6E1D1B] bg-[#FAF4EC]"
                       : "border-[#E6DFD3] bg-[#FAF8F5] hover:border-[#6E1D1B]"
@@ -579,11 +579,11 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
           <section
             id="bundle"
             data-testid="pdp-smart-bundle"
-            className="rounded-2xl border border-[#C8A25A]/55 bg-[#FAF8F5] p-6 sm:p-8"
+            className="rounded-[4px] border border-[#C8A25A]/55 bg-[#FAF8F5] p-6 sm:p-8"
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#23150F] px-3 py-1 text-xs font-bold text-[#C8A25A]">
+                <span className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#23150F] px-3 py-1 text-xs font-bold text-[#C8A25A]">
                   <Package className="h-3.5 w-3.5" aria-hidden="true" />
                   {isHindi ? "स्मार्ट पेयर बंडल (10% अतिरिक्त बचत)" : "Smart Pair Bundle (10% Extra Off)"}
                 </span>
@@ -607,7 +607,7 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
             </div>
 
             <div className="mt-5 grid gap-4 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto] md:items-center">
-              <div className="rounded-xl border border-[#E6DFD3] bg-[#FFFFFF] p-4">
+              <div className="rounded-[4px] border border-[#E6DFD3] bg-[#FFFFFF] p-4">
                 <p className="text-xs font-bold text-[#6E1D1B]">
                   {isHindi ? product.zoneBadgeHi : product.zoneBadgeEn}
                 </p>
@@ -625,7 +625,7 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
 
               <Link
                 href={`/shop/product/${pairedProduct.slug}`}
-                className="block rounded-xl border border-[#E6DFD3] bg-[#FFFFFF] p-4 transition-colors hover:border-[#6E1D1B]"
+                className="block rounded-[4px] border border-[#E6DFD3] bg-[#FFFFFF] p-4 transition-colors hover:border-[#6E1D1B]"
               >
                 <p className="text-xs font-bold text-[#6E1D1B]">
                   {isHindi ? pairedProduct.zoneBadgeHi : pairedProduct.zoneBadgeEn}
@@ -642,7 +642,7 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
                 type="button"
                 data-testid="pdp-add-pair"
                 onClick={handleAddPairToCart}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#6E1D1B] px-5 text-sm font-bold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D] cursor-pointer"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[4px] bg-[#6E1D1B] px-5 text-sm font-bold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D] cursor-pointer"
               >
                 <Check className="h-4 w-4" aria-hidden="true" />
                 <span>{isHindi ? "दोनों कार्ट में जोड़ें" : "Add Pair to Cart"}</span>
@@ -663,7 +663,7 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
           </p>
           <div className="mt-5 grid gap-5 md:grid-cols-3">
             {CASE_STUDIES.map((cs) => (
-              <article key={cs.id} className="editorial-surface rounded-2xl p-5">
+              <article key={cs.id} className="editorial-surface rounded-[4px] p-5">
                 <span className="inline-block rounded-md border border-[#C8A25A]/60 bg-[#FAF8F5] px-2.5 py-0.5 text-[11px] font-bold text-[#23150F]">
                   {isHindi ? cs.tagHi : cs.tagEn}
                 </span>
@@ -682,7 +682,7 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
         </section>
 
         {/* 8. Comparison Table (#compare) */}
-        <section id="compare" className="editorial-surface rounded-2xl p-6 sm:p-8">
+        <section id="compare" className="editorial-surface rounded-[4px] p-6 sm:p-8">
           <h2 className="font-display text-2xl font-bold text-[#23150F]">
             {isHindi ? "लक्षित वास्तु उपाय बनाम सामान्य विकल्प" : "Targeted Sanctuary Remedy vs. Generic Items"}
           </h2>
@@ -720,7 +720,7 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
         </section>
 
         {/* 9. FAQ Accordion (#faq) ([P1-03] min-h-11 preserved) */}
-        <section id="faq" className="editorial-surface rounded-2xl p-6 sm:p-8">
+        <section id="faq" className="editorial-surface rounded-[4px] p-6 sm:p-8">
           <h2 className="font-display text-2xl font-bold text-[#23150F]">
             {isHindi ? "अक्सर पूछे जाने वाले प्रश्न" : "Frequently Asked Questions"}
           </h2>
@@ -728,7 +728,7 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
             {product.faqs.map((faq) => (
               <details
                 key={faq.questionEn}
-                className="group rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-4"
+                className="group rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-4"
               >
                 <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold text-[#23150F]">
                   <span>{isHindi ? faq.questionHi : faq.questionEn}</span>
@@ -767,7 +767,7 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
       {showStickyBar && (
         <div
           data-testid="pdp-sticky-bar"
-          className="fixed bottom-4 left-3 right-3 z-30 flex items-center justify-between gap-3 rounded-2xl border border-[#C8A25A]/65 bg-[#FFFFFF]/96 px-4 py-3 shadow-lg backdrop-blur-sm md:bottom-5 md:left-auto md:right-5 md:w-full md:max-w-md"
+          className="fixed bottom-4 left-3 right-3 z-30 flex items-center justify-between gap-3 rounded-[4px] border border-[#C8A25A]/65 bg-[#FFFFFF]/96 px-4 py-3 shadow-lg backdrop-blur-sm md:bottom-5 md:left-auto md:right-5 md:w-full md:max-w-md"
         >
           <div className="min-w-0">
             <p className="truncate font-display text-sm font-bold text-[#23150F]">
@@ -783,7 +783,7 @@ export function ProductDetailClient({ product }: { product: RemedyProduct }) {
           <button
             type="button"
             onClick={handleAddQuantityToCart}
-            className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl bg-[#6E1D1B] px-4 text-xs font-bold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D] cursor-pointer"
+            className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-[4px] bg-[#6E1D1B] px-4 text-xs font-bold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D] cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5 text-[#C8A25A]" aria-hidden="true" />
             <span>{isHindi ? "खरीदें" : "Add to Cart"}</span>

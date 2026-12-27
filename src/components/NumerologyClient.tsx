@@ -131,7 +131,7 @@ export function NumerologyClient() {
           <>
             <a
               href="#numerology-workbench"
-              className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#C8A25A] px-6 text-sm font-bold text-[#23150F] transition-colors hover:bg-[#D6B36E]"
+              className="inline-flex min-h-12 items-center gap-2 rounded-[4px] bg-[#C8A25A] px-6 text-sm font-bold text-[#23150F] transition-colors hover:bg-[#D6B36E]"
             >
               <span>
                 {isHindi
@@ -143,7 +143,7 @@ export function NumerologyClient() {
 
             <Link
               href="/consultation?package=numerology-alignment"
-              className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-[#C8A25A]/60 px-5 text-sm font-semibold text-[#FAF8F5] transition-colors hover:bg-[#FAF8F5]/10"
+              className="inline-flex min-h-12 items-center gap-2 rounded-[4px] border border-[#C8A25A]/60 px-5 text-sm font-semibold text-[#FAF8F5] transition-colors hover:bg-[#FAF8F5]/10"
             >
               <span>
                 {isHindi
@@ -162,10 +162,10 @@ export function NumerologyClient() {
             {/* Personal Numerology */}
             <article
               id="personal-numerology"
-              className="editorial-surface flex flex-col justify-between rounded-2xl p-6 sm:p-8"
+              className="editorial-surface scroll-mt-[calc(var(--site-header-h)+1.5rem)] flex flex-col justify-between rounded-[4px] p-6 sm:p-8"
             >
               <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C8A25A]/60 bg-[#FAF8F5] px-3 py-1 text-xs font-bold text-[#6E1D1B]">
+                <span className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#C8A25A]/60 bg-[#FAF8F5] px-3 py-1 text-xs font-bold text-[#6E1D1B]">
                   <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                   {isHindi ? "व्यक्तिगत मार्गदर्शन" : "Personal"}
                 </span>
@@ -199,7 +199,7 @@ export function NumerologyClient() {
               <div className="mt-6 border-t border-[#E6DFD3] pt-4">
                 <Link
                   href="/consultation?package=numerology-alignment"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#6E1D1B] px-5 text-sm font-bold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D]"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-[4px] bg-[#6E1D1B] px-5 text-sm font-bold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D]"
                 >
                   <span>{isHindi ? "व्यक्तिगत सत्र बुक करें" : "Book Personal Session"}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -210,10 +210,10 @@ export function NumerologyClient() {
             {/* Business Numerology */}
             <article
               id="business-numerology"
-              className="editorial-surface flex flex-col justify-between rounded-2xl p-6 sm:p-8"
+              className="editorial-surface scroll-mt-[calc(var(--site-header-h)+1.5rem)] flex flex-col justify-between rounded-[4px] p-6 sm:p-8"
             >
               <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C8A25A]/60 bg-[#FAF8F5] px-3 py-1 text-xs font-bold text-[#6E1D1B]">
+                <span className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#C8A25A]/60 bg-[#FAF8F5] px-3 py-1 text-xs font-bold text-[#6E1D1B]">
                   <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
                   {isHindi ? "व्यावसायिक मार्गदर्शन" : "Business"}
                 </span>
@@ -247,7 +247,7 @@ export function NumerologyClient() {
               <div className="mt-6 border-t border-[#E6DFD3] pt-4">
                 <Link
                   href="/consultation?package=commercial-audit"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#6E1D1B] bg-[#FFFFFF] px-5 text-sm font-bold text-[#6E1D1B] transition-colors hover:bg-[#6E1D1B] hover:text-[#FAF8F5]"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-[4px] border border-[#6E1D1B] bg-[#FFFFFF] px-5 text-sm font-bold text-[#6E1D1B] transition-colors hover:bg-[#6E1D1B] hover:text-[#FAF8F5]"
                 >
                   <span>{isHindi ? "व्यावसायिक परामर्श बुक करें" : "Book Business Session"}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -276,7 +276,7 @@ export function NumerologyClient() {
 
           <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)]">
             {/* Left Column: Inputs + Maroon Show Result Button */}
-            <div className="flex flex-col justify-between space-y-5 rounded-2xl border border-[#E6DFD3] bg-[#FAF8F5] p-5 sm:p-6">
+            <div className="flex flex-col justify-between space-y-5 rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-5 sm:p-6">
               <div className="space-y-5">
                 <div>
                   <label htmlFor="num-route-dob" className="block text-sm font-bold text-[#23150F]">
@@ -288,7 +288,7 @@ export function NumerologyClient() {
                     type="date"
                     value={dob}
                     onChange={(e) => setDob(e.target.value)}
-                    className="tabular-nums mt-1.5 min-h-11 w-full rounded-xl border border-[#E6DFD3] bg-[#FFFFFF] px-3.5 text-sm font-medium text-[#23150F]"
+                    className="tabular-nums mt-1.5 min-h-11 w-full rounded-[4px] border border-[#E6DFD3] bg-[#FFFFFF] px-3.5 text-sm font-medium text-[#23150F]"
                   />
                 </div>
 
@@ -305,7 +305,7 @@ export function NumerologyClient() {
                     value={unitInput}
                     onChange={(e) => setUnitInput(e.target.value)}
                     placeholder="e.g., B-42, 108, A-14"
-                    className="mt-1.5 min-h-11 w-full rounded-xl border border-[#E6DFD3] bg-[#FFFFFF] px-3.5 text-sm font-medium text-[#23150F]"
+                    className="mt-1.5 min-h-11 w-full rounded-[4px] border border-[#E6DFD3] bg-[#FFFFFF] px-3.5 text-sm font-medium text-[#23150F]"
                   />
 
                   <div className="mt-2.5 flex flex-wrap gap-2">
@@ -314,7 +314,7 @@ export function NumerologyClient() {
                         key={sample}
                         type="button"
                         onClick={() => setUnitInput(sample)}
-                        className="min-h-11 rounded-xl border border-[#E6DFD3] bg-[#FFFFFF] px-3.5 text-xs font-semibold text-[#23150F] transition-colors hover:border-[#6E1D1B] cursor-pointer"
+                        className="min-h-11 rounded-[4px] border border-[#E6DFD3] bg-[#FFFFFF] px-3.5 text-xs font-semibold text-[#23150F] transition-colors hover:border-[#6E1D1B] cursor-pointer"
                       >
                         {isHindi ? `उदाहरण ${sample}` : `Try ${sample}`}
                       </button>
@@ -336,7 +336,7 @@ export function NumerologyClient() {
                         type="button"
                         onClick={() => setSelectedFacing(dir)}
                         aria-pressed={selectedFacing === dir}
-                        className={`min-h-11 min-w-11 rounded-xl border px-2.5 text-xs font-bold transition-colors cursor-pointer ${
+                        className={`min-h-11 min-w-11 rounded-[4px] border px-2.5 text-xs font-bold transition-colors cursor-pointer ${
                           selectedFacing === dir
                             ? "border-[#6E1D1B] bg-[#6E1D1B] text-[#FAF8F5]"
                             : "border-[#E6DFD3] bg-[#FFFFFF] text-[#23150F] hover:border-[#6E1D1B]"
@@ -353,7 +353,7 @@ export function NumerologyClient() {
                 <button
                   type="button"
                   onClick={handleShowResult}
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#6E1D1B] px-5 text-sm font-bold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D] cursor-pointer"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[4px] bg-[#6E1D1B] px-5 text-sm font-bold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D] cursor-pointer"
                 >
                   <span>{isHindi ? "परिणाम देखें" : "Show result"}</span>
                   <ArrowRight className="h-4 w-4 text-[#C8A25A]" aria-hidden="true" />
@@ -370,11 +370,11 @@ export function NumerologyClient() {
             {/* Right Column: Live Computed Result Panel */}
             <div
               ref={resultPanelRef}
-              className="space-y-4 rounded-2xl border border-[#C8A25A]/55 bg-[#FFFFFF] p-5 sm:p-6"
+              className="space-y-4 rounded-[4px] border border-[#C8A25A]/55 bg-[#FFFFFF] p-5 sm:p-6"
             >
               {/* Moolank & Bhagyank 2-Up */}
               <div className="grid gap-4 sm:grid-cols-2">
-                <div className="rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-4">
+                <div className="rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-4">
                   <div className="flex items-baseline justify-between">
                     <span className="text-xs font-bold text-[#6E5B50]">
                       {isHindi ? "मूलांक (जन्म दिवस मूल)" : "Moolank (Birth Day Root)"}
@@ -398,7 +398,7 @@ export function NumerologyClient() {
                   </p>
                 </div>
 
-                <div className="flex flex-col justify-between rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-4">
+                <div className="flex flex-col justify-between rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-4">
                   <div>
                     <div className="flex items-baseline justify-between">
                       <span className="text-xs font-bold text-[#6E5B50]">
@@ -428,7 +428,7 @@ export function NumerologyClient() {
                           key={pid}
                           type="button"
                           onClick={() => addToCart(pid, true)}
-                          className="inline-flex min-h-11 items-center gap-1 rounded-lg bg-[#23150F] px-3 text-xs font-semibold text-[#FAF8F5] transition-colors hover:bg-[#311E16] cursor-pointer"
+                          className="inline-flex min-h-11 items-center gap-1 rounded-[4px] bg-[#23150F] px-3 text-xs font-semibold text-[#FAF8F5] transition-colors hover:bg-[#311E16] cursor-pointer"
                         >
                           <Plus className="h-3 w-3 text-[#C8A25A]" aria-hidden="true" />
                           <span>{isHindi ? prod.nameHi : prod.nameEn}</span>
@@ -443,7 +443,7 @@ export function NumerologyClient() {
               <div
                 aria-live="polite"
                 data-testid="property-harmony-card"
-                className="rounded-xl border border-[#C8A25A]/55 bg-[#FAF8F5] p-4 sm:p-5"
+                className="rounded-[4px] border border-[#C8A25A]/55 bg-[#FAF8F5] p-4 sm:p-5"
               >
                 {propertyHarmony ? (
                   <div>
@@ -452,7 +452,7 @@ export function NumerologyClient() {
                         {isHindi ? "मकान / इकाई सामंजस्य" : "Unit Number Sync"}
                       </span>
                       <span
-                        className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                        className={`rounded-[4px] px-2.5 py-0.5 text-xs font-bold ${
                           propertyHarmony.compatibility === "harmonious"
                             ? "bg-[#23150F] text-[#C8A25A]"
                             : propertyHarmony.compatibility === "needs_tuning"
@@ -489,7 +489,7 @@ export function NumerologyClient() {
                     <p className="mt-2 text-sm leading-relaxed text-[#23150F]">
                       {isHindi ? propertyHarmony.summaryHi : propertyHarmony.summaryEn}
                     </p>
-                    <p className="mt-2 rounded-lg border border-[#E6DFD3] bg-[#FFFFFF] p-3 text-xs leading-relaxed text-[#55443B]">
+                    <p className="mt-2 rounded-[4px] border border-[#E6DFD3] bg-[#FFFFFF] p-3 text-xs leading-relaxed text-[#55443B]">
                       {isHindi ? propertyHarmony.tuningTipHi : propertyHarmony.tuningTipEn}
                     </p>
                   </div>
@@ -507,7 +507,7 @@ export function NumerologyClient() {
                 data-testid="numerology-universal-facing-panel"
                 className="grid gap-4 sm:grid-cols-2"
               >
-                <div className="rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-4">
+                <div className="rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-4">
                   <span className="text-xs font-bold text-[#6E1D1B]">
                     {isHindi
                       ? "सार्वभौमिक एवं व्यक्तिगत वर्ष चक्र"
@@ -544,7 +544,7 @@ export function NumerologyClient() {
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-[#E6DFD3] bg-[#FAF8F5] p-4">
+                <div className="rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-4">
                   <span className="text-xs font-bold text-[#23150F]">
                     {isHindi
                       ? `मुख्य द्वार (${selectedFacing}) — 32-पद व मूलांक जांच`
@@ -569,7 +569,7 @@ export function NumerologyClient() {
                     href={waUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#6E1D1B] px-4 text-xs font-bold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D] sm:text-sm"
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[4px] bg-[#6E1D1B] px-4 text-xs font-bold text-[#FAF8F5] transition-colors hover:bg-[#7A1F1D] sm:text-sm"
                   >
                     <MessageCircle className="h-4 w-4 text-[#C8A25A]" aria-hidden="true" />
                     <span>
@@ -587,7 +587,7 @@ export function NumerologyClient() {
                         inquiryBrief,
                       )
                     }
-                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#6E1D1B] px-4 text-xs font-bold text-[#FAF8F5] cursor-pointer sm:text-sm"
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[4px] bg-[#6E1D1B] px-4 text-xs font-bold text-[#FAF8F5] cursor-pointer sm:text-sm"
                   >
                     <MessageCircle className="h-4 w-4 text-[#C8A25A]" aria-hidden="true" />
                     <span>
@@ -602,7 +602,7 @@ export function NumerologyClient() {
           </div>
 
           {/* Methodology & Limitations Disclaimer */}
-          <div className="mt-6 rounded-2xl border border-[#E6DFD3] bg-[#FAF8F5] p-4 text-xs leading-relaxed text-[#55443B]">
+          <div className="mt-6 rounded-[4px] border border-[#E6DFD3] bg-[#FAF8F5] p-4 text-xs leading-relaxed text-[#55443B]">
             <div className="flex items-start gap-2.5">
               <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#6E1D1B]" aria-hidden="true" />
               <div className="space-y-1">
@@ -653,7 +653,7 @@ export function NumerologyClient() {
             {allProfiles.map((prof) => (
               <article
                 key={prof.number}
-                className="editorial-surface rounded-2xl p-5"
+                className="editorial-surface rounded-[4px] p-5"
               >
                 <div className="flex items-baseline justify-between border-b border-[#E6DFD3] pb-2.5">
                   <span className="font-display text-lg font-bold text-[#23150F]">
